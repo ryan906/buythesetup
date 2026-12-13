@@ -3,7 +3,7 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "4";
+const version = "5";
 const origin = "https://buythesetup.com",
   header = read("header.html"),
   footer = read("footer.html");
@@ -62,7 +62,25 @@ write(
 <div class="copy"><div class="kicker">Featured setup</div><h1 id="headline">The Forest<br>Office</h1>
 <div class="actions"><a class="pill" id="explore" href="/setups/forest-office/">Explore setup <svg viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12 14 19"/></svg></a><button class="circle" id="featureSave" onclick="toggle(slide)" aria-label="Save featured setup"></button></div></div>
 <div class="foot"><div id="steps"></div><div class="actions"><button class="circle" id="prev" aria-label="Previous setup" onclick="feature(-1)"></button><button class="circle" id="next" aria-label="Next setup" onclick="feature(1)"></button></div></div></section>
-<main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><nav id="filters" aria-label="Filter setups"></nav></div><div class="grid" id="cards">${[1, 2, 3, 4, 5, 6, 7, 8, 0].map(card).join("")}</div><p id="empty" hidden>Tap a bookmark to save a setup on this device.</p></main>`,
+<main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><nav id="filters" aria-label="Filter setups"></nav></div><div class="grid" id="cards">${[
+      1,
+      2,
+      3,
+      ...data
+        .slice(9)
+        .map((_, i) => i + 9)
+        .reverse(),
+      4,
+      5,
+      6,
+      7,
+      8,
+      0,
+    ]
+      .map(card)
+      .join(
+        "",
+      )}</div><p id="empty" hidden>Tap a bookmark to save a setup on this device.</p></main>`,
   ),
 );
 data.forEach((d, i) => {
@@ -78,11 +96,29 @@ data.forEach((d, i) => {
         `<label><span>${name}</span>$ <input type="number" inputmode="decimal" min="0" max="999999" step="0.01" placeholder="0" data-budget="${i}-${j}"></label>`,
     )
     .join("");
+  const extra =
+    d.slug === "pour-over"
+      ? `
+  <section class="brew" aria-label="Coffee ratio calculator">
+   <h2>Dial in your pour</h2>
+   <div class="recipe">
+    <label>Coffee (g)<input id="dose" type="number" inputmode="numeric" min="10" max="30" step="1" value="18"></label>
+    <label>Water ratio<select id="ratio"><option value="15">1:15 · Richer</option><option value="16" selected>1:16 · Balanced</option><option value="17">1:17 · Lighter</option></select></label>
+   </div>
+   <div id="recipeOutput" aria-live="polite">
+    <div class="recipe"><div>First pour<strong id="bloom">36 g</strong></div><div>Total water<strong id="water">288 g</strong></div></div>
+    <p id="directions">Zero the scale with the grounds in place. Wet the grounds with the first pour, wait 45 seconds, then pour slowly up to the total. The first pour counts toward it.</p>
+   </div>
+   <a class="buy" href="#gear-2">Compare your scale with the Hario ↓</a>
+  </section>`
+      : d.slug === "espresso-bar"
+        ? '<a class="cross" href="/setups/pour-over/">Prefer filter coffee? Explore the V60 setup →</a>'
+        : "";
   const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
  <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" alt="${d.topic} concept" fetchpriority="high"><div id="pins"></div></div>
  <div class="caption">AI concept · Select a marker to explore similar gear</div>
  <div class="intro"><div class="role">${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
- <details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
+ ${extra}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
  <details><summary>Where to save</summary><p>${d.tip}</p></details></section>
  <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
  <small>Product picks may differ from the image. ${disclosure}</small>${rows}

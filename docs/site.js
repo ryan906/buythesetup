@@ -304,3 +304,21 @@ window.addEventListener("pageshow", () => {
   sync();
 });
 sync();
+const dose = document.querySelector("#dose");
+if (dose) {
+  const ratio = document.querySelector("#ratio");
+  function updateRecipe() {
+    const ok = dose.value !== "" && dose.validity.valid;
+    const grams = dose.valueAsNumber;
+    document.querySelector("#bloom").textContent = ok ? 2 * grams + " g" : "—";
+    document.querySelector("#water").textContent = ok
+      ? Number(ratio.value) * grams + " g"
+      : "—";
+    document.querySelector("#directions").textContent = ok
+      ? "Zero the scale with the grounds in place. Wet the grounds with the first pour, wait 45 seconds, then pour slowly up to the total. The first pour counts toward it."
+      : "Enter a whole number from 10 to 30 grams.";
+  }
+  document.querySelector(".brew a").onclick = () => scopeList(false);
+  dose.oninput = ratio.onchange = updateRecipe;
+  updateRecipe();
+}

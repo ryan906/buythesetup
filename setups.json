@@ -151,9 +151,9 @@
     "caption": "A compact espresso bar for slow mornings.",
     "keywords": "espresso coffee grinder kitchen latte",
     "related": [
+      9,
       3,
-      5,
-      0
+      5
     ],
     "reference": [
       "Baratza’s espresso guide",
@@ -302,7 +302,7 @@
     "keywords": "record player stereo speakers music",
     "related": [
       8,
-      1,
+      9,
       0
     ],
     "reference": [
@@ -664,6 +664,93 @@
     "reference": [
       "Fender amplifier specifications",
       "https://www.fender.com/products/frontman-10g"
+    ]
+  },
+  {
+    "name": "The Slow Pour",
+    "cat": "Coffee",
+    "slug": "pour-over",
+    "url": "/setups/pour-over/",
+    "img": "/images/pour-over.webp",
+    "topic": "Hario V60 pour-over setup & coffee ratio calculator",
+    "caption": "A small counter, a long morning.",
+    "keywords": "v60 hario pour over pourover coffee brew calculator bloom kettle drip filter ratio recipe",
+    "n": "Start with a cone and paper filters. If you already have a kettle, a mug and a kitchen scale, you can brew your first cup before deciding what else deserves counter space.",
+    "plan": "Stack the scale, mug and cone before choosing a spot. Hold your empty kettle as if you were pouring into the center. If the handle hits a cabinet, move the stack forward or swap a tall travel mug for a low server. Leave a saucer alongside for the wet cone.",
+    "tip": "Spend first on the variable you struggle to repeat. If two cups taste different with the same coffee, try weighing the water. If the stream floods one side of the cone, a narrow spout helps. If your café already grinds to order, the grinder can wait.",
+    "related": [
+      1,
+      3,
+      5
+    ],
+    "reference": [
+      "Hario’s V60 brewing technique",
+      "https://www.hario-usa.com/blogs/recipes-and-more-from-friends/james-hoffmann-uitimate-v60-technique"
+    ],
+    "items": [
+      {
+        "key": "Hario V60 Ceramic",
+        "name": "Hario V60 Ceramic",
+        "role": "Dripper · size 02",
+        "note": "The white cone rests over a mug or server. Check that the base sits flat on the rim before brewing.",
+        "pos": [
+          51,
+          34
+        ],
+        "core": true
+      },
+      {
+        "key": "Hario V60 paper filters",
+        "name": "Hario V60 paper filters",
+        "role": "Size 02 · white · 100 count",
+        "note": "Match the 02 on the paper to the cone. Rinse the filter in place and empty the rinse water before adding coffee.",
+        "pos": null,
+        "core": true
+      },
+      {
+        "key": "Hario Drip Scale",
+        "name": "Hario Drip Scale",
+        "role": "Scale with timer",
+        "note": "A built-in timer keeps your phone off the counter. Keep your kitchen scale if it reads in grams and the display stays visible under the mug.",
+        "pos": [
+          49,
+          77
+        ],
+        "core": false
+      },
+      {
+        "key": "Fellow Stagg EKG",
+        "name": "Fellow Stagg EKG",
+        "role": "Electric gooseneck kettle",
+        "note": "The narrow spout makes it easier to land a small first pour. Try the kettle you own first. If you can stop neatly at the bloom weight, keep it.",
+        "pos": [
+          20,
+          51
+        ],
+        "core": false
+      },
+      {
+        "key": "Hario V60 Range Server",
+        "name": "Hario V60 Range Server",
+        "role": "Glass server · 600 mL",
+        "note": "Useful when sharing a brew. Swirl the finished coffee gently before dividing it so both cups taste alike.",
+        "pos": [
+          52,
+          57
+        ],
+        "core": false
+      },
+      {
+        "key": "Baratza Encore ESP",
+        "name": "Baratza Encore ESP",
+        "role": "Burr grinder",
+        "note": "A good fit if you also make espresso. If you only brew filter coffee, there’s little reason to replace a grinder that already gives you consistent results.",
+        "pos": [
+          80,
+          38
+        ],
+        "core": false
+      }
     ]
   }
 ]

@@ -993,8 +993,92 @@ details p {
 .check {
   scroll-margin-top: 24px;
 }
-.lineup {flex-wrap: wrap}
-.lineup .buy {min-height: 40px; padding: 9px 15px; background: #edf5ff; border-radius: 25px; text-align: center; font-size: 13px; font-weight: 600}
-.lineup .buy:hover {background: #dcecff; text-decoration:none}
-.lineup label {min-height: 38px}
-.focus .buy {font-size: 15px}
+.lineup {
+  flex-wrap: wrap;
+}
+.lineup .buy {
+  min-height: 40px;
+  padding: 9px 15px;
+  background: #edf5ff;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lineup .buy:hover {
+  background: #dcecff;
+  text-decoration: none;
+}
+.lineup label {
+  min-height: 38px;
+}
+.focus .buy {
+  font-size: 15px;
+}
+.brew {
+  padding: clamp(17px, 2.1vw, 30px);
+  background: #eff5f4;
+  border-radius: 20px;
+  margin: 4px 0 22px;
+}
+.brew h2 {
+  font-size: 26px;
+}
+.recipe {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+  margin: 20px 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.recipe input,
+.recipe select {
+  display: block;
+  min-width: 0;
+  margin-top: 5px;
+  width: 100%;
+  border: 1px solid #c9d4d1;
+  background: #fff;
+  border-radius: 11px;
+  padding: 11px 8px;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.recipe strong {
+  display: block;
+  font-size: clamp(22px, 2.2vw, 35px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #174d44;
+  font-variant-numeric: tabular-nums;
+}
+.brew p {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.brew a,
+.cross {
+  font-size: 14px;
+  color: #005abb;
+  font-weight: 500;
+}
+.cross {
+  display: block;
+  margin: 0 0 24px;
+}
+@media (min-width: 901px) {
+  .editorial:has(.brew) {
+    position: static;
+  }
+}
+@media (max-width: 380px) {
+  .recipe {
+    grid-template-columns: 34% 1fr;
+  }
+  .recipe select {
+    font-size: 15px;
+    padding-left: 4px;
+  }
+}

@@ -19,8 +19,14 @@ try {
   mkdirSync(join(folder, "docs"));
   for (const f of ["setups.json", "header.html", "footer.html", "build.mjs"])
     copyFileSync(f, join(folder, f));
-  for (const trackingId of ["", "test-only-20"]) {
-    const setupTags = trackingId ? { [guides[0].slug]: "other-test-20" } : {};
+  for (const { trackingId, setupTags, production } of [
+    { trackingId: "", setupTags: {} },
+    {
+      trackingId: "test-only-20",
+      setupTags: { [guides[0].slug]: "other-test-20" },
+    },
+    { ...conf, production: true },
+  ]) {
     writeFileSync(
       join(folder, "amazon.json"),
       JSON.stringify({ ...conf, trackingId, setupTags }),
@@ -29,6 +35,29 @@ try {
     const read = (f) => readFileSync(join(folder, "docs", f), "utf8");
     assert(read("icon.svg").includes("M0 9"));
     let total = 0;
+    const compareFile = (file) => {
+      if (production)
+        assert.equal(
+          read(file),
+          readFileSync(join("docs", file), "utf8"),
+          "Stale production file: " + file,
+        );
+    };
+    for (const file of ["index.html", "catalog.js", "sitemap.xml"])
+      compareFile(file);
+    const catalog = JSON.parse(
+      read("catalog.js").split(",data=")[1].slice(0, -1),
+    );
+    assert.equal(catalog.length, guides.length);
+    for (const guide of guides) {
+      assert(read("index.html").includes('href="' + guide.url + '"'));
+      assert(
+        read("sitemap.xml").includes(
+          "https://buythesetup.com" + guide.url + "<",
+        ),
+      );
+      compareFile(guide.url.slice(1) + "index.html");
+    }
     for (const d of guides) {
       const page = read(d.url.slice(1) + "index.html");
       assert.equal(
@@ -45,6 +74,10 @@ try {
       assert.equal(links.length, d.items.length);
       links.forEach(([full, href, label], j) => {
         const url = new URL(href.replaceAll("&amp;", "&"));
+        assert.equal(
+          catalog.find((g) => g.slug === d.slug).items[j].link,
+          full,
+        );
         const item = d.items[j],
           asin = conf.products[d.slug + "/" + item.key];
         assert.equal(url.pathname, asin ? "/dp/" + asin : "/s");
