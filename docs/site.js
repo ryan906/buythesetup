@@ -96,7 +96,7 @@ function detail(i, k = -1) {
 }
 function about() {
   show(
-    '<div class="inner"><h2>About BuyTheSetup</h2><p>Explore ideas for the spaces where you work, play and practice. Our images are AI-generated design concepts. The shopping links help you find similar items and do not imply hands-on testing.</p><h3>Privacy</h3><p>Bookmarks and checklists stay in this browser. Clear site data to remove them. We use no analytics scripts. Our host, GitHub Pages, processes visitor requests. Amazon receives your visit when you follow a shopping link.</p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a></div>',
+    '<div class="inner"><h2>About BuyTheSetup</h2><p>Explore ideas for the spaces where you work, play and practice. Our images are AI-generated design concepts. The shopping links help you find similar items and do not imply hands-on testing.</p><h3>Privacy</h3><p>Bookmarks, budget entries and checklists stay in this browser. Clear site data to remove them. We use no analytics scripts. Our host, GitHub Pages, processes visitor requests. Amazon receives your visit when you follow a shopping link.</p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a></div>',
   );
 }
 function filterBy(x) {
@@ -150,7 +150,7 @@ function sync() {
   if (story) {
     saveBtn.innerHTML =
       mark + (favorites.includes(+story.dataset.i) ? "Saved" : "Save setup");
-    const checkboxes = [...story.querySelectorAll("input")];
+    const checkboxes = [...story.querySelectorAll("input[type=checkbox]")];
     for (let c of checkboxes) {
       c.checked = !!owned[c.dataset.key];
       c.onchange = () => {
@@ -159,16 +159,45 @@ function sync() {
         sync();
       };
     }
+    const amounts = [...story.querySelectorAll("[data-budget]")];
+    function updateBudget() {
+      let cents = 0;
+      for (const el of amounts) {
+        const key = el.dataset.budget;
+        el.parentElement.hidden = !!owned[key];
+        if (!owned[key] && el.validity.valid && el.value)
+          cents += Math.round(el.valueAsNumber * 100);
+      }
+      document.querySelector("#sum").textContent =
+        "Total planned · " +
+        (cents / 100).toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+        });
+    }
+    for (const el of amounts) {
+      const key = "limit-" + el.dataset.budget;
+      el.value = owned[key] || "";
+      el.oninput = () => {
+        owned[key] = el.validity.valid ? el.value : "";
+        persist();
+        updateBudget();
+      };
+    }
+    updateBudget();
     document.querySelector("#count").textContent =
       checkboxes.filter((c) => !c.checked).length + " left";
   } else filterBy(cat);
 }
 function choose(x) {
   filterBy(x);
-  if (!story) gallery.scrollIntoView();
+  if (!story) {
+    history.replaceState(null, "", "#" + x);
+    gallery.scrollIntoView();
+  }
 }
 if (!story) {
-  let h = decodeURIComponent(location.hash.slice(1));
+  let h = location.hash.slice(1);
   if ([...cats, "Saved"].includes(h)) {
     cat = h;
     requestAnimationFrame(() => gallery.scrollIntoView());

@@ -579,3 +579,35 @@ a.pill {
     object-position: 70%;
   }
 }
+.budget {
+  margin-top: 20px;
+}
+.budget summary {
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: bold;
+}
+.budget label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+}
+.budget label span {
+  margin-right: auto;
+}
+.budget input {
+  width: 95px;
+  background: #fff;
+  border: 1px solid #c9c4b9;
+  padding: 8px;
+  border-radius: 6px;
+}
+.budget output {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+.budget label[hidden] {
+  display: none;
+}

@@ -68,7 +68,7 @@ data.forEach((d, i) => {
   const more = [5, 3, 0, 8, 7, 6, 0, 4, 6][i];
   const body = `<main id="story" data-i="${i}"><a href="/#gallery">← All setups</a><div class="spread"><div><div class="eyebrow">${d.cat} · ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p></div><img src="${d.img}" alt="${d.topic} concept"></div>
  <div class="columns"><section><h2>Plan the space</h2><p>${d.plan}</p><h3>Where to save</h3><p>${d.tip}</p><button id="saveBtn" class="pill dark" onclick="toggle(${i})">Save setup</button></section>
- <section class="check"><h2>Gear checklist</h2><p>Check off what you own. <strong id="count" aria-live="polite"></strong></p><small>AI concept. Links lead to similar gear. Check fit and compatibility. ${disclosure}</small>${rows}</section></div>
+ <section class="check"><h2>Gear checklist</h2><p>Check off what you own. <strong id="count" aria-live="polite"></strong></p><small>AI concept. Links lead to similar gear. Check fit and compatibility. ${disclosure}</small>${rows}<details class="budget"><summary>Plan my budget</summary><p>Set your own limit in USD for each item you still need.</p>${d.items.map(([name], j) => `<label><span>${name}</span>$ <input type="number" inputmode="decimal" min="0" max="999999" step="0.01" placeholder="0" data-budget="${i}-${j}"></label>`).join("")}<output id="sum"></output></details></section></div>
  <h2>Keep exploring</h2><div class="grid more">${[more, (i + 2) % 9, (i + 4) % 9].map(card).join("")}</div></main>`;
   fs.mkdirSync("docs" + d.url, { recursive: true });
   write(
