@@ -1,0 +1,301 @@
+[
+  {
+    "name": "The Forest Office",
+    "cat": "Workspace",
+    "n": "Put the screen perpendicular to the window to keep reflections off the glass. A warm pool of light at the end of the desk softens the contrast after sunset.",
+    "img": "/images/0.webp",
+    "items": [
+      [
+        "Ultrawide monitor",
+        "450",
+        "55",
+        "40"
+      ],
+      [
+        "Amber mushroom lamp",
+        "65",
+        "78",
+        "43"
+      ],
+      [
+        "Leather desk chair",
+        "300",
+        "56",
+        "70"
+      ],
+      [
+        "Walnut desk",
+        "450"
+      ],
+      [
+        "Bookshelf speakers",
+        "180"
+      ]
+    ],
+    "slug": "forest-office",
+    "topic": "Walnut home office",
+    "plan": "Before buying a deeper desk, sit in your usual chair and mark the farthest point you can reach comfortably. Keep the keyboard and volume controls inside that arc. Put the speakers on either side of the monitor and move the lamp until its reflection disappears from the black screen.",
+    "tip": "Keep your existing desk. A warm lamp and a single wide desk mat can bring the same palette to a lighter surface.",
+    "url": "/setups/forest-office/"
+  },
+  {
+    "name": "The Morning Ritual",
+    "cat": "Coffee",
+    "n": "Keep the grinder beside the machine and leave a clear landing spot for a hot pitcher. Check the overhead space needed to lift the water tank before adding a shelf.",
+    "img": "/images/1.webp",
+    "items": [
+      [
+        "Espresso machine",
+        "500",
+        "48",
+        "55"
+      ],
+      [
+        "Burr grinder",
+        "165",
+        "81",
+        "53"
+      ],
+      [
+        "Stoneware cups",
+        "34"
+      ],
+      [
+        "Milk pitcher",
+        "18"
+      ],
+      [
+        "Espresso scale",
+        "30"
+      ]
+    ],
+    "slug": "espresso-bar",
+    "topic": "Compact espresso bar",
+    "plan": "Lay out three zones from left to right for grinding, brewing and cleanup. Place your tallest cup under the proposed spout height and check whether the steam wand can swing clear of the wall. Leave a towel beside the machine for the first few mornings and see where the mess lands.",
+    "tip": "Buy a grinder that can make fine espresso adjustments before spending on matching cups or a station organizer.",
+    "url": "/setups/espresso-bar/"
+  },
+  {
+    "name": "The Apex Rig",
+    "cat": "Gaming",
+    "n": "Set the seat and pedals first, then bring the wheel toward you. Tape out the frame and leave room on one side to climb in. Assumes you already own a compatible gaming PC.",
+    "img": "/images/2.webp",
+    "items": [
+      [
+        "Racing cockpit with seat",
+        "440",
+        "79",
+        "62"
+      ],
+      [
+        "Wheel and pedals set",
+        "320",
+        "48",
+        "55"
+      ],
+      [
+        "Curved gaming monitor",
+        "390"
+      ],
+      [
+        "Monitor stand",
+        "125"
+      ]
+    ],
+    "slug": "sim-racing",
+    "topic": "Home sim racing cockpit",
+    "plan": "Mock up the seat with a dining chair. Set a box where the pedals will go and hold your hands at wheel height. Measure that distance and compare it with the rig’s adjustment range. Check the mounting pattern for both the wheelbase and pedals before you order.",
+    "tip": "Try a wheel stand and your own display first. A full frame makes more sense once you know where the rig can stay.",
+    "url": "/setups/sim-racing/"
+  },
+  {
+    "name": "Sunday Vinyl",
+    "cat": "Audio",
+    "n": "Leave the receiver vents clear and give the turntable its own stable surface. Pair a turntable with a built-in phono preamp with a receiver line input.",
+    "img": "/images/3.webp",
+    "items": [
+      [
+        "Turntable with preamp",
+        "280"
+      ],
+      [
+        "Stereo receiver",
+        "260"
+      ],
+      [
+        "Passive bookshelf speakers",
+        "245"
+      ],
+      [
+        "Record cabinet",
+        "245"
+      ],
+      [
+        "Brass table lamp",
+        "65"
+      ]
+    ],
+    "slug": "vinyl-listening",
+    "topic": "Vinyl listening corner",
+    "plan": "Set the speakers about as far apart as each is from your seat. Play a familiar vocal track and turn the speakers inward a little at a time until the voice feels centered. Keep the turntable out of the speakers’ vibration path.",
+    "tip": "If you already own powered speakers with a line input, pair them directly with a turntable that has a line output and skip the receiver.",
+    "url": "/setups/vinyl-listening/"
+  },
+  {
+    "name": "Cinema at Dusk",
+    "cat": "Outdoors",
+    "n": "Choose the screen position first, away from porch lights. Check the projector throw distance before setting the seating line and bring electronics indoors after the show.",
+    "img": "/images/4.webp",
+    "items": [
+      [
+        "Portable projector",
+        "550"
+      ],
+      [
+        "Outdoor movie screen",
+        "110"
+      ],
+      [
+        "Outdoor lounge seating",
+        "400"
+      ],
+      [
+        "Outdoor string lights",
+        "30"
+      ]
+    ],
+    "slug": "backyard-cinema",
+    "topic": "Backyard movie night",
+    "plan": "Hang a sheet temporarily to test where the picture will land. After dark, check the view from the lowest cushion and the farthest chair. Put the projector where guests can walk past without crossing the beam.",
+    "tip": "Try your existing seating and borrow a projector for one evening before choosing a permanent screen size.",
+    "url": "/setups/backyard-cinema/"
+  },
+  {
+    "name": "The Quiet Desk",
+    "cat": "Workspace",
+    "n": "Keep the middle of the desk clear for paper. Push the lamp to the side opposite your writing hand and run a single cable tray underneath.",
+    "img": "/images/5.webp",
+    "items": [
+      [
+        "Oak writing desk",
+        "245"
+      ],
+      [
+        "Silver monitor",
+        "285"
+      ],
+      [
+        "Adjustable task lamp",
+        "65"
+      ],
+      [
+        "Wood desk chair",
+        "145"
+      ],
+      [
+        "Under desk cable tray",
+        "20"
+      ]
+    ],
+    "slug": "quiet-desk",
+    "topic": "Minimal writing desk",
+    "plan": "Open your largest notebook beside your keyboard. The width of both together tells you more about desk size than an empty showroom surface. Check how much depth the monitor base uses before choosing a shallow desk.",
+    "tip": "Try moving the desk near a side window and gathering the cords under the back edge before replacing furniture.",
+    "url": "/setups/quiet-desk/"
+  },
+  {
+    "name": "Across the Table",
+    "cat": "Audio",
+    "n": "For two speakers, use separate microphone channels. Put the arms on opposite edges so neither guest has to look past a stand.",
+    "img": "/images/6.webp",
+    "items": [
+      [
+        "Pair of dynamic XLR microphones",
+        "190"
+      ],
+      [
+        "Pair of microphone arms",
+        "110"
+      ],
+      [
+        "Two input audio interface",
+        "170"
+      ],
+      [
+        "Pair of XLR cables",
+        "28"
+      ],
+      [
+        "Round wood table",
+        "220"
+      ]
+    ],
+    "slug": "podcast-studio",
+    "topic": "Two-person podcast studio",
+    "plan": "Record a minute of conversation with both voices on separate tracks. Listen for table bumps and room reflections. Test the arm clamps against the table edge, including any apron under the top, and leave room for both guests to gesture.",
+    "tip": "Start with the softest furnished room available. Curtains and a rug are worth trying before buying acoustic treatment.",
+    "url": "/setups/podcast-studio/"
+  },
+  {
+    "name": "After Sundown",
+    "cat": "Outdoors",
+    "n": "Start with a wide view of the Moon. Pack a dim red light for finding eyepieces and a low stool so you can observe comfortably for longer.",
+    "img": "/images/7.webp",
+    "items": [
+      [
+        "Refractor telescope with tripod",
+        "320"
+      ],
+      [
+        "Red flashlight",
+        "16"
+      ],
+      [
+        "Folding observing stool",
+        "42"
+      ],
+      [
+        "Telescope carrying case",
+        "55"
+      ]
+    ],
+    "slug": "backyard-astronomy",
+    "topic": "Backyard astronomy kit",
+    "plan": "In daylight, find a level patch with a clear view and room around the tripod. At night, use the lowest magnification first. Practice bringing a bright lunar feature back into view before switching eyepieces.",
+    "tip": "Start with binoculars you already have and learn the view from your own backyard before committing to a telescope.",
+    "url": "/setups/backyard-astronomy/"
+  },
+  {
+    "name": "First Chords",
+    "cat": "Music",
+    "n": "A small practice amp with a headphone output makes late sessions possible. Keep a tuner clipped to the headstock and the guitar within reach of your favorite chair.",
+    "img": "/images/8.webp",
+    "items": [
+      [
+        "Electric guitar",
+        "230"
+      ],
+      [
+        "Practice amp with headphone jack",
+        "110"
+      ],
+      [
+        "Guitar stand",
+        "28"
+      ],
+      [
+        "Instrument cable",
+        "16"
+      ],
+      [
+        "Clip on tuner",
+        "15"
+      ]
+    ],
+    "slug": "electric-guitar",
+    "topic": "Beginner electric guitar corner",
+    "plan": "Sit in your practice chair and check that the arms clear the guitar body. Put the amp controls within reach and leave the cable clear of the walkway. Keep a pick and a short practice list on the amp.",
+    "tip": "A clip-on tuner can wait if you have a tuning app. Put that money toward a comfortable instrument you have tried in person.",
+    "url": "/setups/electric-guitar/"
+  }
+]
