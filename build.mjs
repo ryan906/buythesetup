@@ -3,6 +3,7 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
+const version = "4";
 const origin = "https://buythesetup.com",
   header = read("header.html"),
   footer = read("footer.html");
@@ -33,16 +34,16 @@ for (const d of data)
     );
     if (!asin) url.searchParams.set("k", item.query || item.key);
     if (tag) url.searchParams.set("tag", tag);
-    item.link = `<a class="buy" target="_blank" rel="noopener nofollow${tag ? " sponsored" : ""}" href="${esc(url.href)}">${asin ? "View on Amazon" : "Find similar on Amazon"} ↗${tag ? " (paid link)" : ""}</a>`;
+    item.link = `<a class="buy" target="_blank" rel="noopener nofollow${tag ? " sponsored" : ""}" href="${esc(url.href)}">${asin ? "View on Amazon" : "Search Amazon"} ↗${tag ? " (paid link)" : ""}</a>`;
   }
 for (const key of Object.keys(products)) if (!ids.has(key)) throw Error(key);
 function page(path, name, description, img, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} | BuyTheSetup</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${origin + path}"><meta property="og:url" content="${origin + path}"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin + img}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=3"></head><body id="top">${header}${body}
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=${version}"></head><body id="top">${header}${body}
 ${disclosure ? '<p class="notice">' + disclosure + "</p>" : ""}${footer}
-<script src="/catalog.js?v=3"></script><script src="/site.js?v=3"></script></body></html>`;
+<script src="/catalog.js?v=${version}"></script><script src="/site.js?v=${version}"></script></body></html>`;
 }
 function card(i) {
   let d = data[i];

@@ -993,3 +993,8 @@ details p {
 .check {
   scroll-margin-top: 24px;
 }
+.lineup {flex-wrap: wrap}
+.lineup .buy {min-height: 40px; padding: 9px 15px; background: #edf5ff; border-radius: 25px; text-align: center; font-size: 13px; font-weight: 600}
+.lineup .buy:hover {background: #dcecff; text-decoration:none}
+.lineup label {min-height: 38px}
+.focus .buy {font-size: 15px}
