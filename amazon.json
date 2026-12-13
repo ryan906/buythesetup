@@ -1,4 +1,32 @@
 {
   "trackingId": "",
-  "products": {}
+  "setupTags": {},
+  "products": {
+    "forest-office/Ultrawide monitor": "B09XTNY742",
+    "forest-office/Bookshelf speakers": "B016P9HJIA",
+    "espresso-bar/Espresso machine": "B0B1JPPG2L",
+    "espresso-bar/Burr grinder": "B0BW272XCV",
+    "sim-racing/Racing cockpit with seat": "B0CGVKF54H",
+    "sim-racing/Wheel and pedals set": "B017RBNOI4",
+    "sim-racing/Curved gaming monitor": "B09XTNY742",
+    "vinyl-listening/Turntable with preamp": "B07N3XJ66N",
+    "vinyl-listening/Stereo receiver": "B07CHRXZ8P",
+    "vinyl-listening/Passive bookshelf speakers": "B00O8YLMVA",
+    "backyard-cinema/Portable projector": "B0BDQ84L6Z",
+    "backyard-cinema/Outdoor movie screen": "B00MAPCZGA",
+    "quiet-desk/Silver monitor": "B09DTDRJWP",
+    "quiet-desk/Adjustable task lamp": "B017NOD2PU",
+    "quiet-desk/Under desk cable tray": "B089B4XZM4",
+    "podcast-studio/Pair of dynamic XLR microphones": "B000CZ0R42",
+    "podcast-studio/Pair of microphone arms": "B097376LKF",
+    "podcast-studio/Two input audio interface": "B0C5JRTS3Y",
+    "podcast-studio/Pair of XLR cables": "B01JNLUA5G",
+    "backyard-astronomy/Refractor telescope with tripod": "B083JW2YJ5",
+    "backyard-astronomy/Red flashlight": "B0000665V5",
+    "electric-guitar/Electric guitar": "B0BVGSWXDY",
+    "electric-guitar/Practice amp with headphone jack": "B001L8PIFW",
+    "electric-guitar/Guitar stand": "B07BBMHN7V",
+    "electric-guitar/Instrument cable": "B07MVZQXRZ",
+    "electric-guitar/Clip on tuner": "B01IBI88R4"
+  }
 }

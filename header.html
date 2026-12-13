@@ -1,1 +1,24 @@
-<header><button class=brand onclick="location.href='/'"><svg viewBox="0 0 32 32" style="stroke:none;fill:currentColor"><path d="M0 9 16 1 32 9 16 17ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"/></svg>BuyTheSetup</button><button class=browse onclick="choose('All')">Explore</button><button class=browse onclick="categories()">Categories <svg style="width:15px" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button class=push id=search aria-label=Search onclick="searchBox()"></button><button id=saved aria-label="Saved setups" onclick="choose('Saved')"></button></header>
+<header>
+  <a class="brand" href="/"
+    ><svg viewBox="0 0 32 32" style="stroke: none; fill: currentColor">
+      <path
+        d="M0 9 16 1 32 9 16 17ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"
+      /></svg
+    >BuyTheSetup</a
+  >
+  <button class="browse" onclick="choose('All')">Explore</button>
+  <button class="browse" onclick="categories()">
+    Categories <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <button
+    class="push"
+    id="search"
+    aria-label="Search"
+    onclick="searchBox()"
+  ></button>
+  <button
+    id="saved"
+    aria-label="Saved setups"
+    onclick="choose('Saved')"
+  ></button>
+</header>

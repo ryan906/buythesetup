@@ -19,37 +19,93 @@ function persist() {
   } catch {}
 }
 const cats = ["All", ...new Set(data.map((d) => d.cat))];
+const story = document.querySelector("#story");
+const plus = icon("M5 12H19M12 5V19");
+function pin(i, j, x, y) {
+  const t = data[i].items[j];
+  return `<button class="pin" aria-label="${t.role}" style="left:${x}%;top:${y}%" onclick="pick(${i},${j})">${plus}</button>`;
+}
+function showPins() {
+  if (story) {
+    let i = +story.dataset.i;
+    pins.innerHTML = data[i].items
+      .map((t, j) => (t.pos ? pin(i, j, ...t.pos) : ""))
+      .join("");
+    return;
+  }
+  let image = scene.querySelector("img");
+  if (!image.naturalWidth) return;
+  scene.querySelectorAll(".pin").forEach((p) => p.remove());
+  const w = scene.clientWidth,
+    h = scene.clientHeight,
+    s = Math.max(w / image.naturalWidth, h / image.naturalHeight),
+    offset = parseFloat(getComputedStyle(image).objectPosition) / 100;
+  data[slide].items.forEach((t, j) => {
+    if (!t.pos || j >= 3) return;
+    let x =
+        offset * 100 + ((t.pos[0] - offset * 100) * s * image.naturalWidth) / w,
+      y = 50 + ((t.pos[1] - 50) * s * image.naturalHeight) / h;
+    if (x > (w <= 700 ? 5 : 39) && x < 95 && y > 6 && y <= (w <= 700 ? 50 : 87))
+      scene.insertAdjacentHTML("beforeend", pin(slide, j, x, y));
+  });
+}
+function pick(i, j) {
+  const d = data[i],
+    t = d.items[j],
+    [x, y] = t.pos;
+  show(
+    `<div class="focusPhoto"><img src="${d.img}" alt="${d.name} concept" style="object-position:${x}% ${y}%; transform-origin:${x}% ${y}%"></div><div class="inner focus"><div class="role">${t.role}</div><h2>${t.name}</h2><p>${t.note}</p><small>Similar to the AI concept. ${disclosure}</small>${t.link}<a class="see" href="${d.url}#gear-${j}" onclick="modal.close();if(story)scopeList(false)">See in setup ${arrow}</a></div>`,
+  );
+}
 function feature(step = 0) {
   slide = (slide + step + 3) % 3;
-  let d = data[slide],
-    words = d.name.split(" "),
-    end = words.pop();
-  hero.innerHTML = `<img alt="${d.name}" src="${d.img}"><div class=shade></div><div class=copy><div class=eyebrow>Featured setup</div><h1>${words.join(" ")}<br>${end}</h1><a class=pill href="${d.url}">View setup ${arrow}</a></div><div class="row controls"><button class=circle aria-label=Previous onclick="feature(-1)" style="transform:rotate(180deg)">${arrow}</button><button class=circle aria-label=Next onclick="feature(1)">${arrow}</button><span>0${slide + 1}</span><div class=line><i style="margin-left:${slide * 33.33}%"></i></div>03</div>`;
-  let img = hero.querySelector("img");
-  img.onload = () => {
-    if (img !== hero.firstChild) return;
-    let w = hero.clientWidth,
-      h = hero.clientHeight,
-      s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-    d.items.forEach(([name, v, x, y], i) => {
-      if (!x) return;
-      let top = h / 2 + ((y - 50) * s * img.naturalHeight) / 100,
-        left = w / 2 + ((x - 50) * s * img.naturalWidth) / 100;
-      if (top > 25 && top < h - 25)
-        hero.insertAdjacentHTML(
-          "beforeend",
-          `<button class=pin style="left:${left}px;top:${top}px" aria-label="${name}" onclick="detail(slide,${i})">${icon("M5 12H19M12 5V19")}</button>`,
-        );
-    });
-  };
-}
-let lastWidth = innerWidth;
-window.onresize = () => {
-  if (!story && innerWidth !== lastWidth) {
-    lastWidth = innerWidth;
-    feature();
+  const d = data[slide];
+  if (step !== 0) {
+    scene.innerHTML =
+      '<img fetchpriority="high" src="' + d.img + '" alt="' + d.topic + '">';
   }
-};
+  const img = scene.querySelector("img");
+  img.onload = showPins;
+  showPins();
+  headline.innerHTML = d.name.replace(/ (\S+)$/, "<br>$1");
+  explore.href = d.url;
+  steps.innerHTML = data
+    .slice(0, 3)
+    .map(
+      (t, i) =>
+        `<button aria-label="${t.name}" onclick="feature(${i}-slide)" aria-pressed="${slide === i}"></button>`,
+    )
+    .join("");
+  featureSave.innerHTML = mark;
+  featureSave.setAttribute("aria-pressed", favorites.includes(slide));
+}
+function scopeList(core) {
+  essential.setAttribute("aria-pressed", core);
+  everything.setAttribute("aria-pressed", !core);
+  story
+    .querySelectorAll(".item")
+    .forEach((el) => (el.hidden = core && el.dataset.core !== "true"));
+  for (const input of story.querySelectorAll("[data-budget]"))
+    input.disabled =
+      core &&
+      data[+story.dataset.i].items[+input.dataset.budget.split("-")[1]].core ===
+        false;
+  sync();
+}
+async function shareGuide(btn) {
+  const url = location.href.split("#")[0];
+  try {
+    if (navigator.share) {
+      await navigator.share({ url, title: document.title });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    btn.textContent = "Copied ✓";
+    setTimeout(() => (btn.textContent = "Share ↗"), 2000);
+  } catch (e) {
+    if (e.name !== "AbortError") prompt("Copy this guide link", url);
+  }
+}
 function show(html) {
   panel.innerHTML = html;
   if (!modal.open) modal.showModal();
@@ -82,15 +138,20 @@ window.findSetups = (q) =>
   (results.innerHTML =
     data
       .map((d, i) =>
-        [d.name, d.topic, d.cat, d.items]
+        [
+          d.name,
+          d.topic,
+          d.cat,
+          d.keywords,
+          ...d.items.flatMap((it) => [it.role, it.name, it.key]),
+        ]
           .join(" ")
           .toLowerCase()
           .includes(q.toLowerCase().trim())
-          ? `<button class=result onclick="detail(${i})"><img alt="" src="${d.img}">${d.name}</button>`
+          ? `<button class=result onclick="detail(${i})"><img alt="" src="${d.img}"><span>${d.name}<small>${d.topic}</small></span></button>`
           : "",
       )
       .join("") || "<p>No matches. Try coffee, guitar or desk.</p>");
-const story = document.querySelector("#story");
 function detail(i, k = -1) {
   location.href = data[i].url + (k >= 0 ? "#gear-" + k : "");
 }
@@ -147,7 +208,10 @@ function sync() {
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on);
   });
+  if (!story)
+    featureSave.setAttribute("aria-pressed", favorites.includes(slide));
   if (story) {
+    saveBtn.setAttribute("aria-pressed", favorites.includes(+story.dataset.i));
     saveBtn.innerHTML =
       mark + (favorites.includes(+story.dataset.i) ? "Saved" : "Save setup");
     const checkboxes = [...story.querySelectorAll("input[type=checkbox]")];
@@ -164,8 +228,8 @@ function sync() {
       let cents = 0;
       for (const el of amounts) {
         const key = el.dataset.budget;
-        el.parentElement.hidden = !!owned[key];
-        if (!owned[key] && el.validity.valid && el.value)
+        el.parentElement.hidden = !!owned[key] || el.disabled;
+        if (!el.disabled && !owned[key] && el.validity.valid && el.value)
           cents += Math.round(el.valueAsNumber * 100);
       }
       document.querySelector("#sum").textContent =
@@ -186,7 +250,8 @@ function sync() {
     }
     updateBudget();
     document.querySelector("#count").textContent =
-      checkboxes.filter((c) => !c.checked).length + " left";
+      checkboxes.filter((c) => !c.checked && !c.closest(".item").hidden)
+        .length + " left";
   } else filterBy(cat);
 }
 function choose(x) {
@@ -202,8 +267,35 @@ if (!story) {
     cat = h;
     requestAnimationFrame(() => gallery.scrollIntoView());
   }
+  prev.innerHTML = icon("M15 5L8 12L15 19");
+  next.innerHTML = icon("M9 5L16 12L9 19");
   feature();
+  new ResizeObserver(showPins).observe(scene);
+  let start;
+  hero.addEventListener(
+    "touchstart",
+    (e) => {
+      start = e.touches[0];
+    },
+    { passive: true },
+  );
+  hero.addEventListener(
+    "touchend",
+    (e) => {
+      if (!start) return;
+      const end = e.changedTouches[0],
+        dx = end.clientX - start.clientX;
+      if (
+        Math.abs(dx) > 60 &&
+        Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 2
+      )
+        feature(dx < 0 ? 1 : -1);
+      start = null;
+    },
+    { passive: true },
+  );
 }
+if (story) showPins();
 window.addEventListener("pageshow", () => {
   try {
     favorites = JSON.parse(localStorage.bts || "[]");

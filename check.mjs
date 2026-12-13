@@ -1,0 +1,67 @@
+// Run the generator in isolation so the test tag never reaches the deployed files.
+import {
+  readFileSync,
+  writeFileSync,
+  mkdtempSync,
+  copyFileSync,
+  rmSync,
+  mkdirSync,
+} from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
+import assert from "node:assert/strict";
+const folder = mkdtempSync(join(tmpdir(), "setup-"));
+const json = (name) => JSON.parse(readFileSync(name, "utf8"));
+const guides = json("setups.json"),
+  conf = json("amazon.json");
+try {
+  mkdirSync(join(folder, "docs"));
+  for (const f of ["setups.json", "header.html", "footer.html", "build.mjs"])
+    copyFileSync(f, join(folder, f));
+  for (const trackingId of ["", "test-only-20"]) {
+    const setupTags = trackingId ? { [guides[0].slug]: "other-test-20" } : {};
+    writeFileSync(
+      join(folder, "amazon.json"),
+      JSON.stringify({ ...conf, trackingId, setupTags }),
+    );
+    execFileSync(process.execPath, ["build.mjs"], { cwd: folder });
+    const read = (f) => readFileSync(join(folder, "docs", f), "utf8");
+    assert(read("icon.svg").includes("M0 9"));
+    let total = 0;
+    for (const d of guides) {
+      const page = read(d.url.slice(1) + "index.html");
+      assert.equal(
+        page.includes(
+          "As an Amazon Associate I earn from qualifying purchases.",
+        ),
+        !!trackingId,
+      );
+      const links = [
+        ...page.matchAll(
+          /<a class="buy"[^>]*href="(https:\/\/www.amazon.com[^"]+)">([^<]+)<\/a>/g,
+        ),
+      ];
+      assert.equal(links.length, d.items.length);
+      links.forEach(([full, href, label], j) => {
+        const url = new URL(href.replaceAll("&amp;", "&"));
+        const item = d.items[j],
+          asin = conf.products[d.slug + "/" + item.key];
+        assert.equal(url.pathname, asin ? "/dp/" + asin : "/s");
+        assert.equal(
+          url.searchParams.get("tag"),
+          setupTags[d.slug] || trackingId || null,
+        );
+        if (!asin)
+          assert.equal(url.searchParams.get("k"), item.query || item.key);
+        assert.equal(label.includes("paid link"), !!trackingId);
+        assert.equal(full.includes("sponsored"), !!trackingId);
+        total++;
+      });
+    }
+    assert.equal(read("catalog.js").split("www.amazon.com/").length - 1, total);
+    console.log(total, trackingId ? "tagged" : "untagged", "links OK");
+  }
+} finally {
+  rmSync(folder, { recursive: true, force: true });
+}

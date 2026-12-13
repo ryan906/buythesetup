@@ -1,102 +1,110 @@
 import fs from "node:fs";
 const read = (p) => fs.readFileSync(p, "utf8"),
-  write = (p, v) => fs.writeFileSync("docs/" + p, v);
+  write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
-  { trackingId: tag, products } = JSON.parse(read("amazon.json"));
-if (tag && !/^[a-zA-Z0-9_-]+-20$/.test(tag))
-  throw Error("Check Amazon US tracking ID");
+  { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
 const origin = "https://buythesetup.com",
   header = read("header.html"),
   footer = read("footer.html");
-const disclosure = tag
-  ? "As an Amazon Associate I earn from qualifying purchases."
-  : "";
 const esc = (s) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+const disclosure = trackingId
+  ? "As an Amazon Associate I earn from qualifying purchases."
+  : "";
 const ids = new Set();
-function link(d, name) {
-  const id = d.slug + "/" + name;
-  ids.add(id);
-  const asin = products[id];
-  if (asin && !/^[A-Z0-9]{10}$/.test(asin)) throw Error("Check ASIN for " + id);
-  const url = new URL(
-    asin ? "https://www.amazon.com/dp/" + asin : "https://www.amazon.com/s",
-  );
-  if (!asin) url.searchParams.set("k", name);
-  if (tag) url.searchParams.set("tag", tag);
-  return (
-    '<a target="_blank" rel="noopener nofollow ' +
-    (tag ? "sponsored" : "") +
-    '" href="' +
-    esc(url.href) +
-    '">' +
-    (asin ? "View on Amazon" : "Search Amazon") +
-    " ↗" +
-    (tag ? " (paid link)" : "") +
-    "</a>"
-  );
-}
+if (
+  Object.keys(setupTags).some(
+    (s) => !trackingId || !data.some((d) => d.slug === s),
+  )
+)
+  throw Error("Setup tracking needs a default tag and valid slug");
+for (const tag of [trackingId, ...Object.values(setupTags)])
+  if (tag && !/^[a-zA-Z0-9_-]+-20$/.test(tag))
+    throw Error("Invalid US tracking ID");
+for (const d of data)
+  for (const item of d.items) {
+    const key = d.slug + "/" + item.key,
+      asin = products[key],
+      tag = setupTags[d.slug] || trackingId;
+    ids.add(key);
+    if (asin && !/^[A-Z0-9]{10}$/.test(asin)) throw Error(key);
+    const url = new URL(
+      asin ? "https://www.amazon.com/dp/" + asin : "https://www.amazon.com/s",
+    );
+    if (!asin) url.searchParams.set("k", item.query || item.key);
+    if (tag) url.searchParams.set("tag", tag);
+    item.link = `<a class="buy" target="_blank" rel="noopener nofollow${tag ? " sponsored" : ""}" href="${esc(url.href)}">${asin ? "View on Amazon" : "Find similar on Amazon"} ↗${tag ? " (paid link)" : ""}</a>`;
+  }
+for (const key of Object.keys(products)) if (!ids.has(key)) throw Error(key);
 function page(path, name, description, img, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} | BuyTheSetup</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${origin + path}"><meta property="og:url" content="${origin + path}"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin + img}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css"></head><body>${header}${body}
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=3"></head><body id="top">${header}${body}
 ${disclosure ? '<p class="notice">' + disclosure + "</p>" : ""}${footer}
-<script src="/catalog.js"></script><script src="/site.js"></script></body></html>`;
+<script src="/catalog.js?v=3"></script><script src="/site.js?v=3"></script></body></html>`;
 }
 function card(i) {
   let d = data[i];
-  return `<article data-idx="${i}"><a class="card" href="${d.url}"><div class="photo"><img loading="lazy" src="${d.img}" alt="${d.topic}"></div><small>${d.cat} &nbsp; / &nbsp; ${d.items.length} items</small><h3>${d.name}</h3></a><button class="circle save" aria-label="Save ${d.name}" onclick="toggle(${i})"></button></article>`;
+  return `<article data-idx="${i}"><a class="card" href="${d.url}"><div class="photo"><img loading="lazy" src="${d.img}" alt="${d.topic}"></div><div class="legend"><div><h3>${d.name}</h3><span>${d.topic}</span></div><span class="qty">${d.items.length} items</span></div></a><button class="circle save" aria-label="Save ${d.name}" onclick="toggle(${i})"></button></article>`;
 }
 write(
   "index.html",
   page(
     "/",
     "Explore room ideas, desks and hobby setups",
-    "Browse illustrated spaces, plan your layout and build a personal gear checklist for work, music, gaming and more.",
+    "See how a room comes together. Explore home offices, espresso bars and hobby spaces, with a practical guide to every piece.",
     data[0].img,
-    `<section class="hero" id="hero"><img src="/images/0.webp" alt="Walnut home office"><div class="copy"><h1>The Forest Office</h1><a class="pill" href="/setups/forest-office/">View setup</a></div></section><main id="gallery"><div class="row heading"><h2 id="title">Explore setups</h2><nav id="filters"></nav></div><div class="grid" id="cards">${[1, 2, 3, 4, 5, 6, 7, 8, 0].map(card).join("")}</div><p id="empty" hidden>Use the bookmark on a setup to keep it here on this device.</p></main>`,
+    `
+<section class="hero" id="hero" aria-label="Featured setups">
+<div id="scene"><img fetchpriority="high" src="/images/0.webp" alt="Walnut home office"></div>
+<div class="copy"><div class="kicker">Featured setup</div><h1 id="headline">The Forest<br>Office</h1>
+<div class="actions"><a class="pill" id="explore" href="/setups/forest-office/">Explore setup <svg viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12 14 19"/></svg></a><button class="circle" id="featureSave" onclick="toggle(slide)" aria-label="Save featured setup"></button></div></div>
+<div class="foot"><div id="steps"></div><div class="actions"><button class="circle" id="prev" aria-label="Previous setup" onclick="feature(-1)"></button><button class="circle" id="next" aria-label="Next setup" onclick="feature(1)"></button></div></div></section>
+<main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><nav id="filters" aria-label="Filter setups"></nav></div><div class="grid" id="cards">${[1, 2, 3, 4, 5, 6, 7, 8, 0].map(card).join("")}</div><p id="empty" hidden>Tap a bookmark to save a setup on this device.</p></main>`,
   ),
 );
 data.forEach((d, i) => {
   const rows = d.items
     .map(
-      ([name], j) =>
-        `<div class="item" id="gear-${j}"><label><input type="checkbox" data-key="${i}-${j}">${name}</label>${link(d, name)}</div>`,
+      (t, j) =>
+        `<div id="gear-${j}" class="item" data-core="${t.core}"><div class="role">${t.role}</div><h3>${t.name}</h3><p>${t.note}</p><div class="lineup">${t.link}<label><input type="checkbox" data-key="${i}-${j}">I own this</label></div></div>`,
     )
     .join("");
-  const more = [5, 3, 0, 8, 7, 6, 0, 4, 6][i];
-  const body = `<main id="story" data-i="${i}"><a href="/#gallery">← All setups</a><div class="spread"><div><div class="eyebrow">${d.cat} · ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p></div><img src="${d.img}" alt="${d.topic} concept"></div>
- <div class="columns"><section><h2>Plan the space</h2><p>${d.plan}</p><h3>Where to save</h3><p>${d.tip}</p><button id="saveBtn" class="pill dark" onclick="toggle(${i})">Save setup</button></section>
- <section class="check"><h2>Gear checklist</h2><p>Check off what you own. <strong id="count" aria-live="polite"></strong></p><small>AI concept. Links lead to similar gear. Check fit and compatibility. ${disclosure}</small>${rows}<details class="budget"><summary>Plan my budget</summary><p>Set your own limit in USD for each item you still need.</p>${d.items.map(([name], j) => `<label><span>${name}</span>$ <input type="number" inputmode="decimal" min="0" max="999999" step="0.01" placeholder="0" data-budget="${i}-${j}"></label>`).join("")}<output id="sum"></output></details></section></div>
- <h2>Keep exploring</h2><div class="grid more">${[more, (i + 2) % 9, (i + 4) % 9].map(card).join("")}</div></main>`;
+  const plan = d.items
+    .map(
+      ({ name }, j) =>
+        `<label><span>${name}</span>$ <input type="number" inputmode="decimal" min="0" max="999999" step="0.01" placeholder="0" data-budget="${i}-${j}"></label>`,
+    )
+    .join("");
+  const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
+ <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" alt="${d.topic} concept" fetchpriority="high"><div id="pins"></div></div>
+ <div class="caption">AI concept · Select a marker to explore similar gear</div>
+ <div class="intro"><div class="role">${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
+ <details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
+ <details><summary>Where to save</summary><p>${d.tip}</p></details></section>
+ <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
+ <small>Product picks may differ from the image. ${disclosure}</small>${rows}
+ <details class="budget"><summary>Plan my budget <span id="count"></span></summary><p>Enter a limit for each item you still need. Saved on this device in USD.</p>${plan}<output id="sum"></output></details></section></div>
+ <h2>Keep exploring</h2><div class="grid more">${d.related.map(card).join("")}</div></main>`;
   fs.mkdirSync("docs" + d.url, { recursive: true });
   write(
     d.url.slice(1) + "index.html",
     page(d.url, d.name + " — " + d.topic, d.n, d.img, body),
   );
 });
-for (const id of Object.keys(products))
-  if (!ids.has(id)) throw Error("Unknown product " + id);
 write(
   "catalog.js",
-  "const data=" +
-    JSON.stringify(
-      data.map(({ name, img, cat, topic, url, items }) => ({
-        name,
-        img,
-        cat,
-        topic,
-        url,
-        items,
-      })),
-    ) +
+  "const disclosure=" +
+    JSON.stringify(disclosure) +
+    ",data=" +
+    JSON.stringify(data.map(({ plan, tip, n, ...rest }) => rest)) +
     ";",
 );
 write(
   "icon.svg",
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#20221f"/><g transform="translate(3,3) scale(.81)" fill="white">' +
-    header.match(/<path [^>]+>/)[0] +
+    header.match(/<path\s+[^>]+>/)[0] +
     "</g></svg>",
 );
 write(

@@ -2,144 +2,313 @@
   {
     "name": "The Forest Office",
     "cat": "Workspace",
-    "n": "Put the screen perpendicular to the window to keep reflections off the glass. A warm pool of light at the end of the desk softens the contrast after sunset.",
+    "n": "Set the screen at a right angle to the window to keep reflections off the glass. Aim the lamp at the desk so you can leave the overhead lights off after sunset.",
     "img": "/images/0.webp",
     "items": [
-      [
-        "Ultrawide monitor",
-        "450",
-        "55",
-        "40"
-      ],
-      [
-        "Amber mushroom lamp",
-        "65",
-        "78",
-        "43"
-      ],
-      [
-        "Leather desk chair",
-        "300",
-        "56",
-        "70"
-      ],
-      [
-        "Walnut desk",
-        "450"
-      ],
-      [
-        "Bookshelf speakers",
-        "180"
-      ]
+      {
+        "key": "Ultrawide monitor",
+        "name": "LG 34WP60C-B",
+        "role": "34-inch ultrawide",
+        "note": "A single curved display leaves room for two windows without a seam down the middle. Check the stand depth against your desk.",
+        "pos": [
+          55,
+          39
+        ],
+        "core": true
+      },
+      {
+        "key": "Amber mushroom lamp",
+        "name": "Amber dome lamp",
+        "role": "Desk lighting",
+        "note": "Look for a shade that hides the bulb at eye level. A dimmer helps keep the glow out of the screen.",
+        "pos": [
+          78,
+          42
+        ],
+        "core": false,
+        "query": "amber orange dome mushroom table lamp dimmable"
+      },
+      {
+        "key": "Leather desk chair",
+        "name": "Leather office chair",
+        "role": "Seating",
+        "note": "Measure the gap below the drawers before choosing armrests. An adjustable seat is worth more here than a matching finish.",
+        "pos": [
+          56,
+          69
+        ],
+        "core": true,
+        "query": "black leather adjustable office chair low back"
+      },
+      {
+        "key": "Walnut desk",
+        "name": "Walnut desk",
+        "role": "Work surface",
+        "note": "Measure your monitor and both speakers side by side. Add a little space at each end before choosing a top.",
+        "pos": [
+          68,
+          62
+        ],
+        "core": true,
+        "query": "walnut executive desk wide drawers"
+      },
+      {
+        "key": "Bookshelf speakers",
+        "name": "Edifier R1280T",
+        "role": "Powered speakers",
+        "note": "These plug into an analog audio output without a separate receiver. Check your computer for a headphone jack.",
+        "pos": [
+          39,
+          48
+        ],
+        "core": false
+      }
     ],
     "slug": "forest-office",
     "topic": "Walnut home office",
     "plan": "Before buying a deeper desk, sit in your usual chair and mark the farthest point you can reach comfortably. Keep the keyboard and volume controls inside that arc. Put the speakers on either side of the monitor and move the lamp until its reflection disappears from the black screen.",
     "tip": "Keep your existing desk. A warm lamp and a single wide desk mat can bring the same palette to a lighter surface.",
-    "url": "/setups/forest-office/"
+    "url": "/setups/forest-office/",
+    "caption": "A walnut desk, warm light and a wide view.",
+    "keywords": "monitor lamp office chair speakers",
+    "related": [
+      5,
+      3,
+      6
+    ],
+    "reference": [
+      "LG monitor dimensions",
+      "https://www.lg.com/us/monitors/lg-34wp60c-b-ultrawide-monitor"
+    ]
   },
   {
     "name": "The Morning Ritual",
     "cat": "Coffee",
-    "n": "Keep the grinder beside the machine and leave a clear landing spot for a hot pitcher. Check the overhead space needed to lift the water tank before adding a shelf.",
-    "img": "/images/1.webp",
+    "n": "Leave a landing spot beside the steam wand for a hot pitcher. Before fitting a shelf, check how much room you need to lift the tank out.",
+    "img": "/images/1.webp?v=3",
     "items": [
-      [
-        "Espresso machine",
-        "500",
-        "48",
-        "55"
-      ],
-      [
-        "Burr grinder",
-        "165",
-        "81",
-        "53"
-      ],
-      [
-        "Stoneware cups",
-        "34"
-      ],
-      [
-        "Milk pitcher",
-        "18"
-      ],
-      [
-        "Espresso scale",
-        "30"
-      ]
+      {
+        "key": "Espresso machine",
+        "name": "Breville Bambino",
+        "role": "Espresso machine",
+        "note": "For someone who likes steaming milk by hand. Leave a gap on the right for the wand and room above to refill the tank.",
+        "pos": [
+          60,
+          48
+        ],
+        "core": true
+      },
+      {
+        "key": "Burr grinder",
+        "name": "Baratza Encore ESP",
+        "role": "Burr grinder",
+        "note": "Choose the ESP version for finer adjustments in the espresso range. It also handles filter coffee.",
+        "pos": [
+          79,
+          45
+        ],
+        "core": true
+      },
+      {
+        "key": "Stoneware cups",
+        "name": "Stoneware cups",
+        "role": "Serveware",
+        "note": "Measure the space under the spouts with your scale in place. Low, wide cups leave more headroom.",
+        "pos": [
+          58,
+          30
+        ],
+        "core": false,
+        "query": "low stoneware cappuccino cups 6 oz pair"
+      },
+      {
+        "key": "Milk pitcher",
+        "name": "Stainless milk pitcher",
+        "role": "Milk steaming",
+        "note": "Check the machine box first. A second small pitcher is useful when making two kinds of milk back to back.",
+        "pos": [
+          85,
+          78
+        ],
+        "core": false,
+        "query": "12 oz stainless steel milk frothing pitcher"
+      },
+      {
+        "key": "Espresso scale",
+        "name": "Compact espresso scale",
+        "role": "Coffee scale",
+        "note": "Check the depth of your drip tray. A small scale with a timer lets you repeat yesterday’s shot.",
+        "pos": null,
+        "core": false,
+        "query": "mini espresso scale timer 0.1g"
+      }
     ],
     "slug": "espresso-bar",
     "topic": "Compact espresso bar",
     "plan": "Lay out three zones from left to right for grinding, brewing and cleanup. Place your tallest cup under the proposed spout height and check whether the steam wand can swing clear of the wall. Leave a towel beside the machine for the first few mornings and see where the mess lands.",
     "tip": "Buy a grinder that can make fine espresso adjustments before spending on matching cups or a station organizer.",
-    "url": "/setups/espresso-bar/"
+    "url": "/setups/espresso-bar/",
+    "caption": "A compact espresso bar for slow mornings.",
+    "keywords": "espresso coffee grinder kitchen latte",
+    "related": [
+      3,
+      5,
+      0
+    ],
+    "reference": [
+      "Baratza’s espresso guide",
+      "https://www.baratza.com/en-us/blog/product-guides/dialing-in-espresso"
+    ]
   },
   {
     "name": "The Apex Rig",
     "cat": "Gaming",
     "n": "Set the seat and pedals first, then bring the wheel toward you. Tape out the frame and leave room on one side to climb in. Assumes you already own a compatible gaming PC.",
-    "img": "/images/2.webp",
+    "img": "/images/2.webp?v=3",
     "items": [
-      [
-        "Racing cockpit with seat",
-        "440",
-        "79",
-        "62"
-      ],
-      [
-        "Wheel and pedals set",
-        "320",
-        "48",
-        "55"
-      ],
-      [
-        "Curved gaming monitor",
-        "390"
-      ],
-      [
-        "Monitor stand",
-        "125"
-      ]
+      {
+        "key": "Racing cockpit with seat",
+        "name": "Playseat Challenge X",
+        "role": "Folding cockpit",
+        "note": "A folding alternative to the fixed rig shown. Check that the stored frame will clear your closet door with the wheel attached.",
+        "pos": [
+          86,
+          44
+        ],
+        "core": false
+      },
+      {
+        "key": "Wheel and pedals set",
+        "name": "Logitech G29",
+        "role": "Wheel and pedals",
+        "note": "The place to start if you have a PC or PlayStation. Xbox owners should look at the G920 instead.",
+        "pos": [
+          69,
+          48
+        ],
+        "core": true
+      },
+      {
+        "key": "Curved gaming monitor",
+        "name": "LG 34WP60C-B",
+        "role": "Curved ultrawide",
+        "note": "For a PC that supports 21:9. Try your current display first, especially on a console.",
+        "pos": [
+          59,
+          31
+        ],
+        "core": false
+      },
+      {
+        "key": "Monitor stand",
+        "name": "Freestanding monitor stand",
+        "role": "Screen mount",
+        "note": "Choose a stand by VESA pattern and weight. A floor stand keeps wheel vibration off the screen.",
+        "pos": [
+          53,
+          68
+        ],
+        "core": false,
+        "query": "single monitor floor stand sim racing VESA 34 inch"
+      }
     ],
     "slug": "sim-racing",
     "topic": "Home sim racing cockpit",
     "plan": "Mock up the seat with a dining chair. Set a box where the pedals will go and hold your hands at wheel height. Measure that distance and compare it with the rig’s adjustment range. Check the mounting pattern for both the wheelbase and pedals before you order.",
     "tip": "Try a wheel stand and your own display first. A full frame makes more sense once you know where the rig can stay.",
-    "url": "/setups/sim-racing/"
+    "url": "/setups/sim-racing/",
+    "caption": "A foldaway cockpit for racing after hours.",
+    "keywords": "racing simulator driving wheel pc ps5",
+    "related": [
+      0,
+      4,
+      5
+    ],
+    "reference": [
+      "Logitech platform compatibility",
+      "https://www.logitechg.com/en-us/shop/p/driving-force-racing-wheel.941-000143"
+    ]
   },
   {
     "name": "Sunday Vinyl",
     "cat": "Audio",
-    "n": "Leave the receiver vents clear and give the turntable its own stable surface. Pair a turntable with a built-in phono preamp with a receiver line input.",
+    "n": "Use the turntable’s LINE setting with a receiver’s line input. If you already have powered speakers with a line input, you can skip the receiver and passive pair.",
     "img": "/images/3.webp",
     "items": [
-      [
-        "Turntable with preamp",
-        "280"
-      ],
-      [
-        "Stereo receiver",
-        "260"
-      ],
-      [
-        "Passive bookshelf speakers",
-        "245"
-      ],
-      [
-        "Record cabinet",
-        "245"
-      ],
-      [
-        "Brass table lamp",
-        "65"
-      ]
+      {
+        "key": "Turntable with preamp",
+        "name": "Audio-Technica AT-LP60X",
+        "role": "Automatic turntable",
+        "note": "The built-in preamp gives you two ways to start. Use LINE with powered speakers or a receiver’s line input.",
+        "pos": [
+          73,
+          44
+        ],
+        "core": true
+      },
+      {
+        "key": "Stereo receiver",
+        "name": "Sony STR-DH190",
+        "role": "Stereo receiver",
+        "note": "For passive speakers. If you use the receiver’s PHONO input, set the turntable to PHONO too.",
+        "pos": [
+          48,
+          45
+        ],
+        "core": true
+      },
+      {
+        "key": "Passive bookshelf speakers",
+        "name": "Sony SS-CS5",
+        "role": "Passive speaker pair",
+        "note": "Pair these with an amplifier or receiver and speaker wire. Leave space beside the cabinet for stands.",
+        "pos": [
+          12,
+          30
+        ],
+        "core": true
+      },
+      {
+        "key": "Record cabinet",
+        "name": "Low record cabinet",
+        "role": "Vinyl storage",
+        "note": "Look for upright storage with enough clearance for a sleeved LP. Leave space behind the top for the dust cover to open.",
+        "pos": [
+          63,
+          77
+        ],
+        "core": false,
+        "query": "walnut vinyl record storage cabinet turntable"
+      },
+      {
+        "key": "Brass table lamp",
+        "name": "Brass dome lamp",
+        "role": "Accent lighting",
+        "note": "A low shade lights the record sleeves without shining directly into your chair.",
+        "pos": [
+          31,
+          25
+        ],
+        "core": false,
+        "query": "brushed brass dome table lamp"
+      }
     ],
     "slug": "vinyl-listening",
     "topic": "Vinyl listening corner",
     "plan": "Set the speakers about as far apart as each is from your seat. Play a familiar vocal track and turn the speakers inward a little at a time until the voice feels centered. Keep the turntable out of the speakers’ vibration path.",
-    "tip": "If you already own powered speakers with a line input, pair them directly with a turntable that has a line output and skip the receiver.",
-    "url": "/setups/vinyl-listening/"
+    "tip": "An automatic turntable and powered speakers can fit on a single shelf. If you choose passive speakers instead, leave space above the receiver for ventilation.",
+    "url": "/setups/vinyl-listening/",
+    "caption": "A first record player, with room to grow.",
+    "keywords": "record player stereo speakers music",
+    "related": [
+      8,
+      1,
+      0
+    ],
+    "reference": [
+      "Turntable connections (PDF)",
+      "https://docs.audio-technica.com/us/at_lp60x_um_162501370_v2_en_web_190502.pdf#page=6"
+    ]
   },
   {
     "name": "Cinema at Dusk",
@@ -147,28 +316,69 @@
     "n": "Choose the screen position first, away from porch lights. Check the projector throw distance before setting the seating line and bring electronics indoors after the show.",
     "img": "/images/4.webp",
     "items": [
-      [
-        "Portable projector",
-        "550"
-      ],
-      [
-        "Outdoor movie screen",
-        "110"
-      ],
-      [
-        "Outdoor lounge seating",
-        "400"
-      ],
-      [
-        "Outdoor string lights",
-        "30"
-      ]
+      {
+        "key": "Portable projector",
+        "name": "Epson CO-W01",
+        "role": "Portable projector",
+        "note": "Plan for AC power and an HDMI source. This is a carry-out projector for dry evenings, not a fixture to leave outside.",
+        "pos": [
+          51,
+          74
+        ],
+        "core": true
+      },
+      {
+        "key": "Outdoor movie screen",
+        "name": "Elite Screens Yard Master 2",
+        "role": "100-inch screen",
+        "note": "A folding frame works where there’s no wall. Check the full frame width and the throw distance for your projector.",
+        "pos": [
+          78,
+          38
+        ],
+        "core": true
+      },
+      {
+        "key": "Outdoor lounge seating",
+        "name": "Low lounge seating",
+        "role": "Outdoor seating",
+        "note": "Try the back row from cushion height. Keep the front row low enough to see the bottom of the picture.",
+        "pos": [
+          30,
+          61
+        ],
+        "core": false,
+        "query": "low outdoor modular lounge seating"
+      },
+      {
+        "key": "Outdoor string lights",
+        "name": "Warm string lights",
+        "role": "Outdoor lighting",
+        "note": "Put lights behind the seats and switch them off during the film for better contrast.",
+        "pos": [
+          54,
+          19
+        ],
+        "core": false,
+        "query": "outdoor dimmable warm string lights"
+      }
     ],
     "slug": "backyard-cinema",
     "topic": "Backyard movie night",
     "plan": "Hang a sheet temporarily to test where the picture will land. After dark, check the view from the lowest cushion and the farthest chair. Put the projector where guests can walk past without crossing the beam.",
     "tip": "Try your existing seating and borrow a projector for one evening before choosing a permanent screen size.",
-    "url": "/setups/backyard-cinema/"
+    "url": "/setups/backyard-cinema/",
+    "caption": "Movie night under the trees.",
+    "keywords": "projector garden patio movies cinema",
+    "related": [
+      7,
+      3,
+      2
+    ],
+    "reference": [
+      "Epson projector guide (PDF)",
+      "https://files.support.epson.com/docid/cpd6/cpd62244.pdf#page=11"
+    ]
   },
   {
     "name": "The Quiet Desk",
@@ -176,32 +386,77 @@
     "n": "Keep the middle of the desk clear for paper. Push the lamp to the side opposite your writing hand and run a single cable tray underneath.",
     "img": "/images/5.webp",
     "items": [
-      [
-        "Oak writing desk",
-        "245"
-      ],
-      [
-        "Silver monitor",
-        "285"
-      ],
-      [
-        "Adjustable task lamp",
-        "65"
-      ],
-      [
-        "Wood desk chair",
-        "145"
-      ],
-      [
-        "Under desk cable tray",
-        "20"
-      ]
+      {
+        "key": "Oak writing desk",
+        "name": "Oak writing desk",
+        "role": "Work surface",
+        "note": "A shallow lip leaves room for a lamp clamp. Check there’s space for your knees and an open notebook.",
+        "pos": [
+          23,
+          72
+        ],
+        "core": true,
+        "query": "natural oak writing desk minimal"
+      },
+      {
+        "key": "Silver monitor",
+        "name": "Dell S2722QC",
+        "role": "27-inch 4K display",
+        "note": "USB-C can carry video and power from a compatible setup. Check what your laptop needs before retiring its charger.",
+        "pos": [
+          53,
+          45
+        ],
+        "core": true
+      },
+      {
+        "key": "Adjustable task lamp",
+        "name": "BenQ e-Reading Lamp",
+        "role": "Task lighting",
+        "note": "Choose an adjustable arm if you often switch from screen to paper. Check the base footprint before ordering.",
+        "pos": [
+          78,
+          34
+        ],
+        "core": false
+      },
+      {
+        "key": "Wood desk chair",
+        "name": "Wood side chair",
+        "role": "Seating",
+        "note": "A compact seat for short writing sessions. For all-day work, keep an adjustable office chair instead.",
+        "pos": [
+          60,
+          83
+        ],
+        "core": false,
+        "query": "oak curved back wood chair"
+      },
+      {
+        "key": "Under desk cable tray",
+        "name": "VIVO DESK-AC06-1C",
+        "role": "Cable tray",
+        "note": "Check the underside for drawer rails and braces. Measure your power strip with its plugs in place.",
+        "pos": null,
+        "core": false
+      }
     ],
     "slug": "quiet-desk",
     "topic": "Minimal writing desk",
     "plan": "Open your largest notebook beside your keyboard. The width of both together tells you more about desk size than an empty showroom surface. Check how much depth the monitor base uses before choosing a shallow desk.",
     "tip": "Try moving the desk near a side window and gathering the cords under the back edge before replacing furniture.",
-    "url": "/setups/quiet-desk/"
+    "url": "/setups/quiet-desk/",
+    "caption": "An oak workspace with room for paper.",
+    "keywords": "computer work desk minimalist writing",
+    "related": [
+      0,
+      1,
+      8
+    ],
+    "reference": [
+      "Dell display specifications",
+      "https://www.dell.com/en-us/shop/p/APD/210-BBQT/"
+    ]
   },
   {
     "name": "Across the Table",
@@ -209,32 +464,73 @@
     "n": "For two speakers, use separate microphone channels. Put the arms on opposite edges so neither guest has to look past a stand.",
     "img": "/images/6.webp",
     "items": [
-      [
-        "Pair of dynamic XLR microphones",
-        "190"
-      ],
-      [
-        "Pair of microphone arms",
-        "110"
-      ],
-      [
-        "Two input audio interface",
-        "170"
-      ],
-      [
-        "Pair of XLR cables",
-        "28"
-      ],
-      [
-        "Round wood table",
-        "220"
-      ]
+      {
+        "key": "Pair of dynamic XLR microphones",
+        "name": "Shure SM58",
+        "role": "Vocal microphone · 2 needed",
+        "note": "One per voice. Close placement helps keep the other guest out of each track. The link is for a single mic.",
+        "pos": [
+          39,
+          44
+        ],
+        "core": true
+      },
+      {
+        "key": "Pair of microphone arms",
+        "name": "Elgato Wave Mic Arm LP",
+        "role": "Low-profile arm · 2 needed",
+        "note": "A lower alternative to overhead arms. Check the clamp clearance below the table edge. Order one for each speaker.",
+        "pos": [
+          82,
+          28
+        ],
+        "core": false
+      },
+      {
+        "key": "Two input audio interface",
+        "name": "Focusrite Scarlett 2i2",
+        "role": "Audio interface · 4th gen",
+        "note": "Two mic inputs let you record separate tracks to a computer. For two headphone feeds, plan for a headphone amp.",
+        "pos": null,
+        "core": true
+      },
+      {
+        "key": "Pair of XLR cables",
+        "name": "Amazon Basics XLR",
+        "role": "10-foot cable · 2 needed",
+        "note": "One cable per mic. Trace the route along the arm and behind the table before choosing a length.",
+        "pos": null,
+        "core": true
+      },
+      {
+        "key": "Round wood table",
+        "name": "Rounded wood table",
+        "role": "Recording table",
+        "note": "A rounded edge softens the camera angle. Check for a flat clamping surface below the rim.",
+        "pos": [
+          54,
+          75
+        ],
+        "core": false,
+        "query": "oval walnut dining table"
+      }
     ],
     "slug": "podcast-studio",
     "topic": "Two-person podcast studio",
     "plan": "Record a minute of conversation with both voices on separate tracks. Listen for table bumps and room reflections. Test the arm clamps against the table edge, including any apron under the top, and leave room for both guests to gesture.",
     "tip": "Start with the softest furnished room available. Curtains and a rug are worth trying before buying acoustic treatment.",
-    "url": "/setups/podcast-studio/"
+    "url": "/setups/podcast-studio/",
+    "caption": "A two-person studio built around conversation.",
+    "keywords": "podcast microphone recording audio creator",
+    "related": [
+      8,
+      0,
+      5
+    ],
+    "reference": [
+      "Focusrite input guide",
+      "https://userguides.focusrite.com/hc/en-gb/articles/19640363197458-Scarlett-2i2-4th-Gen-hardware-features"
+    ]
   },
   {
     "name": "After Sundown",
@@ -242,28 +538,60 @@
     "n": "Start with a wide view of the Moon. Pack a dim red light for finding eyepieces and a low stool so you can observe comfortably for longer.",
     "img": "/images/7.webp",
     "items": [
-      [
-        "Refractor telescope with tripod",
-        "320"
-      ],
-      [
-        "Red flashlight",
-        "16"
-      ],
-      [
-        "Folding observing stool",
-        "42"
-      ],
-      [
-        "Telescope carrying case",
-        "55"
-      ]
+      {
+        "key": "Refractor telescope with tripod",
+        "name": "Celestron StarSense Explorer LT 80AZ",
+        "role": "Refractor and tripod",
+        "note": "A phone-assisted way to find objects in the sky. Check the StarSense app’s phone compatibility before buying.",
+        "pos": [
+          38,
+          44
+        ],
+        "core": true
+      },
+      {
+        "key": "Red flashlight",
+        "name": "Celestron Night Vision",
+        "role": "Red flashlight",
+        "note": "Choose dim, adjustable light for reading a chart. Start at the lowest brightness.",
+        "pos": null,
+        "core": false
+      },
+      {
+        "key": "Folding observing stool",
+        "name": "Folding observing stool",
+        "role": "Seating",
+        "note": "Check your seated eye height with the telescope aimed high. Choose a stool that lets you reach the eyepiece comfortably.",
+        "pos": null,
+        "core": false,
+        "query": "adjustable astronomy observing chair"
+      },
+      {
+        "key": "Telescope carrying case",
+        "name": "Padded telescope bag",
+        "role": "Storage",
+        "note": "Measure the tube, mount and folded tripod separately. Soft bags work best when the parts can’t knock together.",
+        "pos": null,
+        "core": false,
+        "query": "padded telescope bag refractor tripod"
+      }
     ],
     "slug": "backyard-astronomy",
     "topic": "Backyard astronomy kit",
     "plan": "In daylight, find a level patch with a clear view and room around the tripod. At night, use the lowest magnification first. Practice bringing a bright lunar feature back into view before switching eyepieces.",
     "tip": "Start with binoculars you already have and learn the view from your own backyard before committing to a telescope.",
-    "url": "/setups/backyard-astronomy/"
+    "url": "/setups/backyard-astronomy/",
+    "caption": "A first telescope for the backyard.",
+    "keywords": "stars moon telescope astronomy night",
+    "related": [
+      4,
+      3,
+      8
+    ],
+    "reference": [
+      "Celestron phone compatibility",
+      "https://www.celestron.com/products/starsense-explorer-lt-80az"
+    ]
   },
   {
     "name": "First Chords",
@@ -271,31 +599,71 @@
     "n": "A small practice amp with a headphone output makes late sessions possible. Keep a tuner clipped to the headstock and the guitar within reach of your favorite chair.",
     "img": "/images/8.webp",
     "items": [
-      [
-        "Electric guitar",
-        "230"
-      ],
-      [
-        "Practice amp with headphone jack",
-        "110"
-      ],
-      [
-        "Guitar stand",
-        "28"
-      ],
-      [
-        "Instrument cable",
-        "16"
-      ],
-      [
-        "Clip on tuner",
-        "15"
-      ]
+      {
+        "key": "Electric guitar",
+        "name": "Squier Sonic Stratocaster",
+        "role": "Electric guitar",
+        "note": "Try the neck in person if you can. This pick is the black finish. The green guitar in the concept is a color reference.",
+        "pos": [
+          50,
+          63
+        ],
+        "core": true
+      },
+      {
+        "key": "Practice amp with headphone jack",
+        "name": "Fender Frontman 10G",
+        "role": "Practice amplifier",
+        "note": "A small amp with a headphone jack for late practice. Check the plug on your wired headphones before ordering.",
+        "pos": [
+          76,
+          62
+        ],
+        "core": true
+      },
+      {
+        "key": "Guitar stand",
+        "name": "Hercules GS414B Plus",
+        "role": "Guitar stand",
+        "note": "A floor stand puts the guitar in reach without drilling into a wall. Make sure there’s room for the legs.",
+        "pos": [
+          42,
+          83
+        ],
+        "core": false
+      },
+      {
+        "key": "Instrument cable",
+        "name": "Fender Professional cable",
+        "role": "10-foot instrument cable",
+        "note": "Route the cable around the edge of your chair. Ten feet leaves some movement between the guitar and a nearby amp.",
+        "pos": null,
+        "core": true
+      },
+      {
+        "key": "Clip on tuner",
+        "name": "D’Addario Eclipse",
+        "role": "Clip-on tuner",
+        "note": "Useful in a room where other people are playing. A phone app is enough for a quiet first lesson.",
+        "pos": null,
+        "core": false
+      }
     ],
     "slug": "electric-guitar",
     "topic": "Beginner electric guitar corner",
     "plan": "Sit in your practice chair and check that the arms clear the guitar body. Put the amp controls within reach and leave the cable clear of the walkway. Keep a pick and a short practice list on the amp.",
     "tip": "A clip-on tuner can wait if you have a tuning app. Put that money toward a comfortable instrument you have tried in person.",
-    "url": "/setups/electric-guitar/"
+    "url": "/setups/electric-guitar/",
+    "caption": "A practice corner you can play after dark.",
+    "keywords": "electric guitar amp music practice",
+    "related": [
+      3,
+      6,
+      5
+    ],
+    "reference": [
+      "Fender amplifier specifications",
+      "https://www.fender.com/products/frontman-10g"
+    ]
   }
 ]
