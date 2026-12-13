@@ -1082,3 +1082,224 @@ details p {
     padding-left: 4px;
   }
 }
+.tool-head {
+  padding: 25px 0 35px;
+}
+.tool-head p {
+  margin-top: 12px;
+}
+.workbench,
+.plan-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+  gap: 4.5vw;
+  scroll-margin-top: 20px;
+}
+.draft {
+  background: linear-gradient(135deg, #f6f6f5, #efeeec);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 15px 22px;
+  text-align: center;
+}
+.draft p {
+  margin: 9px 0;
+  color: #4c5051;
+  font-size: 16px;
+}
+.draft small {
+  font-size: 12px;
+}
+#elevation {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+}
+#dimensions {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 500;
+}
+#dimensions label:not(:first-child) {
+  margin-top: 8px;
+}
+#dimensions select,
+#dimensions input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  background: white;
+  color: inherit;
+  border: 1px solid #ceced0;
+  border-radius: 11px;
+  padding: 12px;
+  min-width: 0;
+}
+#dimensions input:invalid {
+  outline: 1px solid #a83c1c;
+}
+#dimensions label input {
+  display: block;
+  margin-top: 8px;
+}
+#dimensions .measure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#dimensions #unit {
+  width: auto;
+  font-size: 14px;
+  padding: 4px 0;
+  color: #0560b2;
+  border: 0;
+}
+#sizes {
+  display: flex;
+  gap: 6px;
+}
+#sizes button {
+  background: var(--soft);
+  border-radius: 24px;
+  flex: 1;
+  padding: 7px 0;
+  font-size: 14px;
+}
+#sizes [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.plan-lower {
+  margin: 55px 0 74px;
+  border-top: 1px solid var(--hair);
+  padding-top: 38px;
+}
+.plan-lower h2 {
+  font-size: 29px;
+  margin-bottom: 16px;
+}
+.plan-lower details a {
+  color: #0066bf;
+}
+.examples {
+  margin: 20px 0 10px;
+}
+.examples button {
+  width: 100%;
+  padding: 15px 0;
+  justify-content: space-between;
+  border-top: 1px solid var(--hair);
+  text-align: left;
+  font-weight: 500;
+}
+.examples span {
+  white-space: nowrap;
+  color: #0066bf;
+}
+.examples + small {
+  margin-bottom: 22px;
+}
+#deskTool .bar button:disabled {
+  opacity: 0.5;
+}
+#customHint {
+  margin: 20px 0;
+}
+#customHint[hidden],
+.plan-lower .item[hidden] {
+  display: none;
+}
+@media (max-width: 900px) {
+  .workbench,
+  .plan-lower {
+    grid-template-columns: 100%;
+    gap: 30px;
+  }
+  .tool-head {
+    padding: 16px 0 24px;
+  }
+  .tool-head h1 {
+    font-size: 36px;
+  }
+  .tool-head p {
+    font-size: 16px;
+  }
+  .draft {
+    padding: 22px 9px 13px;
+    border-radius: 16px;
+  }
+  .draft p {
+    font-size: 14px;
+  }
+  .draft small {
+    font-size: 11px;
+  }
+  #dimensions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-lower {
+    margin: 32px 0 45px;
+  }
+}
+@media (max-width: 700px) {
+  .plan-nav {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .brand {
+    margin-right: 0;
+  }
+  header {
+    gap: 13px;
+  }
+}
+@media (max-width: 355px) {
+  .plan-nav {
+    display: none;
+  }
+  .examples button {
+    font-size: 13px;
+  }
+}
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 7px 18px;
+  align-items: center;
+}
+.pin-save,
+#seeMatches {
+  color: #0066bf;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px 0;
+}
+.pin-save:hover,
+#seeMatches:hover {
+  text-decoration: underline;
+}
+#seeMatches {
+  margin-bottom: 8px;
+}
+.save-plan {
+  margin-top: 8px;
+}
+.plan-lower {
+  margin-top: 22px;
+}
+#matchTitle {
+  scroll-margin-top: 20px;
+}
+@media (max-width: 900px) {
+  .plan-lower section + section {
+    order: -1;
+  }
+}

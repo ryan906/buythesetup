@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "forest-office",
+    "title": "A warmer home office",
+    "description": "How to arrange an ultrawide, bookshelf speakers and warm lighting on a walnut desk. Measure your setup before you buy.",
+    "destination": "https://buythesetup.com/setups/forest-office/"
+  },
+  {
+    "slug": "espresso-bar",
+    "title": "Small counter, real espresso",
+    "description": "Plan a compact espresso station with a Breville Bambino, a burr grinder and enough clearance to steam milk. See what to buy first.",
+    "destination": "https://buythesetup.com/setups/espresso-bar/"
+  },
+  {
+    "slug": "sim-racing",
+    "title": "Race night, folded away",
+    "description": "Compare a folding racing cockpit with a desk-mounted wheel. Check platform compatibility and measure the seat and pedal space.",
+    "destination": "https://buythesetup.com/setups/sim-racing/"
+  },
+  {
+    "slug": "vinyl-listening",
+    "title": "Your first vinyl corner",
+    "description": "Learn when you need a receiver, how to position the speakers and where you can save on your first vinyl setup.",
+    "destination": "https://buythesetup.com/setups/vinyl-listening/"
+  },
+  {
+    "slug": "backyard-cinema",
+    "title": "Backyard movie night",
+    "description": "Choose a spot for a backyard movie screen, place the projector and test the view from the lowest seat.",
+    "destination": "https://buythesetup.com/setups/backyard-cinema/"
+  },
+  {
+    "slug": "quiet-desk",
+    "title": "A desk with room to write",
+    "description": "Plan a light oak desk around a 27-inch monitor with space for handwriting. Check lamp placement and cable storage.",
+    "destination": "https://buythesetup.com/setups/quiet-desk/"
+  },
+  {
+    "slug": "podcast-studio",
+    "title": "Two voices, one table",
+    "description": "Build a two-person podcast setup with two mics and a single audio interface. See which parts to buy twice.",
+    "destination": "https://buythesetup.com/setups/podcast-studio/"
+  },
+  {
+    "slug": "backyard-astronomy",
+    "title": "Backyard stargazing",
+    "description": "Plan a first evening with a backyard telescope. Check phone compatibility and decide which accessories can wait.",
+    "destination": "https://buythesetup.com/setups/backyard-astronomy/"
+  },
+  {
+    "slug": "electric-guitar",
+    "title": "First guitar, small room",
+    "description": "Put together a beginner electric guitar setup with a compact amp, headphones and a place to practice.",
+    "destination": "https://buythesetup.com/setups/electric-guitar/"
+  },
+  {
+    "slug": "pour-over",
+    "title": "Your first pour-over",
+    "description": "Try the interactive V60 calculator to see how much water to pour. Compare a two-piece starter kit with the full coffee station.",
+    "destination": "https://buythesetup.com/setups/pour-over/"
+  },
+  {
+    "slug": "desk-size-calculator",
+    "title": "Will a 34″ screen fit a 48″ desk?",
+    "description": "Compare dual monitors and an ultrawide on a 48-inch desk. Add a pair of speakers and see how much space is left, in inches or centimeters.",
+    "destination": "https://buythesetup.com/desk-size-calculator/"
+  }
+]

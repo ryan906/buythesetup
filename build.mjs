@@ -3,7 +3,25 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "5";
+const version = "7";
+const pins = JSON.parse(read("pins.json"));
+function savePin(slug) {
+  const pin = pins.find((p) => p.slug === slug);
+  const query = new URLSearchParams({
+    url: pin.destination,
+    media: origin + "/pins/" + slug + ".jpg",
+    description:
+      pin.title +
+      ". " +
+      pin.description +
+      " AI concept. This guide contains affiliate links.",
+  });
+  return (
+    '<a target="_blank" rel="noopener" class="pin-save" href="https://www.pinterest.com/pin/create/button/?' +
+    esc(query.toString()) +
+    '">Save to Pinterest ↗</a>'
+  );
+}
 const origin = "https://buythesetup.com",
   header = read("header.html"),
   footer = read("footer.html");
@@ -40,7 +58,9 @@ for (const key of Object.keys(products)) if (!ids.has(key)) throw Error(key);
 function page(path, name, description, img, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} | BuyTheSetup</title><meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${origin + path}"><meta property="og:url" content="${origin + path}"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin + img}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${origin + path}"><meta property="og:url" content="${origin + path}"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin + img}"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="BuyTheSetup"><meta property="og:type" content="${path.startsWith("/setups/") ? "article" : "website"}">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": path === "/" ? "CollectionPage" : "WebPage", url: origin + path, name, description, image: origin + img, isPartOf: { "@type": "WebSite", name: "BuyTheSetup", url: origin + "/" } }).replaceAll("<", "\\u003c")}</script>
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=${version}"></head><body id="top">${header}${body}
 ${disclosure ? '<p class="notice">' + disclosure + "</p>" : ""}${footer}
 <script src="/catalog.js?v=${version}"></script><script src="/site.js?v=${version}"></script></body></html>`;
@@ -114,11 +134,14 @@ data.forEach((d, i) => {
       : d.slug === "espresso-bar"
         ? '<a class="cross" href="/setups/pour-over/">Prefer filter coffee? Explore the V60 setup →</a>'
         : "";
+  const deskLink = [0, 2, 5].includes(i)
+    ? `<a class="cross" href="/desk-size-calculator/${i === 5 ? "?screen=dell&sound=none" : i === 2 ? "?sound=none" : ""}">Check the fit on your desk →</a>`
+    : "";
   const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
  <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" alt="${d.topic} concept" fetchpriority="high"><div id="pins"></div></div>
- <div class="caption">AI concept · Select a marker to explore similar gear</div>
+ <div class="caption"><span>AI concept · Select a marker to explore similar gear</span>${savePin(d.slug)}</div>
  <div class="intro"><div class="role">${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
- ${extra}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
+ ${deskLink}${extra}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
  <details><summary>Where to save</summary><p>${d.tip}</p></details></section>
  <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
  <small>Product picks may differ from the image. ${disclosure}</small>${rows}
@@ -127,9 +150,44 @@ data.forEach((d, i) => {
   fs.mkdirSync("docs" + d.url, { recursive: true });
   write(
     d.url.slice(1) + "index.html",
-    page(d.url, d.name + " — " + d.topic, d.n, d.img, body),
+    page(
+      d.url,
+      d.topic + " — " + d.name,
+      pins.find((p) => p.slug === d.slug).description,
+      d.img,
+      body,
+    ),
   );
 });
+const picks = [
+  ["lg", data[0].items[0], "31.85″ across · 34″ diagonal"],
+  [
+    "dell",
+    data[5].items[1],
+    '<span id="quantity">One display</span> · 24.08″ across each',
+  ],
+  ["edifier", data[0].items[4], "5.75″ per speaker · Sold as a pair"],
+]
+  .map(
+    ([model, item, description]) =>
+      `<div class="item" data-model="${model}" ${model === "dell" ? "hidden" : ""}><h3>${item.name}</h3><p>${description}</p><div class="lineup">${item.link}</div></div>`,
+  )
+  .join("");
+fs.mkdirSync("docs/desk-size-calculator", { recursive: true });
+write(
+  "desk-size-calculator/index.html",
+  page(
+    "/desk-size-calculator/",
+    "Desk Size Calculator for Ultrawide & Dual Monitors",
+    "Will a 34-inch ultrawide and speakers fit on a 48-inch desk? Compare screen layouts to scale, include accessory space and share your measurements.",
+    data[0].img,
+    read("planner.html")
+      .replace("DISCLOSURE", disclosure)
+      .replace("SAVE_PIN", savePin("desk-size-calculator"))
+      .replace("PICKS", picks)
+      .replace("RELATED", [0, 5, 2].map(card).join("")),
+  ),
+);
 write(
   "catalog.js",
   "const disclosure=" +
@@ -151,7 +209,7 @@ write(
 write(
   "sitemap.xml",
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    ["/", ...data.map((d) => d.url)]
+    ["/", "/desk-size-calculator/", ...data.map((d) => d.url)]
       .map((p) => "<url><loc>" + origin + p + "</loc></url>")
       .join("") +
     "</urlset>",

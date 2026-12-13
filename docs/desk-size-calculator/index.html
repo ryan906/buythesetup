@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk Size Calculator for Ultrawide &amp; Dual Monitors | BuyTheSetup</title><meta name="description" content="Will a 34-inch ultrawide and speakers fit on a 48-inch desk? Compare screen layouts to scale, include accessory space and share your measurements.">
+<link rel="canonical" href="https://buythesetup.com/desk-size-calculator/"><meta property="og:url" content="https://buythesetup.com/desk-size-calculator/"><meta property="og:title" content="Desk Size Calculator for Ultrawide &amp; Dual Monitors"><meta property="og:description" content="Will a 34-inch ultrawide and speakers fit on a 48-inch desk? Compare screen layouts to scale, include accessory space and share your measurements."><meta property="og:image" content="https://buythesetup.com/images/0.webp"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="BuyTheSetup"><meta property="og:type" content="website">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://buythesetup.com/desk-size-calculator/","name":"Desk Size Calculator for Ultrawide & Dual Monitors","description":"Will a 34-inch ultrawide and speakers fit on a 48-inch desk? Compare screen layouts to scale, include accessory space and share your measurements.","image":"https://buythesetup.com/images/0.webp","isPartOf":{"@type":"WebSite","name":"BuyTheSetup","url":"https://buythesetup.com/"}}</script>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=7"></head><body id="top"><header>
+  <a class="brand" href="/"
+    ><svg viewBox="0 0 32 32" style="stroke: none; fill: currentColor">
+      <path
+        d="M0 9 16 1 32 9 16 17ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"
+      /></svg
+    >BuyTheSetup</a
+  >
+  <button class="browse" onclick="choose('All')">Explore</button>
+  <button class="browse" onclick="categories()">
+    Categories <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <a class="plan-nav" href="/desk-size-calculator/">Desk planner</a>
+  <button
+    class="push"
+    id="search"
+    aria-label="Search"
+    onclick="searchBox()"
+  ></button>
+  <button
+    id="saved"
+    aria-label="Saved setups"
+    onclick="choose('Saved')"
+  ></button>
+</header>
+<main id="deskTool">
+  <div class="bar">
+    <a href="/#Workspace">← Workspace ideas</a
+    ><button id="resetDesk">Reset</button
+    ><button id="shareDesk">Share layout ↗</button>
+  </div>
+  <div class="tool-head">
+    <h1>Will it fit on your desk?</h1>
+    <p>
+      Compare one ultrawide with two monitors. Leave room for speakers, a lamp
+      or both.
+    </p>
+  </div>
+  <div class="workbench">
+    <section class="draft">
+      <div class="readout" aria-live="polite">
+        <h2 id="verdict">2.65 in to spare</h2>
+        <p id="advice">Your equipment needs 45.35 inches.</p>
+      </div>
+      <svg
+        id="elevation"
+        viewBox="0 0 760 306"
+        role="img"
+        aria-label="Front view of the desk and selected gear"
+      ></svg>
+      <a id="seeMatches" href="#matchTitle">See matching gear ↓</a
+      ><small>Widths to scale · Front view · Heights illustrative</small>
+    </section>
+    <form id="dimensions">
+      <div class="measure">
+        <label for="surface">Desk width</label
+        ><select aria-label="Units" id="unit">
+          <option value="in">Inches</option>
+          <option value="cm">Centimeters</option>
+        </select>
+      </div>
+      <input
+        id="surface"
+        type="number"
+        required
+        step="any"
+        min="24"
+        max="120"
+        value="48"
+      />
+      <div id="sizes"></div>
+      <label for="monitor">Screen layout</label>
+      <select id="monitor">
+        <option value="lg">34″ ultrawide · LG 34WP60C-B</option>
+        <option value="dell">27″ 4K · Dell S2722QC</option>
+        <option value="dual">Two 27″ Dell displays</option>
+        <option value="manual">My own screens</option>
+      </select>
+      <label id="customLabel" hidden
+        >Combined screen width, including gaps<input
+          id="customWidth"
+          type="number"
+          step="any"
+          min="1"
+          max="140"
+          value="30"
+      /></label>
+      <label for="audio">Speakers</label>
+      <select id="audio">
+        <option value="edifier">Edifier R1280T pair</option>
+        <option value="none">No speakers on desk</option>
+        <option value="own">My own pair</option>
+      </select>
+      <label id="audioLabel" hidden
+        >Width of each speaker<input
+          id="audioWidth"
+          type="number"
+          step="any"
+          min="0.5"
+          max="36"
+          value="6"
+      /></label>
+      <label for="extra">Extra space for gaps and accessories</label>
+      <input
+        id="extra"
+        type="number"
+        required
+        min="0"
+        max="60"
+        step="any"
+        value="2"
+      />
+    </form>
+  </div>
+  <div class="save-plan"><a target="_blank" rel="noopener" class="pin-save" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fbuythesetup.com%2Fdesk-size-calculator%2F&amp;media=https%3A%2F%2Fbuythesetup.com%2Fpins%2Fdesk-size-calculator.jpg&amp;description=Will+a+34%E2%80%B3+screen+fit+a+48%E2%80%B3+desk%3F.+Compare+dual+monitors+and+an+ultrawide+on+a+48-inch+desk.+Add+a+pair+of+speakers+and+see+how+much+space+is+left%2C+in+inches+or+centimeters.+AI+concept.+This+guide+contains+affiliate+links.">Save to Pinterest ↗</a></div>
+  <div class="plan-lower">
+    <section>
+      <h2>What fits a 48″ desk?</h2>
+      <p>
+        A 34-inch screen is measured diagonally. The LG ultrawide is only 31.85
+        inches wide. Add two 5.75-inch speakers and you have about 4.65 inches
+        left. Reserve two inches for gaps and a six-inch lamp base still won’t
+        fit beside them.
+      </p>
+      <div class="examples">
+        <button data-example="lg">
+          48″ · Ultrawide with speakers <span>2.65″ free ↗</span></button
+        ><button data-example="dual">
+          60″ · Dual screens with speakers <span>1.65″ short ↗</span></button
+        ><button data-example="lamp">
+          48″ · 27″ screen, speakers and lamp <span>4.43″ free ↗</span>
+        </button>
+      </div>
+      <small
+        >Examples allow two inches for gaps. The lamp also uses six inches.
+        Results round to the nearest hundredth.</small
+      >
+      <details>
+        <summary>Before you order</summary>
+        <p>
+          Measure between the nearest obstructions at screen height. Check the
+          feet and clamps below, too. This planner places equipment side by side
+          with no overlap. It doesn’t check desk depth, weight limits, rear
+          cable space or the sweep of a monitor arm.
+        </p>
+      </details>
+      <details>
+        <summary>Measurements and sources</summary>
+        <p>
+          We use cabinet widths, including bezels. Two screens sit edge to edge
+          unless you add a gap. Measurements come from
+          <a href="https://www.lg.com/sa_en/monitors/fhd-qhd/34wp60c-b/"
+            >LG (809 mm)</a
+          >,
+          <a
+            href="https://downloads.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_monitor_s_series/dell-s2722qc-monitor_User%27s-Guide_en-us.pdf#page=18"
+            >Dell (611.6 mm)</a
+          >
+          and
+          <a href="https://us.edifier.com/products/r1280t"
+            >Edifier (146 mm each)</a
+          >.
+        </p>
+      </details>
+    </section>
+    <section>
+      <h2 id="matchTitle">Gear in this layout</h2>
+      <small>As an Amazon Associate I earn from qualifying purchases.</small>
+      <div id="pickList"><div class="item" data-model="lg" ><h3>LG 34WP60C-B</h3><p>31.85″ across · 34″ diagonal</p><div class="lineup"><a class="buy" target="_blank" rel="noopener nofollow sponsored" href="https://www.amazon.com/dp/B09XTNY742?tag=buythesetup-20">View on Amazon ↗ (paid link)</a></div></div><div class="item" data-model="dell" hidden><h3>Dell S2722QC</h3><p><span id="quantity">One display</span> · 24.08″ across each</p><div class="lineup"><a class="buy" target="_blank" rel="noopener nofollow sponsored" href="https://www.amazon.com/dp/B09DTDRJWP?tag=buythesetup-20">View on Amazon ↗ (paid link)</a></div></div><div class="item" data-model="edifier" ><h3>Edifier R1280T</h3><p>5.75″ per speaker · Sold as a pair</p><div class="lineup"><a class="buy" target="_blank" rel="noopener nofollow sponsored" href="https://www.amazon.com/dp/B016P9HJIA?tag=buythesetup-20">View on Amazon ↗ (paid link)</a></div></div></div>
+      <p id="customHint" hidden>
+        Choose a model above to see its shopping link. Custom measurements are
+        yours to share.
+      </p>
+    </section>
+  </div>
+  <h2>See the full setups</h2>
+  <div class="grid more"><article data-idx="0"><a class="card" href="/setups/forest-office/"><div class="photo"><img loading="lazy" src="/images/0.webp" alt="Walnut home office"></div><div class="legend"><div><h3>The Forest Office</h3><span>Walnut home office</span></div><span class="qty">5 items</span></div></a><button class="circle save" aria-label="Save The Forest Office" onclick="toggle(0)"></button></article><article data-idx="5"><a class="card" href="/setups/quiet-desk/"><div class="photo"><img loading="lazy" src="/images/5.webp" alt="Minimal writing desk"></div><div class="legend"><div><h3>The Quiet Desk</h3><span>Minimal writing desk</span></div><span class="qty">5 items</span></div></a><button class="circle save" aria-label="Save The Quiet Desk" onclick="toggle(5)"></button></article><article data-idx="2"><a class="card" href="/setups/sim-racing/"><div class="photo"><img loading="lazy" src="/images/2.webp?v=3" alt="Home sim racing cockpit"></div><div class="legend"><div><h3>The Apex Rig</h3><span>Home sim racing cockpit</span></div><span class="qty">4 items</span></div></a><button class="circle save" aria-label="Save The Apex Rig" onclick="toggle(2)"></button></article></div>
+</main>
+<script src="/planner.js?v=1" defer></script>
+
+<p class="notice">As an Amazon Associate I earn from qualifying purchases.</p><footer>
+  <b>BuyTheSetup</b><button onclick="about()">About &amp; privacy</button
+  ><a href="#top">Back to top ↑</a>
+</footer>
+<dialog id="modal" aria-label="Setup details">
+  <button class="circle close" aria-label="Close" onclick="modal.close()">
+    ✕
+  </button>
+  <div id="panel"></div>
+</dialog>
+
+<script src="/catalog.js?v=7"></script><script src="/site.js?v=7"></script></body></html>

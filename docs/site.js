@@ -19,6 +19,7 @@ function persist() {
   } catch {}
 }
 const cats = ["All", ...new Set(data.map((d) => d.cat))];
+const planner = document.getElementById("deskTool");
 const story = document.querySelector("#story");
 const plus = icon("M5 12H19M12 5V19");
 function pin(i, j, x, y) {
@@ -92,8 +93,10 @@ function scopeList(core) {
         false;
   sync();
 }
-async function shareGuide(btn) {
-  const url = location.href.split("#")[0];
+async function shareGuide(
+  btn,
+  url = document.querySelector('link[rel="canonical"]').href,
+) {
   try {
     if (navigator.share) {
       await navigator.share({ url, title: document.title });
@@ -151,7 +154,12 @@ window.findSetups = (q) =>
           ? `<button class=result onclick="detail(${i})"><img alt="" src="${d.img}"><span>${d.name}<small>${d.topic}</small></span></button>`
           : "",
       )
-      .join("") || "<p>No matches. Try coffee, guitar or desk.</p>");
+      .join("") +
+      (/desk|fit|monitor|planner|calculator|speaker|screen/.test(
+        q.toLowerCase(),
+      )
+        ? '<a class="result" href="/desk-size-calculator/"><img alt="" src="/images/0.webp"><span>Desk size calculator<small>Compare monitors and speakers</small></span></a>'
+        : "") || "<p>No matches. Try coffee, guitar or desk.</p>");
 function detail(i, k = -1) {
   location.href = data[i].url + (k >= 0 ? "#gear-" + k : "");
 }
@@ -162,7 +170,7 @@ function about() {
 }
 function filterBy(x) {
   modal.close();
-  if (story) {
+  if (story || planner) {
     location.href = "/#" + encodeURIComponent(x);
     return;
   }
@@ -208,6 +216,7 @@ function sync() {
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on);
   });
+  if (planner) return;
   if (!story)
     featureSave.setAttribute("aria-pressed", favorites.includes(slide));
   if (story) {
@@ -256,12 +265,12 @@ function sync() {
 }
 function choose(x) {
   filterBy(x);
-  if (!story) {
+  if (!story && !planner) {
     history.replaceState(null, "", "#" + x);
     gallery.scrollIntoView();
   }
 }
-if (!story) {
+if (!story && !planner) {
   let h = location.hash.slice(1);
   if ([...cats, "Saved"].includes(h)) {
     cat = h;
