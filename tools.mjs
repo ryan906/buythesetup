@@ -71,6 +71,24 @@ export const tools = [
     "Fit two baskets and a shoe tray along a clear entry wall.",
     20,
   ],
+  [
+    "/setups/closet-office/#fit",
+    "Closet desk depth calculator",
+    "Check the gap between your desk and closed doors after allowing for cables.",
+    21,
+  ],
+  [
+    "/setups/espresso-bar/#fit",
+    "Espresso counter space calculator",
+    "Leave room to grind, steam milk and set down a pitcher.",
+    1,
+  ],
+  [
+    "/setups/sim-racing/#fit",
+    "Sim rig floor space calculator",
+    "Compare the driving footprint with the space for a folded rig.",
+    2,
+  ],
 ];
 
 export function toolPages({

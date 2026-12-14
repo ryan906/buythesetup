@@ -1,11 +1,57 @@
 const round = (n) => +n.toFixed(2);
 function margin(value) {
-  if (Math.abs(value) < 1e-8) return "Exact width, no margin";
+  if (Math.abs(value) < 1e-8) return "Exact fit, no margin";
   if (Math.abs(value) < 0.005)
     return value > 0 ? "Under 0.01″ left" : "Under 0.01″ short";
   return round(Math.abs(value)) + (value < 0 ? "″ short" : "″ left");
 }
 export const fits = {
+  "closet-office": {
+    title: "Closet desk depth calculator",
+    intro:
+      "Measure from the rear wall to the nearest part of the closed doors. Include the baseboard and cable bend in the rear gap.",
+    fields: [
+      ["Clear depth (in)", 24],
+      ["Desk depth (in)", 20],
+      ["Rear gap (in)", 2, 0],
+    ],
+    calculate: ([space, desk, gap]) =>
+      Math.abs(space - desk - gap) < 1e-8
+        ? "No space left at the front"
+        : margin(space - desk - gap) + " at the front",
+    note: "This checks depth only. Test the door swing, legs and any drawer pulls with a cardboard outline.",
+  },
+  "espresso-bar": {
+    title: "Espresso counter space calculator",
+    intro:
+      "Measure the usable counter, grinder and machine across the front. Reserve room for the wand and your hands. The example uses hypothetical widths. Use your own measurements.",
+    fields: [
+      ["Counter (in)", 30],
+      ["Grinder (in)", 6],
+      ["Machine (in)", 8],
+      ["Working gaps (in)", 6, 0],
+    ],
+    calculate: ([counter, grinder, machine, gaps]) =>
+      margin(counter - grinder - machine - gaps),
+    note: "Set a towel and pitcher in the space left over. If the pitcher covers the towel, try moving the grinder to a nearby shelf and grinding there.",
+  },
+  "sim-racing": {
+    title: "Sim rig floor space calculator",
+    intro:
+      "Check two spaces separately. Measure the full length in driving position and the folded depth with accessories. Replace the sample dimensions with your own.",
+    fields: [
+      ["Floor length (in)", 72],
+      ["Rig length (in)", 58],
+      ["Storage depth (in)", 28],
+      ["Folded depth (in)", 30],
+    ],
+    calculate: ([floor, rig, storage, folded]) =>
+      "Driving · " +
+      margin(floor - rig) +
+      " / Stored · " +
+      margin(storage - folded),
+    note: "Check width, height and room to climb in separately.",
+  },
   "apartment-piano": {
     title: "Piano wall width calculator",
     intro:

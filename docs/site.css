@@ -1994,3 +1994,294 @@ table button {
     grid-template-columns: 1fr;
   }
 }
+
+/* Team directory and profiles */
+footer nav {
+  gap: 26px;
+  align-items: center;
+  overflow: visible;
+}
+footer a {
+  padding: 9px 0;
+}
+footer a:hover,
+.team-label a:hover,
+.team-link:hover,
+.about-details a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.team-page {
+  border-top: 1px solid var(--hair);
+  --pine: #175447;
+}
+.team-page figure {
+  margin: 0;
+  min-width: 0;
+}
+.team-page figcaption {
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.team-page figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 18px;
+  background: var(--soft);
+}
+.team-label {
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+  color: var(--pine);
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 15px;
+}
+.team-heading {
+  padding: clamp(36px, 4vw, 72px) 0 32px;
+}
+.team-page h1 {
+  font-size: clamp(48px, 5vw, 84px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.team-pair,
+.about-grid,
+.bio-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 78px);
+}
+.portraits {
+  display: grid;
+  grid-template-columns: 8fr 9fr;
+  gap: clamp(9px, 1.3vw, 22px);
+}
+.portraits figure:first-child img {
+  aspect-ratio: 4/3;
+}
+.portraits figure:last-child img {
+  aspect-ratio: 3/2;
+}
+.team-pair .portraits {
+  gap: 10px;
+  grid-template-columns: 2fr 3fr;
+}
+.team-pair .portraits figure:first-child img {
+  aspect-ratio: 1;
+  object-position: center top;
+}
+.team-pair .portraits figure img {
+  border-radius: 13px;
+}
+.team-pair figcaption {
+  font-size: 12px;
+}
+.name-line,
+.profile-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.name-line {
+  margin: 26px 0 8px;
+}
+.name-line span {
+  font-size: 25px;
+  transition: transform 0.2s;
+}
+.team-entry a:hover span {
+  transform: translate(2px, -2px);
+}
+.team-entry p {
+  max-width: 50ch;
+  margin-top: 12px;
+}
+.team-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pine);
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.team-link span {
+  font-size: 20px;
+}
+.specialty {
+  color: var(--pine);
+  font-weight: 550;
+  font-size: clamp(17px, 1.45vw, 23px);
+  letter-spacing: -0.025em;
+}
+.team-page .bar {
+  border: 0;
+}
+.team-page .next-person {
+  margin-right: 0;
+}
+.profile-title {
+  margin: 12px 0 32px;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 26px;
+}
+.bio-row {
+  grid-template-columns: 1.45fr 1fr;
+  gap: 7vw;
+  align-items: start;
+  margin: clamp(32px, 4vw, 68px) 0;
+  padding-bottom: clamp(32px, 4vw, 68px);
+  border-bottom: 1px solid var(--hair);
+}
+.bio-row p,
+.about-grid p,
+.about-details p {
+  margin-top: 16px;
+  max-width: 64ch;
+}
+.bio p,
+.about-grid p {
+  font-size: clamp(17px, 1.3vw, 21px);
+}
+.bio-row aside {
+  padding: clamp(24px, 2.7vw, 44px);
+  border-radius: 18px;
+  background: #eff5f2;
+}
+.bio-row aside h2,
+.about-details h2 {
+  font-size: clamp(24px, 2vw, 34px);
+}
+.about-grid {
+  padding: 5vw 0;
+  align-items: center;
+}
+.about-grid .team-lead {
+  font-size: clamp(23px, 2vw, 34px);
+  line-height: 1.23;
+  color: var(--ink);
+  letter-spacing: -0.036em;
+  margin-top: 24px;
+}
+.about-photo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.about-photo figure img {
+  aspect-ratio: 4/5;
+  object-position: 50% top;
+}
+.about-details section {
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0 32px;
+  padding: 34px 0;
+}
+.about-details p {
+  grid-column: 2;
+  max-width: 68ch;
+}
+.about-details p:first-of-type {
+  margin-top: 0;
+}
+.about-details a {
+  color: #005bab;
+}
+@media (max-width: 980px) {
+  .team-pair {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .team-entry p {
+    max-width: 65ch;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    padding: 42px 0;
+  }
+  .about-photo figure img {
+    aspect-ratio: 4/3;
+  }
+}
+@media (max-width: 700px) {
+  footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    font-size: 14px;
+    padding-block: 22px;
+  }
+  footer nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    gap: 22px;
+  }
+  footer b {
+    font-size: 17px;
+  }
+  .profile-title {
+    flex-direction: column;
+    gap: 9px;
+    margin: 14px 0 23px;
+  }
+  .portraits {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .team-page figcaption {
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: 7px;
+  }
+  .team-page .name-line {
+    margin-top: 18px;
+  }
+  .bio-row,
+  .about-details section {
+    display: block;
+  }
+  .bio-row aside {
+    margin-top: 26px;
+  }
+  .about-details p:first-of-type {
+    margin-top: 12px;
+  }
+  .team-page figure img {
+    border-radius: 12px;
+  }
+  .about-photo figure img {
+    aspect-ratio: 4/5;
+  }
+}
+.garage-plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+.garage-plans figure {
+  margin: 0;
+}
+.garage-plans svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.garage-plans figcaption {
+  margin-top: 7px;
+  font-size: 14px;
+}
+@media (max-width: 440px) {
+  .garage-plans {
+    grid-template-columns: 1fr;
+  }
+}

@@ -57,6 +57,7 @@ const designs = [
   ["A PS5 on a", "40-inch desk", "Compare upright and horizontal layouts", 59],
   ["Under the", "Twin XL", "Calculate how many bins fit in your dorm", 42],
   ["A place for", "every bag", "Measure a no-drill school drop zone", 47],
+  ["A desk behind", "closed doors", "Check the depth of a closet office", 50],
 ];
 (async () => {
   for (const [i, pin] of pins.entries()) {

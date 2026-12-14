@@ -72,9 +72,9 @@
     "caption": "A walnut desk, warm light and a wide view.",
     "keywords": "monitor lamp office chair speakers",
     "related": [
+      21,
       5,
-      3,
-      6
+      3
     ],
     "reference": [
       "LG monitor dimensions",
@@ -154,7 +154,7 @@
     "tip": "Buy a grinder that can make fine espresso adjustments before spending on matching cups or a station organizer.",
     "url": "/setups/espresso-bar/",
     "caption": "A compact espresso bar for slow mornings.",
-    "keywords": "espresso coffee grinder kitchen latte",
+    "keywords": "espresso coffee grinder kitchen latte 30 inch counter coffee bar refill clearance",
     "related": [
       9,
       3,
@@ -164,11 +164,13 @@
       "Baratza’s espresso guide",
       "https://www.baratza.com/en-us/blog/product-guides/dialing-in-espresso"
     ],
-    "searchTitle": "Compact Espresso Bar Setup with the Breville Bambino",
+    "searchTitle": "30-Inch Espresso Bar Layout and Counter Space Calculator",
     "imageSize": [
       1942,
       809
-    ]
+    ],
+    "question": "How do I test the space under a cabinet?",
+    "answer": "Cut two cardboard strips the height of the machine and grinder. Mark how high the water tank and hopper lid need to lift. If the cabinet blocks either mark, try a spot at the end of the cabinet run. Leave enough room in front to lock the portafilter in place."
   },
   {
     "name": "The Apex Rig",
@@ -227,8 +229,8 @@
     "plan": "Mock up the seat with a dining chair. Set a box where the pedals will go and hold your hands at wheel height. Measure that distance and compare it with the rig’s adjustment range. Check the mounting pattern for both the wheelbase and pedals before you order.",
     "tip": "Try a wheel stand and your own display first. A full frame makes more sense once you know where the rig can stay.",
     "url": "/setups/sim-racing/",
-    "caption": "A foldaway cockpit for racing after hours.",
-    "keywords": "racing simulator driving wheel pc ps5",
+    "caption": "A racing cockpit and ultrawide display set up for a session.",
+    "keywords": "racing simulator driving wheel pc ps5 apartment fold away storage",
     "related": [
       18,
       11,
@@ -242,7 +244,9 @@
     "imageSize": [
       1942,
       809
-    ]
+    ],
+    "question": "Where does the rig go between sessions?",
+    "answer": "Mark two rectangles with tape. One runs from the back of the seat to the far edge of the pedals. The other uses the folded measurements with the wheel attached. Then carry a cardboard template of the folded base around the tightest corner. If you have to tip it, check the height of the wheel against the doorframe."
   },
   {
     "name": "Sunday Vinyl",
@@ -566,7 +570,7 @@
     "tip": "Start with the softest furnished room available. Curtains and a rug are worth trying before buying acoustic treatment.",
     "url": "/setups/podcast-studio/",
     "caption": "A two-person studio built around conversation.",
-    "keywords": "podcast microphone recording audio creator",
+    "keywords": "podcast microphone recording audio creator bedroom recording room sound test",
     "related": [
       12,
       3,
@@ -580,6 +584,14 @@
     "imageSize": [
       756,
       498
+    ],
+    "question": "Would the bedroom sound better?",
+    "answer": "Make two recordings at the same mic distance and gain. In each room, record ten seconds of quiet, then say “Please pass the blue pencil” twice. Listen on headphones for a hum in the silence and a tail after the last word. If the bedroom wins, try moving the table before buying panels.",
+    "sources": [
+      [
+        "Shure microphone techniques for recording",
+        "https://www.shure.com/damfiles/default/global/documents/publications/en/performance-production/microphone_techniques_for_recording_english.pdf-bb0469316afdb6118691d2f3f5e3ff01.pdf#page=7"
+      ]
     ]
   },
   {
@@ -628,11 +640,11 @@
     ],
     "slug": "backyard-astronomy",
     "topic": "Backyard astronomy kit",
-    "plan": "In daylight, find a level patch with a clear view and room around the tripod. At night, use the lowest magnification first. Practice bringing a bright lunar feature back into view before switching eyepieces.",
+    "plan": "Scout the observing spot in daylight. Pack the tripod and optics separately so they can’t knock together. Secure the cases for the drive and leave your light where you can reach it first. At the site, set up the support before unpacking the instrument. Count the caps and eyepieces on the way back.",
     "tip": "Start with binoculars you already have and learn the view from your own backyard before committing to a telescope.",
     "url": "/setups/backyard-astronomy/",
     "caption": "A first telescope for the backyard.",
-    "keywords": "stars moon telescope astronomy night",
+    "keywords": "stars moon telescope astronomy night trunk packing binoculars dark sky trip",
     "related": [
       17,
       4,
@@ -646,6 +658,14 @@
     "imageSize": [
       756,
       498
+    ],
+    "question": "What should I take on a first trip away from home?",
+    "answer": "Choose one goal for the evening. For a wide view, pack binoculars and a seat. For a closer look at the Moon, take the telescope, mount, tripod and a low-power eyepiece. For a night landscape, take a camera, a stable tripod and a charged spare battery. Test the whole kit in daylight.",
+    "sources": [
+      [
+        "NASA’s guide to finding a stargazing spot",
+        "https://science.nasa.gov/solar-system/how-to-find-good-places-to-stargaze/"
+      ]
     ]
   },
   {
@@ -1734,6 +1754,85 @@
         "note": "Keep permission slips at the adult mail station. An existing folder does the same job if you have little counter space.",
         "core": false,
         "query": "letter size desktop paper tray shallow"
+      }
+    ]
+  },
+  {
+    "slug": "closet-office",
+    "url": "/setups/closet-office/",
+    "name": "The Hideaway Office",
+    "cat": "Workspace",
+    "topic": "Closet desk with doors that close",
+    "searchTitle": "Closet Office Desk Depth Calculator for a 24-Inch Closet",
+    "img": "/images/closet-office.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "caption": "An oak laptop desk tucked behind two open closet doors with a bentwood chair in front.",
+    "n": "In a 24-inch-deep closet, a 20-inch desk leaves 4 inches to split between the wall and the doors. Spend 2 inches on plugs and cables and you have 2 inches left at the front. Move the chair back into the room at closing time.",
+    "question": "Can I keep the closet doors?",
+    "answer": "Open both doors and measure between the hinges at desktop height. Repeat at floor level between the baseboards. A 42-inch top might fit inside a 46-inch closet but still catch on a 40-inch opening. Test the entry path with cardboard before ordering a desk that arrives assembled.",
+    "plan": "Mark the back of the closed doors on the floor with tape. Lay out the desktop behind that line and try the chair with both doors open. Check your elbows, your view of the screen and the space behind you. At the end of a session, move the chair, turn off the lamp and check that cords stay clear of the moving doors.",
+    "tip": "Try a laptop at a table with the same depth first. For longer sessions, allow room for a separate keyboard and mouse. If that leaves you leaning forward or working too close to the display, keep your main desk in the room and use the closet for supplies.",
+    "reference": [
+      "OSHA computer workstation purchasing checklist",
+      "https://www.osha.gov/etools/computer-workstations/checklists/purchasing-guide"
+    ],
+    "related": [
+      5,
+      0,
+      18
+    ],
+    "keywords": "cloffice closet home office laptop 24 inch depth shallow desk hinged doors work from home",
+    "items": [
+      {
+        "key": "Shallow desk",
+        "name": "Compact oak writing desk",
+        "role": "Work surface",
+        "core": true,
+        "pos": [
+          35,
+          57
+        ],
+        "query": "small 40 inch wide 20 inch deep oak writing desk",
+        "note": "Compare the widest point of the top and legs with the opening. Include any rear brace when checking space for plugs."
+      },
+      {
+        "key": "Chair",
+        "name": "Curved wood side chair",
+        "role": "Shared seating",
+        "core": true,
+        "pos": [
+          45,
+          74
+        ],
+        "query": "curved bentwood dining chair",
+        "note": "Borrow a dining chair for short sessions. If you spend the day here, allow space for an adjustable task chair and a place to park it."
+      },
+      {
+        "key": "Task light",
+        "name": "Adjustable task lamp",
+        "role": "Lighting",
+        "core": false,
+        "pos": [
+          42,
+          37
+        ],
+        "query": "black adjustable swing arm desk lamp weighted base",
+        "note": "Trace the base on paper and swing a ruler the length of the arm. Check the shelf above and the door beside it."
+      },
+      {
+        "key": "Notebook",
+        "name": "A5 notebook",
+        "role": "Paper workspace",
+        "core": false,
+        "pos": [
+          67,
+          54
+        ],
+        "query": "A5 terracotta notebook",
+        "note": "Open your current notebook beside the laptop. If your writing hand hits the wall, move the lamp to the other side before buying a smaller book."
       }
     ]
   }

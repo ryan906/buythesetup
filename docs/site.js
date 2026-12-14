@@ -27,7 +27,7 @@ const cats = [
     ...data.map((d) => d.cat),
   ]),
 ];
-const planner = document.querySelector("#deskTool, .tool-page");
+const planner = document.querySelector("#deskTool, .tool-page, .team-page");
 const story = document.querySelector("#story");
 const plus = icon("M5 12H19M12 5V19");
 function pin(i, j, x, y) {
@@ -145,7 +145,7 @@ function categories() {
 }
 function searchBox() {
   show(
-    '<div class=inner><input id=query type=search placeholder="Search setups or gear" oninput="findSetups(this.value)"><div id=results></div></div>',
+    '<div class=inner><input id=query type=search placeholder="Search setups, gear or people" oninput="findSetups(this.value)"><div id=results></div></div>',
   );
   query.focus();
   window.findSetups("");
@@ -202,15 +202,17 @@ window.findSetups = (q) => {
         rows.push(
           `<a class="result" href="${href}" onclick="modal.close()"><img src="${data[i].img}" alt=""><span>${heading}<small>${collection} · Idea</small></span></a>`,
         );
+  if (q.trim())
+    for (const [path, name, focus, image] of teamLinks) {
+      if (matches(name + " " + focus + " influencers"))
+        rows.unshift(
+          `<a class="result" href="${path}"><img src="${image}" alt=""><span>${name}<small>${focus}</small></span></a>`,
+        );
+    }
   rows.unshift(...toolResults);
   results.innerHTML =
     rows.join("") || "<p>No matches. Try coffee, tripod or dumbbells.</p>";
 };
-function about() {
-  show(
-    '<div class="inner"><h2>About BuyTheSetup</h2><p>Explore ideas for the spaces where you work, play and practice. We use image generation to illustrate design concepts. The shopping links help you find similar items and do not imply hands-on testing.</p><h3>Privacy</h3><p>Bookmarks, budget entries and checklists stay in this browser. Clear site data to remove them. We use no analytics scripts. Our host, GitHub Pages, processes visitor requests. We may earn a commission on qualifying purchases. When you follow a paid link, Amazon receives our affiliate tag and may use cookies to attribute the order.</p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a> · <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon privacy notice ↗</a></div>',
-  );
-}
 function filterBy(x) {
   modal.close();
   if (story || planner) {

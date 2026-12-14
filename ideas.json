@@ -10,14 +10,15 @@
       6,
       0,
       5,
-      12
+      12,
+      21
     ],
     "topics": [
       {
         "collection": "Home offices",
         "heading": "A closet office that closes after work",
         "copy": "Tape the inside face of the closed doors on the desk. Measure from the back wall to that line, including the monitor plug and its cable bend. If the keyboard sticks out, try a vertical slot beside the screen. Close the doors with the equipment off and the chair tucked away.",
-        "guide": 0
+        "guide": 21
       },
       {
         "collection": "Offices for real jobs",

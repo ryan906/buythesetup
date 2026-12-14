@@ -1,3 +1,4 @@
+import { teamPages, teamPaths, teamSearch, teamSchema } from "./team.mjs";
 import { pathOf, topicID, ideaPages } from "./ideas.mjs";
 import { fits } from "./docs/fit.mjs";
 import { tools, toolPages } from "./tools.mjs";
@@ -6,7 +7,7 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "12";
+const version = "13";
 const books = JSON.parse(read("ideas.json"));
 const routes = ["/ideas/", ...books.map(pathOf)];
 const ideasIndex = books.flatMap((b) =>
@@ -17,6 +18,23 @@ const ideasIndex = books.flatMap((b) =>
     b.picks[0],
   ]),
 );
+function garagePlans() {
+  return `<div class="garage-plans" aria-label="Two example layouts for a 20 by 14 foot garage">${[
+    true,
+    false,
+  ]
+    .map((long) => {
+      const x = long ? 55 : 70,
+        y = long ? 60 : 45;
+      return `<figure><svg viewBox="0 0 200 140" role="img" aria-label="20 by 14 foot room with a centered table and three feet reserved along a ${long ? "long" : "short"} wall">
+    <rect x="1" y="1" width="198" height="138" rx="3" fill="#f5f1e9" stroke="#c8c3b9"/>
+    <rect x="1" y="1" width="${long ? 198 : 29}" height="${long ? 29 : 138}" fill="#dfc6a9" stroke="none" rx="2"/>
+    <text transform="${long ? "translate(100 19)" : "translate(19 70) rotate(-90)"}" text-anchor="middle" stroke="none" fill="#493422" font-size="11">Seating · 3 ft</text>
+    <g transform="translate(${x} ${y})"><rect width="90" height="50" rx="1" fill="#235b59" stroke="none"/><path d="M0 25H90M45 -3V53" stroke="white" stroke-width="1.5"/></g>
+    </svg><figcaption>${long ? "Long wall · 5½ ft at each end" : "Short wall · 4 ft at each end"}</figcaption></figure>`;
+    })
+    .join("")}</div>`;
+}
 function fitBlock(d) {
   const fit = fits[d.slug];
   if (!fit) return "";
@@ -84,6 +102,7 @@ function page(path, name, description, img, body) {
     image: origin + img,
     isPartOf: { "@type": "WebSite", name: "BuyTheSetup", url: origin + "/" },
   };
+  Object.assign(schema, teamSchema(path, origin));
   if (path === "/tools/")
     schema.mainEntity = {
       "@type": "ItemList",
@@ -210,6 +229,7 @@ write(
 <p id="featureLine">${data[0].topic} · ${data[0].items.length} pieces</p><div class="actions"><a class="pill" id="explore" href="/setups/forest-office/">Shop the setup</a><button class="circle" id="featureSave" onclick="toggle(slide)" aria-label="Save featured setup"></button></div></div>
 <div class="foot"><div id="steps"></div><div class="actions"><button class="circle" id="prev" aria-label="Previous setup" onclick="feature(-1)"></button><button class="circle" id="next" aria-label="Next setup" onclick="feature(1)"></button></div></div></section>
 <main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><a class="all-ideas" href="/ideas/">Browse ${ideasIndex.length} setup ideas</a><nav id="filters" aria-label="Filter setups"></nav></div><p class="gallery-summary" id="summaryLine">${data.length} setups · ${data.reduce((n, d) => n + d.items.length, 0)} gear picks</p><div class="grid" id="cards">${[
+      21,
       15,
       14,
       1,
@@ -231,7 +251,7 @@ write(
       7,
       8,
       0,
-      ...data.slice(21).map((_, i) => i + 21),
+      ...data.slice(22).map((_, i) => i + 22),
     ]
       .map(card)
       .join(
@@ -310,7 +330,7 @@ data.forEach((d, i) => {
  <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" ${d.imageSize ? `width="${d.imageSize[0]}" height="${d.imageSize[1]}"` : ""} alt="${esc(d.caption)}" fetchpriority="high"><div id="pins"></div></div>
  <div class="caption"><span>Concept · Select a marker to see similar gear</span>${savePin(d.slug)}</div>
  <div class="intro"><div class="role"><a href="/#${d.cat}">${d.cat}</a> / ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
- ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${deskLink}${extra}${measure}${fitBlock(d)}${d.question ? `<section class="answer"><h2>${d.question}</h2><p>${d.answer}</p></section>` : ""}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]}</a></p>${(d.sources || []).map(([name, url]) => `<p><a class="buy" href="${esc(url)}">${name}</a></p>`).join("")}</details>
+ ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${deskLink}${extra}${measure}${fitBlock(d)}${d.question ? `<section class="answer"><h2>${d.question}</h2><p>${d.answer}</p>${d.slug === "garage-ping-pong" ? garagePlans() : ""}</section>` : ""}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]}</a></p>${(d.sources || []).map(([name, url]) => `<p><a class="buy" href="${esc(url)}">${name}</a></p>`).join("")}</details>
  <details><summary>Where to save</summary><p>${d.tip}</p></details>${book ? `<a class="cross book-link" href="${pathOf(book)}">More ideas for ${book.name.toLowerCase()}</a>` : ""}</section>
  <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
  <div class="remaining"><label><input id="hideOwned" type="checkbox"> Hide items I own</label><span id="leftCount" aria-live="polite"></span></div>
@@ -358,6 +378,9 @@ write(
       .replace("RELATED", [0, 5, 2].map(card).join("")),
   ),
 );
+for (const route of teamPaths)
+  fs.mkdirSync("docs" + route, { recursive: true });
+teamPages({ page, write, card, data, disclosure });
 for (const route of routes) fs.mkdirSync("docs" + route, { recursive: true });
 ideaPages({ books, data, page, card, write });
 for (const route of ["/tools/", tools[1][0], tools[2][0]])
@@ -367,6 +390,8 @@ write(
   "catalog.js",
   "const disclosure=" +
     JSON.stringify(disclosure) +
+    ",teamLinks=" +
+    JSON.stringify(teamSearch) +
     ",ideaLinks=" +
     JSON.stringify(ideasIndex) +
     ",toolLinks=" +
@@ -406,6 +431,7 @@ write(
       "/",
       "/tools/",
       ...routes,
+      ...teamPaths,
       ...tools.slice(0, 3).map((t) => t[0]),
       ...data.map((d) => d.url),
     ]

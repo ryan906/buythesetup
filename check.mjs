@@ -84,6 +84,13 @@ assert.equal(
 assert.equal(fits["model-y-groceries"].calculate([36, 14, 9]), "1″ short");
 assert.equal(fits["backpack-station"].calculate([48, 15, 16]), "2″ left");
 assert.equal(fits["apartment-piano"].calculate([48, 52.2]), "4.2″ short");
+assert.match(fits["closet-office"].calculate([24, 20, 2]), /^2″ left/);
+assert.match(fits["closet-office"].calculate([20, 20, 2]), /^2″ short/);
+assert.match(fits["espresso-bar"].calculate([30, 6, 8, 6]), /^10″ left/);
+assert.match(
+  fits["sim-racing"].calculate([72, 58, 28, 30]),
+  /14″ left .*2″ short/,
+);
 const folder = mkdtempSync(join(tmpdir(), "setup-"));
 const json = (name) => JSON.parse(readFileSync(name, "utf8"));
 const guides = json("setups.json"),
@@ -100,6 +107,7 @@ try {
     "build.mjs",
     "tools.mjs",
     "ideas.mjs",
+    "team.mjs",
     "ideas.json",
   ])
     copyFileSync(f, join(folder, f));
@@ -134,6 +142,32 @@ try {
       "desk-size-calculator/index.html",
     ])
       compareFile(file);
+    for (const route of [
+      "/about/",
+      "/influencers/",
+      "/influencers/travis/",
+      "/influencers/jon/",
+    ]) {
+      const file = route.slice(1) + "index.html";
+      compareFile(file);
+      const html = read(file);
+      assert(
+        read("sitemap.xml").includes("https://buythesetup.com" + route + "<"),
+      );
+      if (route.startsWith("/influencers/") && route !== "/influencers/") {
+        const meta = JSON.parse(
+          html.split('application/ld+json">')[1].split("</script>")[0],
+        );
+        assert.equal(meta["@type"], "ProfilePage");
+        assert.equal(
+          "/influencers/" + meta.mainEntity.name.toLowerCase() + "/",
+          route,
+        );
+        assert(html.includes("Concept"));
+      }
+      for (const [, image] of html.matchAll(/src="(\/images\/team\/[^"]+)"/g))
+        assert(readFileSync("docs" + image).length > 5000);
+    }
     const books = json("ideas.json");
     const directory = read("ideas/index.html");
     compareFile("ideas/index.html");
