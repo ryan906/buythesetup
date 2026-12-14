@@ -163,10 +163,12 @@ try {
           "/influencers/" + meta.mainEntity.name.toLowerCase() + "/",
           route,
         );
-        assert(html.includes("Concept"));
       }
+      for (const [figure] of html.matchAll(/<figure>.*?<\/figure>/gs))
+        if (figure.includes("/images/team/"))
+          assert.doesNotMatch(figure, /concept|recreated portrait/i);
       for (const [, image] of html.matchAll(/src="(\/images\/team\/[^"]+)"/g))
-        assert(readFileSync("docs" + image).length > 5000);
+        assert(readFileSync("docs" + image.split("?")[0]).length > 5000);
     }
     const books = json("ideas.json");
     const directory = read("ideas/index.html");

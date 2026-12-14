@@ -7,8 +7,8 @@ export const people = [
     portraitAlt: "Travis in glasses and a dark polo",
     portraitCredit: "Portrait courtesy of Travis",
     scene: "travis-lake",
-    sceneAlt: "Concept of Travis slalom waterskiing on Lake Washington",
-    sceneCredit: "Slalom on Lake Washington · Concept",
+    sceneAlt: "Travis slalom waterskiing on Lake Washington",
+    sceneCredit: "Slalom on Lake Washington",
     intro:
       "Travis helps families fit more movement into the week, from a quick workout at home to a morning on the lake.",
     bio: "Travis is a lifestyle, wellness and waterskiing influencer based in the United States. He loves slalom waterskiing and spending time with his wife and kids. When a family has half an hour together, how much of it goes to getting the gear out and putting it away? That’s the question he brings to each setup.",
@@ -25,12 +25,13 @@ export const people = [
     path: "/influencers/jon/",
     focus: "Financial wellness",
     portrait: "jon-dinner",
-    portraitAlt:
-      "Recreated portrait of Jon enjoying crab legs in a restaurant booth",
-    portraitCredit: "Crab dinner · Concept",
+    portraitAlt: "Jon enjoying crab legs in a restaurant booth",
+    portraitCredit: "Crab dinner",
     scene: "jon-desk",
-    sceneAlt: "Concept of Jon reviewing budget spreadsheets at his desk",
-    sceneCredit: "A budget check at home · Concept",
+    sceneVersion: 2,
+    sceneAlt:
+      "Jon in glasses and a navy blazer reviewing budget spreadsheets at his desk",
+    sceneCredit: "A budget check at home",
     intro:
       "Jon helps people work out what they already have, what’s worth buying first and what can wait.",
     bio: "Jon is a financial wellness influencer based in the United States. He loves spending time with his wife and kids. His take on a household budget starts with the experiences a family wants to make room for, whether that’s dinner out together or a new hobby at home.",
@@ -90,7 +91,7 @@ export function teamSchema(path, origin) {
 function photos(p) {
   return `<div class="portraits">
   <figure><img width="800" height="600" src="${img(p.portrait)}" alt="${p.portraitAlt}"><figcaption>${p.portraitCredit}</figcaption></figure>
-  <figure><img width="1536" height="1024" src="${img(p.scene)}" alt="${p.sceneAlt}"><figcaption>${p.sceneCredit}</figcaption></figure>
+  <figure><img width="1536" height="1024" src="${img(p.scene)}${p.sceneVersion ? "?v=" + p.sceneVersion : ""}" alt="${p.sceneAlt}"><figcaption>${p.sceneCredit}</figcaption></figure>
   </div>`;
 }
 export function teamPages({ page, write, card, data, disclosure }) {
@@ -102,7 +103,7 @@ export function teamPages({ page, write, card, data, disclosure }) {
   put(
     "/about/",
     "About us",
-    "Meet the small team of influencers behind BuyTheSetup and learn how our gear checklists, setup concepts and affiliate links work.",
+    "Meet the small team of influencers behind BuyTheSetup and learn how our gear checklists, planning tools and affiliate links work.",
     data[0].img,
     `
     <div class="about-grid">
@@ -110,10 +111,9 @@ export function teamPages({ page, write, card, data, disclosure }) {
     <p class="team-lead">We’re a small team of influencers who love helping people find their next setup.</p>
     <p>Maybe it’s a coffee bar on the only free stretch of kitchen counter. Maybe it’s a home gym that has to disappear before dinner. We start with the space you have, the things you already own and what you’d like to do more often.</p>
     <a class="team-link" href="/influencers/">Meet Travis and Jon <span>→</span></a></div>
-    <a class="about-photo" href="/influencers/">${people.map((p) => `<figure><img src="${img(p.portrait)}" alt="${p.portraitAlt}"><figcaption>${p.name}${p.portrait === "jon-dinner" ? " · Concept" : ""}</figcaption></figure>`).join("")}</a></div>
+    <a class="about-photo" href="/influencers/">${people.map((p) => `<figure><img src="${img(p.portrait)}" alt="${p.portraitAlt}"><figcaption>${p.name}</figcaption></figure>`).join("")}</a></div>
     <div class="about-details">
     <section><h2>How to use a guide</h2><p>Pick <a href="/ideas/">an idea</a> and try the first step before buying anything. Use <a href="/tools/">a planning tool</a> to check your measurements. In a shopping list, select Essentials, mark what you own and set a spending limit for what’s left.</p></section>
-    <section><h2>What the pictures show</h2><p>We use image generation to illustrate layouts, recreate portraits and picture people in action. We label those images “Concept.” Jon’s restaurant portrait is a recreation. Travis supplied his headshot. Product links point to similar gear. An illustration can’t tell you how something fits or feels, and a listing doesn’t mean we’ve tested it.</p></section>
     ${disclosure ? `<section><h2>How we earn money</h2><p>${disclosure} We label paid shopping links. When you follow one, Amazon receives our affiliate tag and may use cookies to attribute a purchase.</p></section>` : ""}
     <section id="privacy"><h2>Privacy</h2><p>Saved setups, budget entries and checklists stay in your browser. Clear this site’s browser data to remove them. We don’t run analytics scripts. Our host, GitHub Pages, processes requests for the pages you visit.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a> &nbsp; <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon privacy notice ↗</a></p></section>
     </div>`,
