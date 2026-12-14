@@ -64,5 +64,29 @@
     "title": "Will a 34″ screen fit a 48″ desk?",
     "description": "Compare dual monitors and an ultrawide on a 48-inch desk. Add a pair of speakers and see how much space is left, in inches or centimeters.",
     "destination": "https://buythesetup.com/desk-size-calculator/"
+  },
+  {
+    "slug": "small-apartment-home-gym",
+    "title": "A gym that folds away",
+    "description": "Plan an apartment gym with adjustable dumbbells and a folding bench. Calculate how many rubber floor tiles you need and check the storage space.",
+    "destination": "https://buythesetup.com/setups/small-apartment-home-gym/"
+  },
+  {
+    "slug": "apartment-bike-trainer",
+    "title": "Ride indoors in a small space",
+    "description": "Plan a Zwift setup around a Wahoo KICKR CORE 2. Check cassette compatibility, measure mat space and position a fan for apartment rides.",
+    "destination": "https://buythesetup.com/setups/apartment-bike-trainer/"
+  },
+  {
+    "slug": "overhead-phone-filming",
+    "title": "Film art from above",
+    "description": "Set up a phone over a drawing desk for craft videos. Measure arm reach, estimate camera height and keep shadows off the page.",
+    "destination": "https://buythesetup.com/setups/overhead-phone-filming/"
+  },
+  {
+    "slug": "jewelry-photography-light-box",
+    "title": "Photograph jewelry at home",
+    "description": "Build a tabletop jewelry photography setup for Etsy with a phone, a 12-inch light box and simple cards to control reflections on shiny metal.",
+    "destination": "https://buythesetup.com/setups/jewelry-photography-light-box/"
   }
 ]

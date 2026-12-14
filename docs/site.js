@@ -18,7 +18,15 @@ function persist() {
     localStorage.gear = JSON.stringify(owned);
   } catch {}
 }
-const cats = ["All", ...new Set(data.map((d) => d.cat))];
+const cats = [
+  ...new Set([
+    "All",
+    "Fitness",
+    "Coffee",
+    "Photography",
+    ...data.map((d) => d.cat),
+  ]),
+];
 const planner = document.getElementById("deskTool");
 const story = document.querySelector("#story");
 const plus = icon("M5 12H19M12 5V19");
@@ -55,7 +63,7 @@ function pick(i, j) {
     t = d.items[j],
     [x, y] = t.pos;
   show(
-    `<div class="focusPhoto"><img src="${d.img}" alt="${d.name} concept" style="object-position:${x}% ${y}%; transform-origin:${x}% ${y}%"></div><div class="inner focus"><div class="role">${t.role}</div><h2>${t.name}</h2><p>${t.note}</p><small>Similar to the AI concept. ${disclosure}</small>${t.link}<a class="see" href="${d.url}#gear-${j}" onclick="modal.close();if(story)scopeList(false)">See in setup ${arrow}</a></div>`,
+    `<div class="focusPhoto"><img src="${d.img}" alt="${d.name} concept" style="object-position:${x}% ${y}%; transform-origin:${x}% ${y}%"></div><div class="inner focus"><div class="role">${t.role}</div><h2>${t.name}</h2><p>${t.note}</p><small>Concept · Product may differ from the image. ${disclosure}</small>${t.link}<a class="see" href="${d.url}#gear-${j}" onclick="modal.close();if(story)revealGear()">See in setup ${arrow}</a></div>`,
   );
 }
 function feature(step = 0) {
@@ -70,6 +78,8 @@ function feature(step = 0) {
   showPins();
   headline.innerHTML = d.name.replace(/ (\S+)$/, "<br>$1");
   explore.href = d.url;
+  document.getElementById("featureLine").textContent =
+    d.topic + " · " + d.items.length + " pieces";
   steps.innerHTML = data
     .slice(0, 3)
     .map(
@@ -80,12 +90,13 @@ function feature(step = 0) {
   featureSave.innerHTML = mark;
   featureSave.setAttribute("aria-pressed", favorites.includes(slide));
 }
+function revealGear() {
+  document.getElementById("hideOwned").checked = false;
+  scopeList(false);
+}
 function scopeList(core) {
   essential.setAttribute("aria-pressed", core);
   everything.setAttribute("aria-pressed", !core);
-  story
-    .querySelectorAll(".item")
-    .forEach((el) => (el.hidden = core && el.dataset.core !== "true"));
   for (const input of story.querySelectorAll("[data-budget]"))
     input.disabled =
       core &&
@@ -137,35 +148,45 @@ function searchBox() {
   query.focus();
   window.findSetups("");
 }
-window.findSetups = (q) =>
-  (results.innerHTML =
-    data
-      .map((d, i) =>
-        [
-          d.name,
-          d.topic,
-          d.cat,
-          d.keywords,
-          ...d.items.flatMap((it) => [it.role, it.name, it.key]),
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(q.toLowerCase().trim())
-          ? `<button class=result onclick="detail(${i})"><img alt="" src="${d.img}"><span>${d.name}<small>${d.topic}</small></span></button>`
-          : "",
+window.findSetups = (q) => {
+  const terms = q.toLowerCase().trim().split(/\s+/);
+  const matches = (words) =>
+    terms.every((term) => words.toLowerCase().includes(term));
+  const rows = [];
+  for (const d of data) {
+    const title = [d.name, d.topic, d.cat, d.keywords, d.searchTitle].join(" ");
+    const item = d.items.findIndex((t) =>
+      matches([t.name, t.role, t.key].join(" ")),
+    );
+    if (
+      item < 0 &&
+      !matches(
+        title +
+          " " +
+          d.items.map((t) => [t.name, t.role, t.key].join(" ")).join(" "),
       )
-      .join("") +
-      (/desk|fit|monitor|planner|calculator|speaker|screen/.test(
-        q.toLowerCase(),
-      )
-        ? '<a class="result" href="/desk-size-calculator/"><img alt="" src="/images/0.webp"><span>Desk size calculator<small>Compare monitors and speakers</small></span></a>'
-        : "") || "<p>No matches. Try coffee, guitar or desk.</p>");
-function detail(i, k = -1) {
-  location.href = data[i].url + (k >= 0 ? "#gear-" + k : "");
-}
+    )
+      continue;
+    const pick = q.trim() && item >= 0;
+    rows.push(
+      `<a class="result" href="${d.url}${pick ? "#gear-" + item : ""}" onclick="modal.close();if(story)revealGear()"><img alt="" src="${d.img}"><span>${pick ? d.items[item].name : d.name}<small>${d.topic}</small></span></a>`,
+    );
+  }
+  if (
+    q.trim() &&
+    matches(
+      "desk size fit monitor planner calculator speaker screen ultrawide dual",
+    )
+  )
+    rows.unshift(
+      '<a class="result" href="/desk-size-calculator/"><img alt="" src="/images/0.webp"><span>Desk size calculator<small>Compare monitors and speakers</small></span></a>',
+    );
+  results.innerHTML =
+    rows.join("") || "<p>No matches. Try coffee, tripod or dumbbells.</p>";
+};
 function about() {
   show(
-    '<div class="inner"><h2>About BuyTheSetup</h2><p>Explore ideas for the spaces where you work, play and practice. Our images are AI-generated design concepts. The shopping links help you find similar items and do not imply hands-on testing.</p><h3>Privacy</h3><p>Bookmarks, budget entries and checklists stay in this browser. Clear site data to remove them. We use no analytics scripts. Our host, GitHub Pages, processes visitor requests. We may earn a commission on qualifying purchases. When you follow a paid link, Amazon receives our affiliate tag and may use cookies to attribute the order.</p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a> · <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon privacy notice ↗</a></div>',
+    '<div class="inner"><h2>About BuyTheSetup</h2><p>Explore ideas for the spaces where you work, play and practice. We use image generation to illustrate design concepts. The shopping links help you find similar items and do not imply hands-on testing.</p><h3>Privacy</h3><p>Bookmarks, budget entries and checklists stay in this browser. Clear site data to remove them. We use no analytics scripts. Our host, GitHub Pages, processes visitor requests. We may earn a commission on qualifying purchases. When you follow a paid link, Amazon receives our affiliate tag and may use cookies to attribute the order.</p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a> · <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon privacy notice ↗</a></div>',
   );
 }
 function filterBy(x) {
@@ -194,6 +215,17 @@ function filterBy(x) {
     if (!el.hidden) visible++;
   });
   document.querySelector("#empty").hidden = !!visible;
+  const total = [...document.querySelectorAll("article:not([hidden])")].reduce(
+    (sum, el) => sum + data[+el.dataset.idx].items.length,
+    0,
+  );
+  document.getElementById("summaryLine").textContent =
+    visible +
+    " setup" +
+    (visible === 1 ? "" : "s") +
+    " · " +
+    total +
+    " gear picks";
 }
 function toggle(i) {
   favorites = favorites.includes(i)
@@ -223,7 +255,7 @@ function sync() {
     saveBtn.setAttribute("aria-pressed", favorites.includes(+story.dataset.i));
     saveBtn.innerHTML =
       mark + (favorites.includes(+story.dataset.i) ? "Saved" : "Save setup");
-    const checkboxes = [...story.querySelectorAll("input[type=checkbox]")];
+    const checkboxes = [...story.querySelectorAll("input[data-key]")];
     for (let c of checkboxes) {
       c.checked = !!owned[c.dataset.key];
       c.onchange = () => {
@@ -232,6 +264,19 @@ function sync() {
         sync();
       };
     }
+    const remaining = document.getElementById("hideOwned");
+    remaining.onchange = sync;
+    let left = 0;
+    for (const c of checkboxes) {
+      const row = c.closest(".item");
+      const included =
+        essential.getAttribute("aria-pressed") !== "true" ||
+        row.dataset.core === "true";
+      if (included && !c.checked) left++;
+      row.hidden = !included || (remaining.checked && c.checked);
+    }
+    document.getElementById("leftCount").textContent = left + " left";
+    document.getElementById("complete").hidden = !!left || !remaining.checked;
     const amounts = [...story.querySelectorAll("[data-budget]")];
     function updateBudget() {
       let cents = 0;
@@ -258,9 +303,7 @@ function sync() {
       };
     }
     updateBudget();
-    document.querySelector("#count").textContent =
-      checkboxes.filter((c) => !c.checked && !c.closest(".item").hidden)
-        .length + " left";
+    document.querySelector("#count").textContent = left + " left";
   } else filterBy(cat);
 }
 function choose(x) {
@@ -327,7 +370,34 @@ if (dose) {
       ? "Zero the scale with the grounds in place. Wet the grounds with the first pour, wait 45 seconds, then pour slowly up to the total. The first pour counts toward it."
       : "Enter a whole number from 10 to 30 grams.";
   }
-  document.querySelector(".brew a").onclick = () => scopeList(false);
+
   dose.oninput = ratio.onchange = updateRecipe;
   updateRecipe();
 }
+
+const estimator = document.querySelector(".estimator");
+if (estimator) {
+  const fields = [...estimator.querySelectorAll("input")];
+  const output = estimator.querySelector("output");
+  function calculate() {
+    if (fields.some((el) => !el.value || !el.validity.valid)) {
+      output.textContent = "Enter two measurements from 0.1 to 200.";
+      return;
+    }
+    const [width, length] = fields.map((el) => el.valueAsNumber);
+    if (estimator.id === "tiles") {
+      const across = Math.ceil(width / 2),
+        rows = Math.ceil(length / 2);
+      output.textContent = `${across * rows} ${across * rows === 1 ? "tile" : "tiles"} · ${across} across by ${rows} long`;
+    } else {
+      const height = Math.round((120 * length) / width) / 10;
+      output.textContent =
+        height < 0.1
+          ? "Less than 0.1 inch above the desk"
+          : `About ${height} ${height === 1 ? "inch" : "inches"} above the desk`;
+    }
+  }
+  estimator.oninput = calculate;
+  calculate();
+}
+document.querySelectorAll(".brew a").forEach((el) => (el.onclick = revealGear));

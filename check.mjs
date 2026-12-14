@@ -65,9 +65,11 @@ try {
         .replaceAll("&amp;", "&");
       const q = new URL(href).searchParams;
       assert.equal(q.get("url"), pin.destination);
+      assert(!/ai[ +]concept/i.test(html + q.get("description")));
+      assert(q.get("description").includes("Concept."));
       assert.equal(
         q.get("media"),
-        "https://buythesetup.com/pins/" + pin.slug + ".jpg",
+        "https://buythesetup.com/pins/" + pin.slug + ".jpg?v=2",
       );
       assert(readFileSync("docs/pins/" + pin.slug + ".jpg").length > 5000);
       assert.equal(
@@ -106,6 +108,21 @@ try {
         ),
       );
       compareFile(guide.url.slice(1) + "index.html");
+      assert(
+        read("sitemap.xml").includes(
+          "<image:loc>https://buythesetup.com" + guide.img + "</image:loc>",
+        ),
+      );
+      assert(readFileSync("docs" + guide.img.split("?")[0]).length > 5000);
+      const meta = JSON.parse(
+        read(guide.url.slice(1) + "index.html")
+          .split('application/ld+json">')[1]
+          .split("</script>")[0],
+      );
+      assert.deepEqual(
+        meta.mainEntity.itemListElement.map((t) => t.name),
+        guide.items.map((t) => t.name),
+      );
     }
     for (const d of guides) {
       const page = read(d.url.slice(1) + "index.html");

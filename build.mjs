@@ -3,23 +3,23 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "7";
+const version = "10";
 const pins = JSON.parse(read("pins.json"));
 function savePin(slug) {
   const pin = pins.find((p) => p.slug === slug);
   const query = new URLSearchParams({
     url: pin.destination,
-    media: origin + "/pins/" + slug + ".jpg",
+    media: origin + "/pins/" + slug + ".jpg?v=2",
     description:
       pin.title +
       ". " +
       pin.description +
-      " AI concept. This guide contains affiliate links.",
+      " Concept. This guide contains affiliate links.",
   });
   return (
     '<a target="_blank" rel="noopener" class="pin-save" href="https://www.pinterest.com/pin/create/button/?' +
     esc(query.toString()) +
-    '">Save to Pinterest ↗</a>'
+    '">Save to Pinterest</a>'
   );
 }
 const origin = "https://buythesetup.com",
@@ -52,50 +52,93 @@ for (const d of data)
     );
     if (!asin) url.searchParams.set("k", item.query || item.key);
     if (tag) url.searchParams.set("tag", tag);
-    item.link = `<a class="buy" target="_blank" rel="noopener nofollow${tag ? " sponsored" : ""}" href="${esc(url.href)}">${asin ? "View on Amazon" : "Search Amazon"} ↗${tag ? " (paid link)" : ""}</a>`;
+    item.link = `<a class="buy" target="_blank" rel="noopener nofollow${tag ? " sponsored" : ""}" href="${esc(url.href)}">${asin ? "View on Amazon" : "Search Amazon"}${tag ? " (paid link)" : ""}</a>`;
   }
 for (const key of Object.keys(products)) if (!ids.has(key)) throw Error(key);
 function page(path, name, description, img, body) {
+  const guide = data.find((d) => d.url === path);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": path === "/" ? "CollectionPage" : "WebPage",
+    url: origin + path,
+    name,
+    description,
+    image: origin + img,
+    isPartOf: { "@type": "WebSite", name: "BuyTheSetup", url: origin + "/" },
+  };
+  if (guide || path === "/") {
+    const list = guide ? guide.items : data;
+    schema.mainEntity = {
+      "@type": "ItemList",
+      name: guide ? guide.topic + " gear" : "Setup guides",
+      itemListElement: list.map((item, j) => ({
+        "@type": "ListItem",
+        position: j + 1,
+        name: guide ? item.name : item.topic,
+        url: origin + (guide ? path + "#gear-" + j : item.url),
+      })),
+    };
+  }
+  if (guide)
+    schema.breadcrumb = {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "All setups",
+          item: origin + "/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: guide.topic,
+          item: origin + path,
+        },
+      ],
+    };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} | BuyTheSetup</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${origin + path}"><meta property="og:url" content="${origin + path}"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin + img}"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="BuyTheSetup"><meta property="og:type" content="${path.startsWith("/setups/") ? "article" : "website"}">
 <meta name="robots" content="max-image-preview:large">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": path === "/" ? "CollectionPage" : "WebPage", url: origin + path, name, description, image: origin + img, isPartOf: { "@type": "WebSite", name: "BuyTheSetup", url: origin + "/" } }).replaceAll("<", "\\u003c")}</script>
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=${version}"></head><body id="top">${header}${body}
 ${disclosure ? '<p class="notice">' + disclosure + "</p>" : ""}${footer}
 <script src="/catalog.js?v=${version}"></script><script src="/site.js?v=${version}"></script></body></html>`;
 }
 function card(i) {
   let d = data[i];
-  return `<article data-idx="${i}"><a class="card" href="${d.url}"><div class="photo"><img loading="lazy" src="${d.img}" alt="${d.topic}"></div><div class="legend"><div><h3>${d.name}</h3><span>${d.topic}</span></div><span class="qty">${d.items.length} items</span></div></a><button class="circle save" aria-label="Save ${d.name}" onclick="toggle(${i})"></button></article>`;
+  return `<article data-idx="${i}"><a class="card" href="${d.url}"><div class="photo"><img loading="lazy" src="${d.img}" alt="${esc(d.caption)}"></div><div class="legend"><div><h3>${d.name}</h3><span>${d.topic}</span></div><span class="qty">${d.items.length} items</span></div></a><button class="circle save" aria-label="Save ${d.name}" onclick="toggle(${i})"></button></article>`;
 }
 write(
   "index.html",
   page(
     "/",
-    "Explore room ideas, desks and hobby setups",
-    "See how a room comes together. Explore home offices, espresso bars and hobby spaces, with a practical guide to every piece.",
+    "Home setup ideas and gear checklists for small spaces",
+    "Shop home office, fitness, coffee and photography setups. Check what fits, compare essentials and plan a budget for the gear you still need.",
     data[0].img,
     `
 <section class="hero" id="hero" aria-label="Featured setups">
 <div id="scene"><img fetchpriority="high" src="/images/0.webp" alt="Walnut home office"></div>
 <div class="copy"><div class="kicker">Featured setup</div><h1 id="headline">The Forest<br>Office</h1>
-<div class="actions"><a class="pill" id="explore" href="/setups/forest-office/">Explore setup <svg viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12 14 19"/></svg></a><button class="circle" id="featureSave" onclick="toggle(slide)" aria-label="Save featured setup"></button></div></div>
+<p id="featureLine">${data[0].topic} · ${data[0].items.length} pieces</p><div class="actions"><a class="pill" id="explore" href="/setups/forest-office/">Shop the setup</a><button class="circle" id="featureSave" onclick="toggle(slide)" aria-label="Save featured setup"></button></div></div>
 <div class="foot"><div id="steps"></div><div class="actions"><button class="circle" id="prev" aria-label="Previous setup" onclick="feature(-1)"></button><button class="circle" id="next" aria-label="Next setup" onclick="feature(1)"></button></div></div></section>
-<main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><nav id="filters" aria-label="Filter setups"></nav></div><div class="grid" id="cards">${[
+<main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><nav id="filters" aria-label="Filter setups"></nav></div><p class="gallery-summary" id="summaryLine">${data.length} setups · ${data.reduce((n, d) => n + d.items.length, 0)} gear picks</p><div class="grid" id="cards">${[
+      10,
       1,
+      12,
       2,
+      13,
+      11,
       3,
-      ...data
-        .slice(9)
-        .map((_, i) => i + 9)
-        .reverse(),
-      4,
+      9,
       5,
       6,
+      4,
       7,
       8,
       0,
+      ...data.slice(14).map((_, i) => i + 14),
     ]
       .map(card)
       .join(
@@ -137,14 +180,39 @@ data.forEach((d, i) => {
   const deskLink = [0, 2, 5].includes(i)
     ? `<a class="cross" href="/desk-size-calculator/${i === 5 ? "?screen=dell&sound=none" : i === 2 ? "?sound=none" : ""}">Check the fit on your desk →</a>`
     : "";
+  const measure =
+    d.slug === "small-apartment-home-gym"
+      ? `
+  <section class="brew estimator" id="tiles">
+   <h2>Gym floor tile calculator</h2>
+   <p>Measure the area you want to cover. This estimate rounds up each side to whole 24-inch square tiles.</p>
+   <div class="recipe"><label>Width (ft)<input type="number" min="0.1" max="200" step="any" inputmode="decimal" value="6"></label>
+   <label>Length (ft)<input type="number" min="0.1" max="200" step="any" inputmode="decimal" value="8"></label></div>
+   <output aria-live="polite">12 tiles · 3 across by 4 long</output>
+   <p>Check the installed tile size. This count assumes no reuse of cut pieces and excludes spares.</p>
+   <a class="buy" href="#gear-2">Compare rubber floor tiles</a>
+  </section>`
+      : d.slug === "overhead-phone-filming"
+        ? `
+  <section class="brew estimator" id="heightTool">
+   <h2>Overhead camera height calculator</h2>
+   <p>In video mode, hold the lens 12 inches above the desk. Measure the width you see with a ruler. Keep the same lens, orientation and zoom.</p>
+   <div class="recipe"><label>Visible width (in)<input type="number" min="0.1" max="200" step="any" inputmode="decimal" value="16"></label>
+   <label>Desired width (in)<input type="number" min="0.1" max="200" step="any" inputmode="decimal" value="24"></label></div>
+   <output aria-live="polite">About 18 inches above the desk</output>
+   <p>Allow room for your hands in the desired width. Test the framing at this height before choosing a stand.</p>
+   <a class="buy" href="#gear-0">Check the overhead stand</a>
+  </section>`
+        : "";
   const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
- <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" alt="${d.topic} concept" fetchpriority="high"><div id="pins"></div></div>
- <div class="caption"><span>AI concept · Select a marker to explore similar gear</span>${savePin(d.slug)}</div>
- <div class="intro"><div class="role">${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
- ${deskLink}${extra}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
+ <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" alt="${esc(d.caption)}" fetchpriority="high"><div id="pins"></div></div>
+ <div class="caption"><span>Concept · Select a marker to see similar gear</span>${savePin(d.slug)}</div>
+ <div class="intro"><div class="role"><a href="/#${d.cat}">${d.cat}</a> / ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
+ ${deskLink}${extra}${measure}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
  <details><summary>Where to save</summary><p>${d.tip}</p></details></section>
  <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
- <small>Product picks may differ from the image. ${disclosure}</small>${rows}
+ <div class="remaining"><label><input id="hideOwned" type="checkbox"> Hide items I own</label><span id="leftCount" aria-live="polite"></span></div>
+ <small>Product picks may differ from the image. ${disclosure}</small><p id="complete" hidden>You own everything in this list. Uncheck the filter to review your gear.</p>${rows}
  <details class="budget"><summary>Plan my budget <span id="count"></span></summary><p>Enter a limit for each item you still need. Saved on this device in USD.</p>${plan}<output id="sum"></output></details></section></div>
  <h2>Keep exploring</h2><div class="grid more">${d.related.map(card).join("")}</div></main>`;
   fs.mkdirSync("docs" + d.url, { recursive: true });
@@ -152,7 +220,7 @@ data.forEach((d, i) => {
     d.url.slice(1) + "index.html",
     page(
       d.url,
-      d.topic + " — " + d.name,
+      d.searchTitle || d.topic + " — " + d.name,
       pins.find((p) => p.slug === d.slug).description,
       d.img,
       body,
@@ -208,9 +276,15 @@ write(
 );
 write(
   "sitemap.xml",
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' +
     ["/", "/desk-size-calculator/", ...data.map((d) => d.url)]
-      .map((p) => "<url><loc>" + origin + p + "</loc></url>")
+      .map((p) => {
+        const guide = data.find((d) => d.url === p);
+        const image = guide
+          ? `<image:image><image:loc>${origin + guide.img}</image:loc></image:image>`
+          : "";
+        return `<url><loc>${origin + p}</loc>${image}</url>`;
+      })
       .join("") +
     "</urlset>",
 );

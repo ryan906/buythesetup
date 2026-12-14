@@ -79,7 +79,8 @@
     "reference": [
       "LG monitor dimensions",
       "https://www.lg.com/us/monitors/lg-34wp60c-b-ultrawide-monitor"
-    ]
+    ],
+    "searchTitle": "Walnut Desk Setup for a 34-Inch Ultrawide and Speakers"
   },
   {
     "name": "The Morning Ritual",
@@ -158,7 +159,8 @@
     "reference": [
       "Baratza’s espresso guide",
       "https://www.baratza.com/en-us/blog/product-guides/dialing-in-espresso"
-    ]
+    ],
+    "searchTitle": "Compact Espresso Bar Setup with the Breville Bambino"
   },
   {
     "name": "The Apex Rig",
@@ -220,14 +222,15 @@
     "caption": "A foldaway cockpit for racing after hours.",
     "keywords": "racing simulator driving wheel pc ps5",
     "related": [
+      11,
       0,
-      4,
       5
     ],
     "reference": [
       "Logitech platform compatibility",
       "https://www.logitechg.com/en-us/shop/p/driving-force-racing-wheel.941-000143"
-    ]
+    ],
+    "searchTitle": "Folding Sim Racing Setup with a Logitech G29"
   },
   {
     "name": "Sunday Vinyl",
@@ -291,6 +294,14 @@
         ],
         "core": false,
         "query": "brushed brass dome table lamp"
+      },
+      {
+        "key": "Speaker wire",
+        "name": "Speaker wire",
+        "role": "Passive speaker connection",
+        "note": "Measure the route to each speaker separately, including the drop behind the cabinet. Check the terminals on both ends before choosing connectors.",
+        "core": false,
+        "query": "16 gauge copper speaker wire for passive speakers"
       }
     ],
     "slug": "vinyl-listening",
@@ -308,7 +319,8 @@
     "reference": [
       "Turntable connections (PDF)",
       "https://docs.audio-technica.com/us/at_lp60x_um_162501370_v2_en_web_190502.pdf#page=6"
-    ]
+    ],
+    "searchTitle": "Beginner Vinyl Setup with Turntable and Passive Speakers"
   },
   {
     "name": "Cinema at Dusk",
@@ -378,7 +390,8 @@
     "reference": [
       "Epson projector guide (PDF)",
       "https://files.support.epson.com/docid/cpd6/cpd62244.pdf#page=11"
-    ]
+    ],
+    "searchTitle": "Backyard Movie Night Projector and Screen Setup"
   },
   {
     "name": "The Quiet Desk",
@@ -450,13 +463,14 @@
     "keywords": "computer work desk minimalist writing",
     "related": [
       0,
-      1,
-      8
+      12,
+      10
     ],
     "reference": [
       "Dell display specifications",
       "https://www.dell.com/en-us/shop/p/APD/210-BBQT/"
-    ]
+    ],
+    "searchTitle": "Minimal Desk Setup with a 27-Inch Monitor"
   },
   {
     "name": "Across the Table",
@@ -513,6 +527,13 @@
         ],
         "core": false,
         "query": "oval walnut dining table"
+      },
+      {
+        "key": "Sony MDR-7506",
+        "name": "Sony MDR-7506",
+        "role": "Wired headphones",
+        "note": "Monitor one voice at a time through the interface. For two listeners, budget for a second pair and a compatible headphone amp.",
+        "core": false
       }
     ],
     "slug": "podcast-studio",
@@ -523,14 +544,15 @@
     "caption": "A two-person studio built around conversation.",
     "keywords": "podcast microphone recording audio creator",
     "related": [
-      8,
-      0,
-      5
+      12,
+      3,
+      8
     ],
     "reference": [
       "Focusrite input guide",
       "https://userguides.focusrite.com/hc/en-gb/articles/19640363197458-Scarlett-2i2-4th-Gen-hardware-features"
-    ]
+    ],
+    "searchTitle": "Two-Person Podcast Setup with Two Mics and One Interface"
   },
   {
     "name": "After Sundown",
@@ -591,7 +613,8 @@
     "reference": [
       "Celestron phone compatibility",
       "https://www.celestron.com/products/starsense-explorer-lt-80az"
-    ]
+    ],
+    "searchTitle": "Beginner Backyard Telescope Setup for Stargazing"
   },
   {
     "name": "First Chords",
@@ -647,6 +670,13 @@
         "note": "Useful in a room where other people are playing. A phone app is enough for a quiet first lesson.",
         "pos": null,
         "core": false
+      },
+      {
+        "key": "Sony MDR-7506",
+        "name": "Sony MDR-7506",
+        "role": "Wired headphones",
+        "note": "The included adapter covers 3.5 mm and ¼-inch headphone outputs. Check your practice amp’s headphone jack before buying a separate adapter.",
+        "core": false
       }
     ],
     "slug": "electric-guitar",
@@ -664,7 +694,8 @@
     "reference": [
       "Fender amplifier specifications",
       "https://www.fender.com/products/frontman-10g"
-    ]
+    ],
+    "searchTitle": "Beginner Electric Guitar Setup for Small Rooms"
   },
   {
     "name": "The Slow Pour",
@@ -751,6 +782,331 @@
         ],
         "core": false
       }
-    ]
+    ],
+    "searchTitle": "Hario V60 Setup and Coffee Ratio Calculator"
+  },
+  {
+    "slug": "small-apartment-home-gym",
+    "cat": "Fitness",
+    "name": "The Foldaway Gym",
+    "topic": "Small apartment home gym",
+    "caption": "Adjustable dumbbells and a folding flat bench on dark gym tiles beside a window.",
+    "keywords": "small space apartment gym weights strength training rubber flooring tile calculator compact workout",
+    "related": [
+      11,
+      5,
+      0
+    ],
+    "n": "Start with the spot where the weights will live between workouts. A pair of adjustable dumbbells can stay in one place while a flat bench folds away under the bed.",
+    "plan": "Tape the open bench outline on the floor. Mark a second rectangle for the weights and leave room to reach both handles from the bench. Check the route to the closet with a cardboard cutout of the folded bench. The door frame and bed rail are often the tightest points.",
+    "tip": "If your routine only needs one or two weights, price a fixed pair first. Adjustable sets earn their space when they replace several pairs. Skip the bench until your routine calls for one.",
+    "reference": [
+      "PowerBlock Elite EXP weight guide",
+      "https://powerblock.com/pages/elite-exp-weight-range-guide"
+    ],
+    "img": "/images/10.webp",
+    "url": "/setups/small-apartment-home-gym/",
+    "items": [
+      {
+        "key": "PowerBlock Elite EXP Stage 1",
+        "name": "PowerBlock Elite EXP Stage 1",
+        "role": "Adjustable dumbbells",
+        "note": "Look for the 5–50 lb pair. Stage 1 includes the handles and weights. An expansion kit alone won’t get you started. These are rectangular, so allow space at the sides for the selector pins.",
+        "core": true,
+        "pos": [
+          20,
+          74
+        ]
+      },
+      {
+        "key": "FLYBIRD folding flat bench",
+        "name": "FLYBIRD folding flat bench",
+        "role": "Foldaway bench",
+        "note": "Choose the flat model if you need a slim folded profile. Compare its folded height with the gap under your bed, including any center rail.",
+        "core": true,
+        "pos": [
+          60,
+          45
+        ]
+      },
+      {
+        "key": "24-inch rubber gym tiles",
+        "name": "24-inch rubber gym tiles",
+        "role": "Flooring",
+        "note": "Check the finished coverage per tile and how many tiles come in a pack. Confirm the backing suits your floor before covering a large area.",
+        "core": false,
+        "pos": [
+          57,
+          83
+        ],
+        "query": "24 x 24 inch interlocking rubber gym floor tiles solid rubber"
+      },
+      {
+        "key": "Fit Simplify loop bands",
+        "name": "Fit Simplify loop bands",
+        "role": "Resistance bands",
+        "note": "The five short loops tuck into a drawer. Choose longer bands instead if you want the reach of the loops on the wall.",
+        "core": false,
+        "pos": [
+          91,
+          25
+        ]
+      },
+      {
+        "key": "Microfiber gym towels",
+        "name": "Microfiber gym towels",
+        "role": "Bench towel",
+        "note": "A narrow towel that fits the pad is easier to stash with the folded bench. Start with a hand towel you own.",
+        "core": false,
+        "pos": [
+          69,
+          20
+        ],
+        "query": "microfiber gym workout towel 16 x 32"
+      }
+    ],
+    "searchTitle": "Small Apartment Home Gym and Floor Tile Calculator"
+  },
+  {
+    "slug": "apartment-bike-trainer",
+    "cat": "Fitness",
+    "name": "The Indoor Ride",
+    "topic": "Apartment bike trainer setup",
+    "caption": "A red road bike on a direct-drive trainer with a low fan and a long black mat.",
+    "keywords": "cycling smart trainer Zwift pain cave indoor bicycle turbo wahoo kickr fan apartment noise",
+    "related": [
+      10,
+      2,
+      0
+    ],
+    "n": "Already own a road bike? Check the rear axle and drivetrain before choosing a trainer. This setup pairs a compatible 11-speed bike with a direct-drive trainer, a mat and a low fan.",
+    "plan": "Tape a 36 × 78 inch rectangle for the mat. Mark the front wheel, the widest part of the trainer and the side you use to get on. Leave the fan outside that rectangle if space allows. Run the fan by itself, then pedal with it off to hear which sound travels into the next room.",
+    "tip": "Use an existing phone or tablet to try the training app before adding a dedicated screen. A mat helps catch sweat, but it cannot guarantee a quiet room downstairs. Check vibration with a neighbor before an early ride.",
+    "reference": [
+      "Wahoo drivetrain compatibility guide",
+      "https://support.wahoofitness.com/hc/en-us/articles/13681977107858-Drivetrain-Compatibility-KICKR-MOVE"
+    ],
+    "img": "/images/11.webp",
+    "url": "/setups/apartment-bike-trainer/",
+    "items": [
+      {
+        "key": "Wahoo KICKR CORE 2",
+        "name": "Wahoo KICKR CORE 2",
+        "role": "Smart trainer · 11-speed cassette",
+        "note": "This version includes an 11-speed cassette. Count the sprockets on your rear wheel, then check your bike model, axle and gear range with Wahoo before ordering. Other bundles use a Zwift Cog.",
+        "core": true,
+        "pos": [
+          80,
+          66
+        ]
+      },
+      {
+        "key": "Lasko U12104",
+        "name": "Lasko U12104",
+        "role": "Pivoting fan",
+        "note": "A low fan fits below the handlebars. Aim the airflow past the front wheel toward your torso and check that a tablet stand won’t block it.",
+        "core": true,
+        "pos": [
+          10,
+          69
+        ]
+      },
+      {
+        "key": "Wahoo KICKR MAT",
+        "name": "Wahoo KICKR MAT",
+        "role": "Trainer mat",
+        "note": "The 36 × 78 inch mat gives you a starting footprint. Include extra floor space alongside the bike for getting on and off.",
+        "core": false,
+        "pos": [
+          51,
+          87
+        ]
+      },
+      {
+        "key": "Wahoo KICKR DESK V2",
+        "name": "Wahoo KICKR DESK V2",
+        "role": "Laptop stand",
+        "note": "A separate surface keeps the keyboard off the handlebars. Check the gap between the desk legs against your front wheel and fan.",
+        "core": false
+      },
+      {
+        "key": "Bike sweat guard",
+        "name": "Bike sweat guard",
+        "role": "Frame cover",
+        "note": "If sweat collects along the top tube, compare the distance from the bars to the seatpost with the cover’s adjustment range.",
+        "core": false,
+        "query": "indoor bike trainer sweat guard top tube handlebar seatpost"
+      }
+    ],
+    "searchTitle": "Apartment Bike Trainer Setup for Zwift with KICKR CORE 2"
+  },
+  {
+    "slug": "overhead-phone-filming",
+    "cat": "Photography",
+    "name": "The Overhead Studio",
+    "topic": "Overhead phone filming for art",
+    "caption": "Phone mounted above a watercolor painting with an LED panel lighting the desk from the side.",
+    "keywords": "record art craft tutorials painting camera mount desk top down video overhead phone stand drawing flat lay",
+    "related": [
+      13,
+      6,
+      5
+    ],
+    "n": "Line up the camera lens with the center of your sketchbook. Most phones put the lens near a corner, so centering the phone itself can cut off one edge of the page.",
+    "plan": "Mark the corners of the page with removable tape. Record ten seconds while drawing at each corner. If the picture bounces when you erase, try supporting the phone from a separate surface. For right-handed work, try the light on the left first so the brush shadow falls away from the tip.",
+    "tip": "Film beside a window before adding a panel. If the paper looks bright on one side, prop up a white card opposite the window and compare two clips with the same exposure.",
+    "reference": [
+      "Arkon mount dimensions and phone fit",
+      "https://arkon.com/collections/tabletop/products/remarkable-creator-pro-mount"
+    ],
+    "img": "/images/12.webp",
+    "url": "/setups/overhead-phone-filming/",
+    "items": [
+      {
+        "key": "Arkon Remarkable Creator Pro HD8RV29",
+        "name": "Arkon Remarkable Creator Pro HD8RV29",
+        "role": "Overhead phone stand",
+        "note": "This freestanding version uses a weighted base. Measure from the base position to the center of the page and check horizontal reach separately from the 17–29 inch height adjustment.",
+        "core": true,
+        "pos": [
+          49,
+          26
+        ]
+      },
+      {
+        "key": "ULANZI VL49",
+        "name": "ULANZI VL49",
+        "role": "Compact LED light",
+        "note": "Start with one panel off to the side. If wet paint catches a bright rectangle, move the light farther to the side before turning it down. Check the mounting thread against your stand.",
+        "core": true,
+        "pos": [
+          83,
+          34
+        ]
+      },
+      {
+        "key": "Mini light stand",
+        "name": "Mini light stand",
+        "role": "Tabletop support",
+        "note": "Choose a short stand with a ¼-inch screw for a compatible light. A wide footprint may compete with your palette for desk space.",
+        "core": false,
+        "pos": [
+          84,
+          56
+        ],
+        "query": "tabletop mini tripod LED light 1/4 inch screw ball head"
+      },
+      {
+        "key": "Low-tack artist tape",
+        "name": "Low-tack artist tape",
+        "role": "Framing marks",
+        "note": "Place small tabs on the desk outside the video frame so you can replace the pad in the same position between takes.",
+        "core": false,
+        "query": "low tack removable white artist tape"
+      },
+      {
+        "key": "Cold-press watercolor pad",
+        "name": "Cold-press watercolor pad",
+        "role": "Painting surface",
+        "note": "A glued edge helps keep the paper in one place as you turn pages. Measure the open pad including its binding before framing the shot.",
+        "core": false,
+        "pos": [
+          52,
+          72
+        ],
+        "query": "cold press watercolor paper pad 9x12 140lb"
+      }
+    ],
+    "searchTitle": "Overhead Phone Setup for Art Videos and Height Calculator"
+  },
+  {
+    "slug": "jewelry-photography-light-box",
+    "cat": "Photography",
+    "name": "The Jewelry Table",
+    "topic": "Jewelry photography with a phone",
+    "caption": "A gold pendant inside a white light box with a phone on a tabletop tripod and a jewelry tray.",
+    "keywords": "product photos etsy shop jewelry earrings rings necklace lightbox smartphone small business photography",
+    "related": [
+      12,
+      5,
+      1
+    ],
+    "n": "A polished ring reflects the room around it. Start with a white light box, then move a narrow strip of black card just outside the frame until you can see the outline of the metal.",
+    "plan": "Test the composition inside a 12-inch square before buying the box. A pendant on a small block may fit while its full chain needs more space. Take one straight-on photo, one close detail of the clasp and one wider shot beside a ruler for scale. Keep the phone position fixed as you swap colors.",
+    "tip": "Try the same piece on white paper beside a window. If gemstones look flat inside the tent, a second photo in directional daylight can show the facets. Compare the color to the actual piece before posting.",
+    "reference": [
+      "Etsy’s jewelry photography case study",
+      "https://www.etsy.com/seller-handbook/article/150875867017"
+    ],
+    "img": "/images/13.webp",
+    "url": "/setups/jewelry-photography-light-box/",
+    "items": [
+      {
+        "key": "PULUZ 12-inch light box",
+        "name": "PULUZ 12-inch light box",
+        "role": "Tabletop studio",
+        "note": "The 12-inch kit suits small pieces. Check that your tallest display leaves space above it for the light and that the front opening fits your camera angle.",
+        "core": true,
+        "pos": [
+          43,
+          26
+        ]
+      },
+      {
+        "key": "JOBY GripTight ONE GP Stand",
+        "name": "JOBY GripTight ONE GP Stand",
+        "role": "Phone tripod",
+        "note": "Use the phone holder and flexible legs to line up the lens with the front opening. Check phone width with the case on. Use the timer to avoid nudging the frame.",
+        "core": true,
+        "pos": [
+          81,
+          67
+        ]
+      },
+      {
+        "key": "Matte display blocks",
+        "name": "Matte display blocks",
+        "role": "Pendant support",
+        "note": "A sloping block brings the pendant toward the camera. Check the block depth as well as its height before ordering.",
+        "core": false,
+        "pos": [
+          48,
+          58
+        ],
+        "query": "matte neutral jewelry photography display blocks necklace ramp"
+      },
+      {
+        "key": "Black and white cards",
+        "name": "Black and white cards",
+        "role": "Reflection control",
+        "note": "Use a white card to soften dark areas and a black strip to define bright edges. Cut scrap card to size for your first test.",
+        "core": false,
+        "query": "black white photography reflector cards tabletop small product"
+      },
+      {
+        "key": "MagicFiber microfiber cloths",
+        "name": "MagicFiber microfiber cloths",
+        "role": "Lens care",
+        "note": "Keep one clean cloth in the photo kit for the phone lens. Check for fingerprints before changing your lighting.",
+        "core": false,
+        "pos": [
+          24,
+          88
+        ]
+      },
+      {
+        "key": "Lined ring tray",
+        "name": "Lined ring tray",
+        "role": "Batch organization",
+        "note": "Sort pieces in listing order. Move each one to an empty row once you have the front, detail and scale shots.",
+        "core": false,
+        "pos": [
+          11,
+          73
+        ],
+        "query": "small velvet lined jewelry organizer tray rings"
+      }
+    ],
+    "searchTitle": "Jewelry Photography Setup with a Phone and Light Box"
   }
 ]
