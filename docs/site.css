@@ -574,6 +574,7 @@ details p {
   position: relative;
 }
 .visual img {
+  height: auto;
   display: block;
   width: 100%;
   border-radius: 18px;
@@ -1404,5 +1405,354 @@ details p {
   }
   .hero .actions {
     pointer-events: auto;
+  }
+}
+.tool-page {
+  border-top: 1px solid var(--hair);
+}
+.tool-page .bar {
+  border: 0;
+  padding-bottom: 5px;
+}
+.bar a.reset-tool {
+  margin: 0;
+}
+.tool-page button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.tool-page .tool-head {
+  padding: 36px 0;
+}
+.tool-head p,
+.methods p {
+  max-width: 65ch;
+}
+.tool-link h2 {
+  font-size: 1.5rem;
+  margin: 18px 0 8px;
+}
+.tool-link:hover h2,
+.methods a:hover,
+.tool-page .plan-lower p a:hover,
+.companion:hover strong {
+  text-decoration: underline;
+}
+.tool-link p,
+.methods p,
+.tool-page .plan-lower p {
+  font-size: 1rem;
+}
+.methods {
+  margin: 56px 0 0;
+  padding: 34px 0 0;
+  border-top: 1px solid var(--hair);
+}
+.methods h2 {
+  font-size: 1.85rem;
+}
+.methods p {
+  margin-top: 14px;
+}
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 22px;
+  margin-top: 22px;
+}
+.tool-list a,
+.tool-page .plan-lower p a,
+table button {
+  color: #005bab;
+  font-weight: 500;
+}
+.tool-list a {
+  padding: 12px 0;
+  font-size: 1rem;
+}
+.companion {
+  display: block;
+  background: #eff5f4;
+  color: #174d44;
+  padding: 20px 22px;
+  border-radius: 16px;
+  margin: 5px 0 24px;
+}
+.companion strong {
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 5px;
+}
+.companion span {
+  font-size: 1rem;
+}
+.tool-form {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tool-form label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.tool-form select,
+.tool-form input {
+  display: block;
+  font: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  width: 100%;
+  min-width: 0;
+  border-radius: 11px;
+  border: 1px solid #c9cccb;
+  background: white;
+  color: inherit;
+  padding: 13px;
+  margin-top: 8px;
+}
+.tool-form select {
+  appearance: none;
+  padding-right: 34px;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23222' stroke-width='1.7' fill='none'/%3E%3C/svg%3E")
+    right 13px center no-repeat;
+}
+.tool-form small,
+.draft small {
+  font-size: 0.875rem;
+}
+.throw-draft,
+.signal {
+  padding: 32px 24px;
+  justify-content: center;
+}
+.throw-draft {
+  background: radial-gradient(ellipse at 80% 85%, #485854, #172d32);
+  color: white;
+}
+.throw-draft p,
+.throw-draft small {
+  color: #e1eeeb;
+}
+#throwPlot {
+  width: 100%;
+  height: auto;
+  max-height: 285px;
+}
+.signal {
+  background: #e8f0ed;
+  color: #183e33;
+}
+.signal p {
+  max-width: 50ch;
+}
+#signalPath {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 28px 0;
+}
+#signalPath li {
+  font-weight: 600;
+  font-size: 1rem;
+  position: relative;
+  background: white;
+  border: 1px solid #bccfc9;
+  border-radius: 12px;
+  padding: 16px 12px;
+}
+#signalPath li + li {
+  margin-left: 25px;
+}
+#signalPath li + li:before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  width: 25px;
+  height: 2px;
+  top: 50%;
+  background: #639385;
+}
+table {
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 12px;
+  text-align: right;
+  font-size: 1rem;
+}
+caption {
+  text-align: left;
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+th,
+td {
+  padding: 12px 3px;
+  border-bottom: 1px solid #d4dcd9;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+thead {
+  color: #475451;
+}
+table button {
+  padding: 0 14px 0 0;
+  text-decoration: underline;
+}
+.plan-lower section > h3 {
+  margin: 30px 0 12px;
+}
+.plan-lower section > p {
+  margin-bottom: 16px;
+}
+.plan-lower section > .cross {
+  margin: 18px 0;
+}
+.tool-page .plan-lower {
+  margin: 52px 0 24px;
+}
+.pin-row {
+  margin: 0 0 36px;
+}
+#coffee-ratio,
+#tiles,
+#heightTool {
+  scroll-margin-top: 16px;
+}
+#coffee-ratio .tabset {
+  background: #dae6e4;
+}
+#coffee-ratio button[aria-pressed="false"] {
+  background: transparent;
+}
+#coffee-ratio .recipe {
+  grid-template-columns: 1fr 1.35fr;
+}
+@media (max-width: 1000px) {
+  header {
+    gap: 18px;
+  }
+  .brand {
+    margin-right: 0;
+  }
+}
+@media (max-width: 900px) {
+  .tool-page .plan-lower section + section {
+    order: initial;
+  }
+  .tool-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tool-form {
+    gap: 14px;
+  }
+  .tool-page .tool-head {
+    padding: 22px 0;
+  }
+  .throw-draft,
+  .signal {
+    padding: 24px 16px;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    gap: 12px;
+  }
+  .tool-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .tool-list a {
+    border-bottom: 1px solid var(--hair);
+  }
+  .plan-nav {
+    display: block;
+    font-size: 14px;
+  }
+  table {
+    font-size: 0.875rem;
+  }
+  #signalPath {
+    flex-direction: column;
+    margin: 16px 0;
+  }
+  #signalPath li {
+    padding: 10px 16px;
+  }
+  #signalPath li + li {
+    margin: 16px 0 0;
+  }
+  #signalPath li + li:before {
+    left: 50%;
+    width: 2px;
+    height: 16px;
+    top: -17px;
+  }
+  .tool-page .plan-lower {
+    margin-top: 28px;
+  }
+  #coffee-ratio .tabset button {
+    font-size: 0.85rem;
+    white-space: normal;
+  }
+  #coffee-ratio .recipe select {
+    font-size: 14px;
+  }
+}
+@media (max-width: 355px) {
+  header {
+    gap: 9px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand svg {
+    width: 22px;
+    height: 22px;
+  }
+  .tool-form select {
+    font-size: 15px;
+  }
+}
+
+.tool-page .workbench > *,
+.plan-lower > * {
+  min-width: 0;
+}
+.tool-page .bar {
+  gap: 16px;
+}
+#coffee-ratio .recipe label {
+  min-width: 0;
+}
+#coffee-ratio .recipe input {
+  min-width: 0;
+}
+#coffee-ratio .recipe select {
+  max-width: 100%;
+}
+#coffee-ratio table {
+  font-size: 0.875rem;
+}
+@media (max-width: 375px) {
+  #coffee-ratio .recipe {
+    grid-template-columns: 1fr;
+  }
+  #coffee-ratio table {
+    font-size: 0.8rem;
+  }
+}
+@media (min-width: 901px) and (max-width: 1170px) {
+  #signalPath li {
+    font-size: 0.9rem;
+    padding: 12px 8px;
   }
 }

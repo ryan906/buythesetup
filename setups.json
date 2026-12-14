@@ -80,7 +80,11 @@
       "LG monitor dimensions",
       "https://www.lg.com/us/monitors/lg-34wp60c-b-ultrawide-monitor"
     ],
-    "searchTitle": "Walnut Desk Setup for a 34-Inch Ultrawide and Speakers"
+    "searchTitle": "Walnut Desk Setup for a 34-Inch Ultrawide and Speakers",
+    "imageSize": [
+      1942,
+      809
+    ]
   },
   {
     "name": "The Morning Ritual",
@@ -160,7 +164,11 @@
       "Baratza’s espresso guide",
       "https://www.baratza.com/en-us/blog/product-guides/dialing-in-espresso"
     ],
-    "searchTitle": "Compact Espresso Bar Setup with the Breville Bambino"
+    "searchTitle": "Compact Espresso Bar Setup with the Breville Bambino",
+    "imageSize": [
+      1942,
+      809
+    ]
   },
   {
     "name": "The Apex Rig",
@@ -230,7 +238,11 @@
       "Logitech platform compatibility",
       "https://www.logitechg.com/en-us/shop/p/driving-force-racing-wheel.941-000143"
     ],
-    "searchTitle": "Folding Sim Racing Setup with a Logitech G29"
+    "searchTitle": "Folding Sim Racing Setup with a Logitech G29",
+    "imageSize": [
+      1942,
+      809
+    ]
   },
   {
     "name": "Sunday Vinyl",
@@ -320,7 +332,11 @@
       "Turntable connections (PDF)",
       "https://docs.audio-technica.com/us/at_lp60x_um_162501370_v2_en_web_190502.pdf#page=6"
     ],
-    "searchTitle": "Beginner Vinyl Setup with Turntable and Passive Speakers"
+    "searchTitle": "Beginner Vinyl Setup with Turntable and Passive Speakers",
+    "imageSize": [
+      756,
+      498
+    ]
   },
   {
     "name": "Cinema at Dusk",
@@ -391,7 +407,11 @@
       "Epson projector guide (PDF)",
       "https://files.support.epson.com/docid/cpd6/cpd62244.pdf#page=11"
     ],
-    "searchTitle": "Backyard Movie Night Projector and Screen Setup"
+    "searchTitle": "Backyard Movie Night Projector and Screen Setup",
+    "imageSize": [
+      756,
+      498
+    ]
   },
   {
     "name": "The Quiet Desk",
@@ -470,7 +490,11 @@
       "Dell display specifications",
       "https://www.dell.com/en-us/shop/p/APD/210-BBQT/"
     ],
-    "searchTitle": "Minimal Desk Setup with a 27-Inch Monitor"
+    "searchTitle": "Minimal Desk Setup with a 27-Inch Monitor",
+    "imageSize": [
+      756,
+      498
+    ]
   },
   {
     "name": "Across the Table",
@@ -552,7 +576,11 @@
       "Focusrite input guide",
       "https://userguides.focusrite.com/hc/en-gb/articles/19640363197458-Scarlett-2i2-4th-Gen-hardware-features"
     ],
-    "searchTitle": "Two-Person Podcast Setup with Two Mics and One Interface"
+    "searchTitle": "Two-Person Podcast Setup with Two Mics and One Interface",
+    "imageSize": [
+      756,
+      498
+    ]
   },
   {
     "name": "After Sundown",
@@ -614,7 +642,11 @@
       "Celestron phone compatibility",
       "https://www.celestron.com/products/starsense-explorer-lt-80az"
     ],
-    "searchTitle": "Beginner Backyard Telescope Setup for Stargazing"
+    "searchTitle": "Beginner Backyard Telescope Setup for Stargazing",
+    "imageSize": [
+      756,
+      498
+    ]
   },
   {
     "name": "First Chords",
@@ -695,7 +727,11 @@
       "Fender amplifier specifications",
       "https://www.fender.com/products/frontman-10g"
     ],
-    "searchTitle": "Beginner Electric Guitar Setup for Small Rooms"
+    "searchTitle": "Beginner Electric Guitar Setup for Small Rooms",
+    "imageSize": [
+      756,
+      498
+    ]
   },
   {
     "name": "The Slow Pour",
@@ -783,7 +819,11 @@
         "core": false
       }
     ],
-    "searchTitle": "Hario V60 Setup and Coffee Ratio Calculator"
+    "searchTitle": "Hario V60 Setup and Coffee Ratio Calculator",
+    "imageSize": [
+      1536,
+      1024
+    ]
   },
   {
     "slug": "small-apartment-home-gym",
@@ -865,7 +905,11 @@
         "query": "microfiber gym workout towel 16 x 32"
       }
     ],
-    "searchTitle": "Small Apartment Home Gym and Floor Tile Calculator"
+    "searchTitle": "Small Apartment Home Gym and Floor Tile Calculator",
+    "imageSize": [
+      1536,
+      1024
+    ]
   },
   {
     "slug": "apartment-bike-trainer",
@@ -938,7 +982,11 @@
         "query": "indoor bike trainer sweat guard top tube handlebar seatpost"
       }
     ],
-    "searchTitle": "Apartment Bike Trainer Setup for Zwift with KICKR CORE 2"
+    "searchTitle": "Apartment Bike Trainer Setup for Zwift with KICKR CORE 2",
+    "imageSize": [
+      1536,
+      1024
+    ]
   },
   {
     "slug": "overhead-phone-filming",
@@ -1017,7 +1065,11 @@
         "query": "cold press watercolor paper pad 9x12 140lb"
       }
     ],
-    "searchTitle": "Overhead Phone Setup for Art Videos and Height Calculator"
+    "searchTitle": "Overhead Phone Setup for Art Videos and Height Calculator",
+    "imageSize": [
+      1536,
+      1024
+    ]
   },
   {
     "slug": "jewelry-photography-light-box",
@@ -1107,6 +1159,10 @@
         "query": "small velvet lined jewelry organizer tray rings"
       }
     ],
-    "searchTitle": "Jewelry Photography Setup with a Phone and Light Box"
+    "searchTitle": "Jewelry Photography Setup with a Phone and Light Box",
+    "imageSize": [
+      1536,
+      1024
+    ]
   }
 ]

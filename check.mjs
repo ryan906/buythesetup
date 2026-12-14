@@ -11,6 +11,53 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
+import { connections, throwValues } from "./docs/tool-math.mjs";
+import { tools } from "./tools.mjs";
+for (const aspect of ["16:9", "16:10", "4:3"])
+  for (const ratio of [0.25, 1, 1.2, 1.5, 2, 3.5])
+    for (const size of [80, 100, 110, 120, 135, 150]) {
+      const x = throwValues({ aspect, ratio, size, solve: "distance" });
+      assert(Math.abs((x.distance * 12) / x.width - ratio) < 1e-9);
+      assert(Math.abs(Math.hypot(x.width, x.height) - size) < 1e-9);
+      for (const solve of ["size", "ratio"]) {
+        const y = throwValues({
+          aspect,
+          ratio,
+          size,
+          distance: x.distance,
+          [solve]: undefined,
+          solve,
+        });
+        assert(Math.abs(y[solve] - x[solve]) < 1e-9);
+      }
+    }
+assert.equal(
+  Math.round(
+    throwValues({ aspect: "16:9", ratio: 1.5, size: 100, solve: "distance" })
+      .distance * 12,
+  ),
+  131,
+);
+for (const output of ["switch", "phono", "line"])
+  for (const speakers of ["powered", "passive"])
+    for (const amp of speakers === "passive"
+      ? ["both", "aux", "none"]
+      : [undefined]) {
+      const { path, parts } = connections({ output, speakers, amp });
+      assert.equal(parts.includes("receiver"), amp === "none");
+      assert.equal(
+        parts.includes("preamp"),
+        output === "phono" && (!amp || amp === "aux"),
+      );
+      assert.equal(
+        path.some((p) => p.includes("Amp ·")),
+        speakers === "passive",
+      );
+      assert.equal(
+        path[0].includes("LINE"),
+        output === "line" || (output === "switch" && (!amp || amp === "aux")),
+      );
+    }
 const folder = mkdtempSync(join(tmpdir(), "setup-"));
 const json = (name) => JSON.parse(readFileSync(name, "utf8"));
 const guides = json("setups.json"),
@@ -24,6 +71,7 @@ try {
     "planner.html",
     "pins.json",
     "build.mjs",
+    "tools.mjs",
   ])
     copyFileSync(f, join(folder, f));
   for (const { trackingId, setupTags, production } of [
@@ -57,6 +105,24 @@ try {
       "desk-size-calculator/index.html",
     ])
       compareFile(file);
+    const hub = read("tools/index.html");
+    compareFile("tools/index.html");
+    assert(read("sitemap.xml").includes("https://buythesetup.com/tools/<"));
+    for (const [link] of tools) {
+      assert(
+        read("index.html").includes('href="' + link + '"') &&
+          hub.includes('href="' + link + '"'),
+      );
+      const [page, hash] = link.split("#");
+      const file = page.slice(1) + "index.html";
+      compareFile(file);
+      const html = read(file);
+      assert(
+        read("sitemap.xml").includes("https://buythesetup.com" + page + "<"),
+      );
+      if (hash) assert(html.includes('id="' + hash + '"'));
+      assert(html.includes('href="/tools/"'));
+    }
     for (const pin of json("pins.json")) {
       const route = new URL(pin.destination).pathname;
       const html = read(route.slice(1) + "index.html");
@@ -82,6 +148,34 @@ try {
       read("catalog.js").split(",data=")[1].slice(0, -1),
     );
     assert.equal(catalog.length, guides.length);
+    for (const [n, items] of [
+      [
+        1,
+        [
+          [4, 0],
+          [4, 1],
+        ],
+      ],
+      [
+        2,
+        [
+          [3, 0],
+          [0, 4],
+          [3, 1],
+          [3, 2],
+        ],
+      ],
+    ]) {
+      const page = read(tools[n][0].slice(1) + "index.html");
+      for (const [i, j] of items)
+        assert(page.includes(catalog[i].items[j].link));
+      assert.equal(
+        page.includes(
+          "As an Amazon Associate I earn from qualifying purchases.",
+        ),
+        !!trackingId,
+      );
+    }
     const planner = read("desk-size-calculator/index.html");
     for (const [g, i] of [
       [0, 0],

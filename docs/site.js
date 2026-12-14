@@ -27,7 +27,7 @@ const cats = [
     ...data.map((d) => d.cat),
   ]),
 ];
-const planner = document.getElementById("deskTool");
+const planner = document.querySelector("#deskTool, .tool-page");
 const story = document.querySelector("#story");
 const plus = icon("M5 12H19M12 5V19");
 function pin(i, j, x, y) {
@@ -114,8 +114,10 @@ async function shareGuide(
       return;
     }
     await navigator.clipboard.writeText(url);
+    const label = btn.dataset.original || btn.textContent;
+    btn.dataset.original = label;
     btn.textContent = "Copied ✓";
-    setTimeout(() => (btn.textContent = "Share ↗"), 2000);
+    setTimeout(() => (btn.textContent = label), 2000);
   } catch (e) {
     if (e.name !== "AbortError") prompt("Copy this guide link", url);
   }
@@ -172,15 +174,29 @@ window.findSetups = (q) => {
       `<a class="result" href="${d.url}${pick ? "#gear-" + item : ""}" onclick="modal.close();if(story)revealGear()"><img alt="" src="${d.img}"><span>${pick ? d.items[item].name : d.name}<small>${d.topic}</small></span></a>`,
     );
   }
-  if (
-    q.trim() &&
-    matches(
-      "desk size fit monitor planner calculator speaker screen ultrawide dual",
+  const toolResults = toolLinks
+    .filter(
+      ([url, name, note, i]) =>
+        q.trim() &&
+        matches(
+          name +
+            " " +
+            note +
+            " " +
+            data[i].keywords +
+            " " +
+            (i === 0
+              ? "fit monitor dual planner"
+              : i === 3
+                ? "AT-LP60X phono line vinyl receiver powered speakers"
+                : ""),
+        ),
     )
-  )
-    rows.unshift(
-      '<a class="result" href="/desk-size-calculator/"><img alt="" src="/images/0.webp"><span>Desk size calculator<small>Compare monitors and speakers</small></span></a>',
+    .map(
+      ([url, name, note, i]) =>
+        `<a class="result" href="${url}" onclick="modal.close()"><img alt="" src="${data[i].img}"><span>${name}<small>Planning tool</small></span></a>`,
     );
+  rows.unshift(...toolResults);
   results.innerHTML =
     rows.join("") || "<p>No matches. Try coffee, tripod or dumbbells.</p>";
 };
@@ -359,18 +375,47 @@ sync();
 const dose = document.querySelector("#dose");
 if (dose) {
   const ratio = document.querySelector("#ratio");
+  let waterFirst = false;
+  const coffeeBtn = document.getElementById("byCoffee"),
+    waterBtn = document.getElementById("byWater");
+  const round = (n) => +n.toFixed(1);
   function updateRecipe() {
     const ok = dose.value !== "" && dose.validity.valid;
-    const grams = dose.valueAsNumber;
-    document.querySelector("#bloom").textContent = ok ? 2 * grams + " g" : "—";
+    const grams = waterFirst
+      ? dose.valueAsNumber / +ratio.value
+      : dose.valueAsNumber;
+    const total = waterFirst ? dose.valueAsNumber : grams * +ratio.value;
+    document.querySelector("#bloom").textContent = ok
+      ? round(2 * grams) + " g"
+      : "—";
     document.querySelector("#water").textContent = ok
-      ? Number(ratio.value) * grams + " g"
+      ? round(waterFirst ? grams : total) + " g"
       : "—";
     document.querySelector("#directions").textContent = ok
-      ? "Zero the scale with the grounds in place. Wet the grounds with the first pour, wait 45 seconds, then pour slowly up to the total. The first pour counts toward it."
-      : "Enter a whole number from 10 to 30 grams.";
+      ? `Weigh out ${round(grams)} g of coffee. Zero the scale with the grounds in place. Wet them with the first pour, wait 45 seconds, then pour gradually until the scale reads ${round(total)} g. Split large batches if your brewer is small.`
+      : "Enter " + dose.min + " to " + dose.max + " grams.";
   }
-
+  function changeMode(next) {
+    if (next === waterFirst) return;
+    const current = dose.valueAsNumber;
+    waterFirst = next;
+    dose.min = next ? 15 : 1;
+    dose.max = next ? 1700 : 100;
+    dose.value = Number.isFinite(current)
+      ? round(next ? current * +ratio.value : current / +ratio.value)
+      : "";
+    document.getElementById("doseLabel").textContent = next
+      ? "Water (g)"
+      : "Coffee (g)";
+    document.getElementById("brewLabel").textContent = next
+      ? "Coffee dose"
+      : "Total water";
+    coffeeBtn.setAttribute("aria-pressed", !next);
+    waterBtn.setAttribute("aria-pressed", next);
+    updateRecipe();
+  }
+  coffeeBtn.onclick = () => changeMode(false);
+  waterBtn.onclick = () => changeMode(true);
   dose.oninput = ratio.onchange = updateRecipe;
   updateRecipe();
 }

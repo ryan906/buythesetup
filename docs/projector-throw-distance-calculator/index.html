@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projector Throw Distance Calculator for 16:9 and 16:10 | BuyTheSetup</title><meta name="description" content="Calculate projector throw distance, screen size or required ratio. Compare 80 to 150-inch screens and check an Epson CO-W01 placement example.">
+<link rel="canonical" href="https://buythesetup.com/projector-throw-distance-calculator/"><meta property="og:url" content="https://buythesetup.com/projector-throw-distance-calculator/"><meta property="og:title" content="Projector Throw Distance Calculator for 16:9 and 16:10"><meta property="og:description" content="Calculate projector throw distance, screen size or required ratio. Compare 80 to 150-inch screens and check an Epson CO-W01 placement example."><meta property="og:image" content="https://buythesetup.com/images/4.webp"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="BuyTheSetup"><meta property="og:type" content="website">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://buythesetup.com/projector-throw-distance-calculator/","name":"Projector Throw Distance Calculator for 16:9 and 16:10","description":"Calculate projector throw distance, screen size or required ratio. Compare 80 to 150-inch screens and check an Epson CO-W01 placement example.","image":"https://buythesetup.com/images/4.webp","isPartOf":{"@type":"WebSite","name":"BuyTheSetup","url":"https://buythesetup.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BuyTheSetup","item":"https://buythesetup.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://buythesetup.com/tools/"},{"@type":"ListItem","position":3,"name":"Projector throw distance calculator","item":"https://buythesetup.com/projector-throw-distance-calculator/"}]}}</script>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=11"></head><body id="top"><header>
+  <a class="brand" href="/"
+    ><svg viewBox="0 0 32 32" style="stroke: none; fill: currentColor">
+      <path
+        d="M0 9 16 1 32 9 16 17ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"
+      /></svg
+    >BuyTheSetup</a
+  >
+  <button class="browse" onclick="choose('All')">Explore</button>
+  <button class="browse" onclick="categories()">
+    Categories <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <a class="browse" href="/desk-size-calculator/">Desk planner</a>
+  <a class="plan-nav" href="/tools/">Tools</a>
+  <button
+    class="push"
+    id="search"
+    aria-label="Search"
+    onclick="searchBox()"
+  ></button>
+  <button
+    id="saved"
+    aria-label="Saved setups"
+    onclick="choose('Saved')"
+  ></button>
+</header>
+
+      <main class="tool-page">
+        <div class="bar"><a href="/tools/">All tools</a><a class="reset-tool" href="/projector-throw-distance-calculator/">Reset</a><button id="shareTool">Share result</button></div>
+        <div class="tool-head"><h1>Projector throw distance calculator</h1><p>Measure from the front of the lens to the screen. Use the visible image diagonal, leaving out the frame.</p></div>
+
+    <div class="workbench">
+      <section class="draft throw-draft">
+        <div class="readout" aria-live="polite"><h2 id="answer">10 ft 11 in</h2><p id="explain">A 100-inch 16:9 image at a 1.5 throw ratio needs about 3.32 m.</p></div>
+        <svg id="throwPlot" role="img" aria-label="Top view of the projector beam and image width" viewBox="0 0 600 270">
+          <defs><linearGradient id="beam"><stop stop-color="#ffbe6c" stop-opacity=".85"/><stop offset="1" stop-color="#fff0bf" stop-opacity=".5"/></linearGradient></defs>
+          <g stroke="none" fill="#f5ede3" font-size="17" text-anchor="middle">
+            <path id="cone" d="M135 135L465 25V245Z" fill="url(#beam)"/>
+            <g id="lens" transform="translate(135 135)"><rect x="-61" y="-25" width="55" height="50" rx="7" fill="#d4d8d7"/><path d="M-45 -14v28m6-28v28m6-28v28" stroke="#626969" stroke-width="3"/><rect x="-16" y="-12" width="16" height="24" rx="3" fill="#fff4ca"/></g>
+            <path id="screenEdge" d="M465 25V245" stroke="#fff" stroke-width="6"/>
+            <text id="beamText" x="355" y="141" fill="#1d2f31" font-weight="600">1.5 : 1</text>
+            <text id="beamWidth" x="516" y="141">87.2″</text>
+          </g>
+        </svg><small id="imageSize">Image size · 87.2 × 49.0 inches</small>
+      </section>
+      <form id="throwForm" class="tool-form">
+        <label>Calculate<select name="solve"><option value="distance">Lens distance</option><option value="ratio">Required throw ratio</option><option value="size">Screen diagonal</option></select></label>
+        <label>Aspect ratio<select name="aspect"><option>16:9</option><option>16:10</option><option>4:3</option></select></label>
+        <label>Screen diagonal (inches)<input name="size" inputmode="decimal" type="number" required min="10" max="600" step="any" value="100"></label>
+        <label>Throw ratio<input name="ratio" type="number" inputmode="decimal" required min="0.1" max="10" step="any" value="1.5"></label>
+        <label hidden>Lens distance (feet)<input name="distance" inputmode="decimal" type="number" required min="0.1" max="500" step="any" value="11" disabled></label>
+        <small>For a zoom range, try each end separately. Use a model’s installation chart for final placement, especially for ultra-short-throw projectors.</small>
+      </form>
+    </div>
+    <div class="plan-lower">
+      <section><h2>How far back for a 100-inch screen?</h2>
+      <p>A 100-inch 16:9 picture spans 87.2 inches. At a throw ratio of 1.2, the lens goes about 8 ft 9 in from the screen. At 1.5, it goes about 10 ft 11 in away. If you can only place the lens 9 feet back, look for a range that includes 1.24.</p>
+      <table><caption>Lens distance for a 16:9 screen</caption><thead><tr><th>Diagonal</th><th>Ratio 1.2</th><th>Ratio 1.5</th></tr></thead><tbody>
+      <tr><th scope="row"><button type="button" data-screen="80">80″</button></th><td>7′ 0″</td><td>8′ 9″</td></tr><tr><th scope="row"><button type="button" data-screen="100">100″</button></th><td>8′ 9″</td><td>10′ 11″</td></tr><tr><th scope="row"><button type="button" data-screen="110">110″</button></th><td>9′ 7″</td><td>12′ 0″</td></tr><tr><th scope="row"><button type="button" data-screen="120">120″</button></th><td>10′ 6″</td><td>13′ 1″</td></tr><tr><th scope="row"><button type="button" data-screen="135">135″</button></th><td>11′ 9″</td><td>14′ 8″</td></tr><tr><th scope="row"><button type="button" data-screen="150">150″</button></th><td>13′ 1″</td><td>16′ 4″</td></tr></tbody></table>
+      <small>Choose a diagonal to try it above. Distances round to the nearest inch.</small>
+      <h3>How the math works</h3><p>Multiply the diagonal by 16 and divide by the square root of 16² + 9² to get the width for a 16:9 screen. Multiply that width by the throw ratio to get the lens distance. Keep the units the same throughout.</p>
+      <p>Measure the depth of the projector and leave space for cables behind it. If a shelf is 11 feet from the screen, the lens at its front edge may be much closer. Mark the lens position with tape and test the image there before fixing the shelf.</p>
+      <p><a href="https://www.benq.com/en-us/golf-simulator-projector/knowledge/measure-screen-size-and-distance.html">BenQ’s explanation of throw ratio</a></p></section>
+      <section><h2>Example for the Epson CO-W01</h2><p>For a 100-inch 16:9 picture, Epson lists a lens distance of 111 to 150 inches (9 ft 3 in to 12 ft 6 in). At 11 feet you’re inside that range. The same projector needs 108 to 146 inches for a 100-inch 16:10 image.</p>
+      <p><a href="https://files.support.epson.com/docid/cpd6/cpd62244.pdf#page=25">Epson placement tables, pages 25–26</a></p><small>As an Amazon Associate I earn from qualifying purchases.</small>
+      <div class="item" ><h3>Epson CO-W01</h3><p>Use the model table for zoom limits. The calculator above uses your own ratio.</p><div class="lineup"><a class="buy" target="_blank" rel="noopener nofollow sponsored" href="https://www.amazon.com/dp/B0BDQ84L6Z?tag=buythesetup-20">View on Amazon (paid link)</a></div></div>
+      <div class="item" ><h3>Elite Screens Yard Master 2</h3><p>Check the 100-inch 16:9 version and leave room for the frame and legs beyond the picture.</p><div class="lineup"><a class="buy" target="_blank" rel="noopener nofollow sponsored" href="https://www.amazon.com/dp/B00MAPCZGA?tag=buythesetup-20">View on Amazon (paid link)</a></div></div>
+      <a class="cross" href="/setups/backyard-cinema/">Plan a backyard movie night</a></section>
+    </div>
+        <div class="pin-row"><a target="_blank" rel="noopener" class="pin-save" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fbuythesetup.com%2Fprojector-throw-distance-calculator%2F&amp;media=https%3A%2F%2Fbuythesetup.com%2Fpins%2Fprojector-throw-distance-calculator.jpg%3Fv%3D2&amp;description=How+far+back+for+a+100-inch+screen%3F.+Calculate+projector+throw+distance%2C+screen+size+or+required+ratio.+Compare+80+to+150-inch+screens+and+check+an+Epson+CO-W01+placement+example.+Concept.+This+guide+contains+affiliate+links.">Save to Pinterest</a></div>
+        <h2>Explore the setups</h2><div class="grid more"><article data-idx="4"><a class="card" href="/setups/backyard-cinema/"><div class="photo"><img loading="lazy" src="/images/4.webp" alt="Movie night under the trees."></div><div class="legend"><div><h3>Cinema at Dusk</h3><span>Backyard movie night</span></div><span class="qty">4 items</span></div></a><button class="circle save" aria-label="Save Cinema at Dusk" onclick="toggle(4)"></button></article><article data-idx="2"><a class="card" href="/setups/sim-racing/"><div class="photo"><img loading="lazy" src="/images/2.webp?v=3" alt="A foldaway cockpit for racing after hours."></div><div class="legend"><div><h3>The Apex Rig</h3><span>Home sim racing cockpit</span></div><span class="qty">4 items</span></div></a><button class="circle save" aria-label="Save The Apex Rig" onclick="toggle(2)"></button></article><article data-idx="3"><a class="card" href="/setups/vinyl-listening/"><div class="photo"><img loading="lazy" src="/images/3.webp" alt="A first record player, with room to grow."></div><div class="legend"><div><h3>Sunday Vinyl</h3><span>Vinyl listening corner</span></div><span class="qty">6 items</span></div></a><button class="circle save" aria-label="Save Sunday Vinyl" onclick="toggle(3)"></button></article></div>
+      </main><script type="module" src="/tools.mjs?v=11"></script>
+<p class="notice">As an Amazon Associate I earn from qualifying purchases.</p><footer>
+  <b>BuyTheSetup</b><button onclick="about()">About &amp; privacy</button
+  ><a href="#top">Back to top ↑</a>
+</footer>
+<dialog id="modal" aria-label="Setup details">
+  <button class="circle close" aria-label="Close" onclick="modal.close()">
+    ✕
+  </button>
+  <div id="panel"></div>
+</dialog>
+
+<script src="/catalog.js?v=11"></script><script src="/site.js?v=11"></script></body></html>

@@ -42,13 +42,21 @@ const designs = [
     "A phone, a light box and a few simple props",
     59,
   ],
+  [
+    "A 100″ screen",
+    "How far back?",
+    "Calculate your projector throw distance",
+    62,
+    4,
+  ],
+  ["PHONO", "or LINE?", "Connect a turntable to your speakers", 43, 3],
 ];
 (async () => {
   for (const [i, pin] of pins.entries()) {
     let d = guides.find((d) => d.slug === pin.slug),
-      [a, b, sub, pos] = designs[i];
+      [a, b, sub, pos, source = 0] = designs[i];
     const font = Math.min(122, Math.floor(1420 / Math.max(a.length, b.length)));
-    const src = sharp("docs" + (d || guides[0]).img.split("?")[0]);
+    const src = sharp("docs" + (d || guides[source]).img.split("?")[0]);
     const { width, height } = await src.metadata();
     const w = Math.floor((height * 2) / 3);
     const layer =
@@ -56,7 +64,7 @@ const designs = [
  <g fill="white" font-family="Helvetica Neue, Helvetica, sans-serif">
  <path transform="translate(68 65) scale(1.55)" d="M0 9 16 1 32 9 16 17ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"/>
  <text x="133" y="104" font-size="42" font-weight="bold" letter-spacing="-1.8">BuyTheSetup</text>
- <text x="68" y="907" font-size="24" letter-spacing="4" font-weight="bold">${d ? d.cat.toUpperCase() + "   /   " + d.items.length + " PIECES" : "FREE CALCULATOR"}</text>
+ <text x="68" y="907" font-size="24" letter-spacing="4" font-weight="bold">${d ? d.cat.toUpperCase() + "   /   " + d.items.length + " PIECES" : source === 3 ? "CONNECTION GUIDE" : "FREE CALCULATOR"}</text>
  <g font-size="${font}" font-weight="bold" letter-spacing="-4"><text x="62" y="${1190 - font}">${a}</text><text x="62" y="1190">${b}</text></g>
  <text x="68" y="1265" font-size="36" letter-spacing="-.65">${sub}</text>
  <path d="M68 1345H932" stroke="white" opacity=".55" stroke-width="2"/>

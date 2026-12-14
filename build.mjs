@@ -1,9 +1,10 @@
+import { tools, toolPages } from "./tools.mjs";
 import fs from "node:fs";
 const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "10";
+const version = "11";
 const pins = JSON.parse(read("pins.json"));
 function savePin(slug) {
   const pin = pins.find((p) => p.slug === slug);
@@ -59,13 +60,23 @@ function page(path, name, description, img, body) {
   const guide = data.find((d) => d.url === path);
   const schema = {
     "@context": "https://schema.org",
-    "@type": path === "/" ? "CollectionPage" : "WebPage",
+    "@type": path === "/" || path === "/tools/" ? "CollectionPage" : "WebPage",
     url: origin + path,
     name,
     description,
     image: origin + img,
     isPartOf: { "@type": "WebSite", name: "BuyTheSetup", url: origin + "/" },
   };
+  if (path === "/tools/")
+    schema.mainEntity = {
+      "@type": "ItemList",
+      itemListElement: tools.map(([url, name], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: origin + url,
+        name,
+      })),
+    };
   if (guide || path === "/") {
     const list = guide ? guide.items : data;
     schema.mainEntity = {
@@ -79,6 +90,30 @@ function page(path, name, description, img, body) {
       })),
     };
   }
+  if (tools.slice(0, 3).some((t) => t[0] === path))
+    schema.breadcrumb = {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "BuyTheSetup",
+          item: origin + "/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Tools",
+          item: origin + "/tools/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: tools.find((t) => t[0] === path)[1],
+          item: origin + path,
+        },
+      ],
+    };
   if (guide)
     schema.breadcrumb = {
       "@type": "BreadcrumbList",
@@ -143,7 +178,9 @@ write(
       .map(card)
       .join(
         "",
-      )}</div><p id="empty" hidden>Tap a bookmark to save a setup on this device.</p></main>`,
+      )}</div><p id="empty" hidden>Tap a bookmark to save a setup on this device.</p>
+      <section class="methods"><h2><a href="/tools/">Plan your setup</a></h2>
+      <div class="tool-list">${tools.map(([url, name]) => `<a href="${url}">${name}</a>`).join("")}</div></section></main>`,
   ),
 );
 data.forEach((d, i) => {
@@ -162,17 +199,22 @@ data.forEach((d, i) => {
   const extra =
     d.slug === "pour-over"
       ? `
-  <section class="brew" aria-label="Coffee ratio calculator">
-   <h2>Dial in your pour</h2>
+  <section class="brew" id="coffee-ratio" aria-label="Coffee ratio calculator">
+   <h2>V60 coffee ratio calculator</h2>
+   <div class="tabset"><button id="byCoffee" aria-pressed="true">Start with coffee</button><button id="byWater" aria-pressed="false">Start with water</button></div>
    <div class="recipe">
-    <label>Coffee (g)<input id="dose" type="number" inputmode="numeric" min="10" max="30" step="1" value="18"></label>
+    <label><span id="doseLabel">Coffee (g)</span><input id="dose" type="number" inputmode="decimal" min="1" max="100" step="any" value="18"></label>
     <label>Water ratio<select id="ratio"><option value="15">1:15 · Richer</option><option value="16" selected>1:16 · Balanced</option><option value="17">1:17 · Lighter</option></select></label>
    </div>
    <div id="recipeOutput" aria-live="polite">
-    <div class="recipe"><div>First pour<strong id="bloom">36 g</strong></div><div>Total water<strong id="water">288 g</strong></div></div>
+    <div class="recipe"><div>First pour<strong id="bloom">36 g</strong></div><div><span id="brewLabel">Total water</span><strong id="water">288 g</strong></div></div>
     <p id="directions">Zero the scale with the grounds in place. Wet the grounds with the first pour, wait 45 seconds, then pour slowly up to the total. The first pour counts toward it.</p>
    </div>
-   <a class="buy" href="#gear-2">Compare your scale with the Hario ↓</a>
+   <a class="buy" href="#gear-2">Compare your scale with the Hario</a>
+   <table><caption>Grams of coffee by water weight</caption>
+   <thead><tr><th>Water</th><th>1:15</th><th>1:16</th><th>1:17</th></tr></thead>
+   <tbody>${[200, 250, 300, 350, 400, 500].map((n) => `<tr><th scope="row">${n} g</th>${[15, 16, 17].map((r) => `<td>${(n / r).toFixed(1)} g</td>`).join("")}</tr>`).join("")}</tbody></table>
+   <p>For 250 g of water at 1:16, divide 250 by 16 and weigh out 15.6 g of coffee. Water weight includes the first pour. The grounds retain some water, so the coffee in your cup will weigh less.</p>
   </section>`
       : d.slug === "espresso-bar"
         ? '<a class="cross" href="/setups/pour-over/">Prefer filter coffee? Explore the V60 setup →</a>'
@@ -204,11 +246,12 @@ data.forEach((d, i) => {
    <a class="buy" href="#gear-0">Check the overhead stand</a>
   </section>`
         : "";
+  const companion = { 3: tools[2], 4: tools[1] }[i];
   const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
- <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" alt="${esc(d.caption)}" fetchpriority="high"><div id="pins"></div></div>
+ <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" ${d.imageSize ? `width="${d.imageSize[0]}" height="${d.imageSize[1]}"` : ""} alt="${esc(d.caption)}" fetchpriority="high"><div id="pins"></div></div>
  <div class="caption"><span>Concept · Select a marker to see similar gear</span>${savePin(d.slug)}</div>
  <div class="intro"><div class="role"><a href="/#${d.cat}">${d.cat}</a> / ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
- ${deskLink}${extra}${measure}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
+ ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${deskLink}${extra}${measure}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
  <details><summary>Where to save</summary><p>${d.tip}</p></details></section>
  <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
  <div class="remaining"><label><input id="hideOwned" type="checkbox"> Hide items I own</label><span id="leftCount" aria-live="polite"></span></div>
@@ -256,10 +299,15 @@ write(
       .replace("RELATED", [0, 5, 2].map(card).join("")),
   ),
 );
+for (const route of ["/tools/", tools[1][0], tools[2][0]])
+  fs.mkdirSync("docs" + route, { recursive: true });
+toolPages({ data, page, card, write, savePin, disclosure, pins, version });
 write(
   "catalog.js",
   "const disclosure=" +
     JSON.stringify(disclosure) +
+    ",toolLinks=" +
+    JSON.stringify(tools) +
     ",data=" +
     JSON.stringify(data.map(({ plan, tip, n, ...rest }) => rest)) +
     ";",
@@ -277,7 +325,12 @@ write(
 write(
   "sitemap.xml",
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' +
-    ["/", "/desk-size-calculator/", ...data.map((d) => d.url)]
+    [
+      "/",
+      "/tools/",
+      ...tools.slice(0, 3).map((t) => t[0]),
+      ...data.map((d) => d.url),
+    ]
       .map((p) => {
         const guide = data.find((d) => d.url === p);
         const image = guide

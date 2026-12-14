@@ -88,5 +88,17 @@
     "title": "Photograph jewelry at home",
     "description": "Build a tabletop jewelry photography setup for Etsy with a phone, a 12-inch light box and simple cards to control reflections on shiny metal.",
     "destination": "https://buythesetup.com/setups/jewelry-photography-light-box/"
+  },
+  {
+    "slug": "projector-throw-distance-calculator",
+    "title": "How far back for a 100-inch screen?",
+    "description": "Calculate projector throw distance, screen size or required ratio. Compare 80 to 150-inch screens and check an Epson CO-W01 placement example.",
+    "destination": "https://buythesetup.com/projector-throw-distance-calculator/"
+  },
+  {
+    "slug": "turntable-speaker-setup",
+    "title": "PHONO or LINE?",
+    "description": "Match an AT-LP60X to powered speakers or a receiver. Check the switch setting, find the right input and see when a phono preamp is needed.",
+    "destination": "https://buythesetup.com/turntable-speaker-setup/"
   }
 ]
