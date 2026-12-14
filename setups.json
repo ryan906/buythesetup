@@ -230,9 +230,9 @@
     "caption": "A foldaway cockpit for racing after hours.",
     "keywords": "racing simulator driving wheel pc ps5",
     "related": [
+      18,
       11,
-      0,
-      5
+      0
     ],
     "reference": [
       "Logitech platform compatibility",
@@ -399,9 +399,9 @@
     "caption": "Movie night under the trees.",
     "keywords": "projector garden patio movies cinema",
     "related": [
+      15,
       7,
-      3,
-      2
+      3
     ],
     "reference": [
       "Epson projector guide (PDF)",
@@ -482,9 +482,9 @@
     "caption": "An oak workspace with room for paper.",
     "keywords": "computer work desk minimalist writing",
     "related": [
+      19,
       0,
-      12,
-      10
+      12
     ],
     "reference": [
       "Dell display specifications",
@@ -634,9 +634,9 @@
     "caption": "A first telescope for the backyard.",
     "keywords": "stars moon telescope astronomy night",
     "related": [
+      17,
       4,
-      3,
-      8
+      16
     ],
     "reference": [
       "Celestron phone compatibility",
@@ -719,9 +719,9 @@
     "caption": "A practice corner you can play after dark.",
     "keywords": "electric guitar amp music practice",
     "related": [
-      3,
+      14,
       6,
-      5
+      3
     ],
     "reference": [
       "Fender amplifier specifications",
@@ -834,8 +834,8 @@
     "keywords": "small space apartment gym weights strength training rubber flooring tile calculator compact workout",
     "related": [
       11,
-      5,
-      0
+      15,
+      16
     ],
     "n": "Start with the spot where the weights will live between workouts. A pair of adjustable dumbbells can stay in one place while a flat bench folds away under the bed.",
     "plan": "Tape the open bench outline on the floor. Mark a second rectangle for the weights and leave room to reach both handles from the bench. Check the route to the closet with a cardboard cutout of the folded bench. The door frame and bed rail are often the tightest points.",
@@ -1163,6 +1163,578 @@
     "imageSize": [
       1536,
       1024
+    ]
+  },
+  {
+    "slug": "apartment-piano",
+    "cat": "Music",
+    "name": "The Quiet Piano",
+    "topic": "88-key apartment piano setup",
+    "searchTitle": "How Much Space Does an 88-Key Piano Need? Yamaha P-45",
+    "caption": "Black digital piano, padded bench, headphones and a sustain pedal in a sunny apartment.",
+    "n": "A Yamaha P-45 is about 52.2 inches wide and 11.6 inches deep. A 48-inch alcove is too narrow. A 60-inch wall leaves about 3.9 inches on either side if you center the keyboard.",
+    "plan": "Tape the keyboard outline at playing height. Measure again at the baseboards for the stand. Set a chair where you expect to sit and ask someone to pass behind it. Mark the back of the chair while you stand up. That mark gives you a better depth estimate than the keyboard alone.",
+    "tip": "Start with the supplied footswitch if your bundle includes it. A different pedal makes sense once you know what your teacher wants you to practice. Try your existing wired headphones first.",
+    "question": "Will headphones make practice silent?",
+    "answer": "They let you listen without using the piano speakers. The keys and pedal still make mechanical noise. Ask someone in the next room to listen to a short scale with the headphones connected before choosing a permanent wall.",
+    "keywords": "keyboard beginner digital piano P45 Yamaha foot pedal weighted keys stand headphones",
+    "related": [
+      8,
+      3,
+      5
+    ],
+    "reference": [
+      "Yamaha P-45 specifications",
+      "https://usa.yamaha.com/musical-instruments/pianos/products/p-series/p-45/specs.html"
+    ],
+    "sources": [
+      [
+        "Yamaha stand and pedal options",
+        "https://usa.yamaha.com/files/download/other_assets/8/333228/p45_en_3m_om_a0.pdf#page=20"
+      ]
+    ],
+    "img": "/images/apartment-piano.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "url": "/setups/apartment-piano/",
+    "items": [
+      {
+        "key": "Yamaha P-45",
+        "name": "Yamaha P-45",
+        "role": "88 weighted keys",
+        "note": "Use the case width when measuring an alcove. Allow extra depth behind the instrument for the power and headphone cables.",
+        "pos": [
+          52,
+          37
+        ],
+        "core": true
+      },
+      {
+        "key": "Yamaha L-85",
+        "name": "Yamaha L-85",
+        "role": "Furniture stand",
+        "note": "Yamaha lists this stand for the P-45. Check whether a stand is already included in the keyboard bundle.",
+        "pos": [
+          73,
+          58
+        ],
+        "core": true
+      },
+      {
+        "key": "Yamaha PKBB1",
+        "name": "Yamaha PKBB1",
+        "role": "Adjustable bench",
+        "note": "A folding bench can move to a closet after practice. Compare the seat height range with your preferred position at the keys.",
+        "pos": [
+          48,
+          57
+        ],
+        "core": true
+      },
+      {
+        "key": "Sony MDR-7506",
+        "name": "Sony MDR-7506",
+        "role": "Wired headphones",
+        "note": "Use the included ¼-inch adapter with the piano’s headphone socket. Check that the coiled cable reaches your seat.",
+        "pos": [
+          23,
+          30
+        ],
+        "core": false
+      },
+      {
+        "key": "Yamaha FC3A",
+        "name": "Yamaha FC3A",
+        "role": "Optional pedal",
+        "note": "Check the included footswitch before upgrading. Leave room for the pedal to sit beneath your playing position.",
+        "pos": [
+          50,
+          74
+        ],
+        "core": false,
+        "query": "Yamaha FC3A pedal P45"
+      }
+    ]
+  },
+  {
+    "slug": "garage-ping-pong",
+    "cat": "Hosting",
+    "name": "The Garage Lounge",
+    "topic": "Rental garage game room",
+    "searchTitle": "Ping-Pong Room Size Calculator for a Garage Game Room",
+    "caption": "A blue ping-pong table in a finished garage with a lounge along the side wall.",
+    "n": "A regulation ping-pong table is 9 by 5 feet. In a clear 20 by 14 foot garage, centering it leaves 5½ feet at each end and 4½ feet on either side. A three-foot-deep sofa along one wall cuts the side space to 3 feet if you recenter the table.",
+    "plan": "For a permanent layout, tape the table and sofa footprints and walk a full circle around both. For a flexible layout, mark where both folded halves park and test the route to that spot. Keep doors, exits and the garage door mechanism clear. Confirm that the space is suitable for indoor gear before choosing the table.",
+    "tip": "If the floor is tight, move seating out for games or try a smaller table. A second game table competes for the same player space. A deck of cards gives guests another option in one drawer.",
+    "question": "Where should the sofa go?",
+    "answer": "Against the short wall, a three-foot-deep sofa in the same garage leaves 4 feet at each end and 4½ feet on each side. Compare that with 5½ feet at the ends and 3 feet at the sides. Try both with real footwork before committing to furniture.",
+    "keywords": "Airbnb rental ping pong garage table tennis room size vacation host game room sofa dimensions",
+    "related": [
+      4,
+      2,
+      10
+    ],
+    "reference": [
+      "STIGA table dimensions and storage",
+      "https://www.stigaus.com/products/stiga-advantage-table-tennis-table"
+    ],
+    "img": "/images/garage-ping-pong.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "url": "/setups/garage-ping-pong/",
+    "items": [
+      {
+        "key": "STIGA Advantage",
+        "name": "STIGA Advantage",
+        "role": "Indoor table",
+        "note": "For the 15 mm indoor version, check the top thickness and delivery path. The two halves take up space even when stored upright.",
+        "pos": [
+          46,
+          57
+        ],
+        "core": true
+      },
+      {
+        "key": "STIGA Performance set",
+        "name": "STIGA Performance set",
+        "role": "Paddles and balls",
+        "note": "Look for the four-player set with six balls if guests play doubles. Count what comes with your table first.",
+        "pos": [
+          60,
+          58
+        ],
+        "core": true
+      },
+      {
+        "key": "Compact two-seat sofa",
+        "name": "Compact two-seat sofa",
+        "role": "Spectator seating",
+        "note": "Use the full depth from rear cushion to front edge in the calculator. Allow extra space for seated guests’ legs.",
+        "pos": [
+          91,
+          52
+        ],
+        "core": false,
+        "query": "compact loveseat sofa 2 seat 32 inch deep"
+      },
+      {
+        "key": "Open paddle basket",
+        "name": "Open paddle basket",
+        "role": "Game storage",
+        "note": "A single soft basket makes it easy to check the paddle count between stays. Keep it beyond the playing area.",
+        "pos": [
+          9,
+          62
+        ],
+        "core": false,
+        "query": "open top woven basket table tennis paddles"
+      }
+    ]
+  },
+  {
+    "slug": "backyard-baseball",
+    "cat": "Outdoors",
+    "name": "Backyard Baseball",
+    "topic": "Portable tee and net setup",
+    "searchTitle": "Backyard Baseball Practice Setup with a 7×7 Net and Tee",
+    "caption": "A portable red and black practice net, adjustable tee and ball bucket on grass.",
+    "n": "A 7-by-7 net describes the face of the net. You also need room for its base, the moving pocket and the player. The photo shows the equipment together for scale. Move the bucket and loose gear out of the practice area before use.",
+    "plan": "Start with an empty yard and the manufacturer’s assembly guide. Account for the base, anchors and net movement, then consider what lies beyond the net in every direction. A portable net can miss a ball. If people, windows, streets or neighboring property are exposed, use a dedicated practice facility instead.",
+    "tip": "Check the kit contents line by line. Some packages include a tee and carry bag. A replacement net may contain only the mesh. Buy fewer accessories until you know which pieces you actually pack for each session.",
+    "question": "What belongs in the storage bag?",
+    "answer": "Keep the dry mesh, poles and frame together. Put the hardware in a separate zipped pouch so you can count it before leaving. Store balls separately so a missing frame piece is easy to spot.",
+    "keywords": "portable batting baseball backyard softball net tee adult practice storage gear",
+    "related": [
+      7,
+      10,
+      15
+    ],
+    "reference": [
+      "PowerNet equipment and assembly resources",
+      "https://www.powernetinc.net/product-catalog/"
+    ],
+    "img": "/images/backyard-baseball.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "url": "/setups/backyard-baseball/",
+    "items": [
+      {
+        "key": "PowerNet 7×7 practice net",
+        "name": "PowerNet 7×7 practice net",
+        "role": "Portable net",
+        "note": "Choose the complete net and frame. Confirm the box contents, assembly steps and suitable ground conditions in the instructions.",
+        "pos": [
+          51,
+          30
+        ],
+        "core": true
+      },
+      {
+        "key": "Tanner Tee Original",
+        "name": "Tanner Tee Original",
+        "role": "Adjustable tee",
+        "note": "The standard version adjusts from 26 to 43 inches. Compare the range with a tee you already use before choosing the model.",
+        "pos": [
+          32,
+          56
+        ],
+        "core": true
+      },
+      {
+        "key": "Practice baseballs",
+        "name": "Practice baseballs",
+        "role": "Ball supply",
+        "note": "Check the ball type allowed by your facility and net manufacturer. The ball shown is illustrative.",
+        "pos": [
+          32,
+          46
+        ],
+        "core": false,
+        "query": "baseball practice balls adult training baseballs"
+      },
+      {
+        "key": "Lidded ball bucket",
+        "name": "Lidded ball bucket",
+        "role": "Storage",
+        "note": "Keep the bucket out of the playing area. A lid makes transport between the yard and field easier.",
+        "pos": [
+          85,
+          68
+        ],
+        "core": false,
+        "query": "baseball bucket empty with lid"
+      },
+      {
+        "key": "Zippered gear pouch",
+        "name": "Zippered gear pouch",
+        "role": "Small parts",
+        "note": "A light-colored pouch makes dark hardware easier to find inside the bag.",
+        "core": false,
+        "query": "zippered canvas tool pouch light color"
+      }
+    ]
+  },
+  {
+    "slug": "model-y-groceries",
+    "cat": "Cars",
+    "name": "The Grocery Run",
+    "topic": "2026 Model Y trunk organization",
+    "searchTitle": "2026 Tesla Model Y Trunk Organizer Ideas for Groceries",
+    "caption": "Two grocery totes and a zipped insulated bag in an illustrative open crossover cargo area.",
+    "n": "For a five-seat 2026 Model Y Premium AWD, start with two removable grocery totes and one insulated bag. Test the arrangement while parked. Measure your own trunk at the narrowest point. The illustration and sample measurements are planning aids.",
+    "plan": "Measure across the load floor, then repeat at the height of your tallest bag. Check the hatch opening, the slope of the closed liftgate and whether you can reach the lower compartment. Tesla instructs owners to secure all cargo before driving and put heavy items in the lower trunk compartment. A grocery tote alone does not restrain a load.",
+    "tip": "Try grocery bags you own for two trips. If the trouble is bags tipping, compare broad flat bases. If it is small items rolling into the side pockets, check Tesla’s molded bins against the vehicle production date before ordering.",
+    "question": "Will older Model Y side bins fit?",
+    "answer": "Check the specific listing against the build date. Tesla’s current trunk storage bins list vehicles produced from 2025 onward and exclude Model Y L. That fit statement applies to the Tesla product only. Check third-party accessories separately.",
+    "keywords": "Tesla new car Juniper 2026 model y premium AWD five seat trunk grocery shopping bags sub trunk cooler organizer",
+    "related": [
+      19,
+      20,
+      7
+    ],
+    "reference": [
+      "Tesla Model Y owner’s manual",
+      "https://www.tesla.com/ownersmanual/modely/en_us/"
+    ],
+    "sources": [
+      [
+        "Tesla trunk bin fit notes",
+        "https://shop.tesla.com/product/model-y-trunk-storage-bins"
+      ]
+    ],
+    "img": "/images/model-y-groceries.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "url": "/setups/model-y-groceries/",
+    "items": [
+      {
+        "key": "Structured grocery totes",
+        "name": "Structured grocery totes",
+        "role": "Removable pair",
+        "note": "Measure the full base of an open tote. Two 14-inch bases use 28 inches of width before the handles or contents bulge.",
+        "pos": [
+          29,
+          64
+        ],
+        "core": true,
+        "query": "structured reusable grocery box bags flat bottom folding pair"
+      },
+      {
+        "key": "Soft insulated tote",
+        "name": "Soft insulated tote",
+        "role": "Cold groceries",
+        "note": "Include the side pockets and zipper when you measure. Check that the lid opens without moving the other bags.",
+        "pos": [
+          76,
+          64
+        ],
+        "core": false,
+        "query": "soft sided insulated grocery tote zip top compact"
+      },
+      {
+        "key": "Washable produce bags",
+        "name": "Washable produce bags",
+        "role": "Small items",
+        "note": "Use one color for items you unpack first. Keep the bags together inside a larger tote.",
+        "pos": [
+          52,
+          48
+        ],
+        "core": false,
+        "query": "reusable mesh produce bags washable"
+      },
+      {
+        "key": "Folding shopping crate",
+        "name": "Folding shopping crate",
+        "role": "Alternative to totes",
+        "note": "Choose this instead of the two soft bags if you need rigid sides. Measure it open and folded, including hinges.",
+        "core": false,
+        "query": "foldable grocery crate rigid collapsible handles"
+      }
+    ]
+  },
+  {
+    "slug": "ps5-desk",
+    "cat": "Gaming",
+    "name": "The Console Desk",
+    "topic": "PS5 Slim on a 40-inch desk",
+    "searchTitle": "Will a PS5 Slim and 27-Inch Monitor Fit a 40-Inch Desk?",
+    "caption": "One monitor, a white console on a vertical stand, headphones and a controller on a small wood desk.",
+    "n": "A 24.08-inch-wide Dell S2722QC and a horizontal 358 mm PS5 Slim disc console use about 38.17 inches across. On a 40-inch desk that leaves only 1.83 inches before gaps, projecting parts or accessories.",
+    "plan": "Draw the monitor cabinet and its feet separately. For a horizontal console, check the included feet and cable bend. For an upright layout, measure the entire stand. Sony specifies at least 10 cm (4 inches) between the console and a wall surface. Keep the vents clear and avoid tight compartments.",
+    "tip": "Connect your existing headset to a compatible controller before adding speakers. If you use a single controller, try your current charging cable before committing desk space to a dock.",
+    "question": "How much space does the vertical stand save?",
+    "answer": "Sony lists the CFI-ZVS1 base at about 155 mm across. Beside the Dell, those two widths total about 30.18 inches. That leaves about 9.82 inches on a 40-inch top before gaps. Check the stand compatibility and ventilation separately.",
+    "keywords": "PS5 Slim 40 inch gaming desk 27 inch 4K console Playstation horizontal stand small workspace",
+    "related": [
+      2,
+      0,
+      5
+    ],
+    "reference": [
+      "Sony PS5 Slim dimensions",
+      "https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/"
+    ],
+    "sources": [
+      [
+        "Sony ventilation guidance",
+        "https://www.playstation.com/en-us/support/hardware/ps5-console-noise/"
+      ],
+      [
+        "Vertical stand dimensions",
+        "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/accessories/ps5-accessories/vertical-stand-cfi-zvs1/cfi-zvs1-b30/CFI-ZVS1X-B30_Instruction_Manial_Web%24en.pdf"
+      ],
+      [
+        "Compare display widths",
+        "/desk-size-calculator/?desk=40&screen=dell&sound=none"
+      ]
+    ],
+    "img": "/images/ps5-desk.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "url": "/setups/ps5-desk/",
+    "items": [
+      {
+        "key": "Dell S2722QC",
+        "name": "Dell S2722QC",
+        "role": "27-inch monitor",
+        "note": "This 4K screen is the width example. For 120 Hz gaming, look for a different monitor that supports the resolution and refresh rate you want over HDMI.",
+        "pos": [
+          52,
+          22
+        ],
+        "core": true
+      },
+      {
+        "key": "PS5 Slim disc console",
+        "name": "PS5 Slim disc console",
+        "role": "Console",
+        "note": "The example uses the 358 mm model with a disc drive. Check the model group and whether the vertical stand is sold separately.",
+        "pos": [
+          78,
+          34
+        ],
+        "core": true,
+        "query": "PlayStation 5 slim disc edition console CFI 2000"
+      },
+      {
+        "key": "Sony CFI-ZVS1",
+        "name": "Sony CFI-ZVS1",
+        "role": "Vertical stand",
+        "note": "For an upright layout, verify compatibility with the model number on your console. Include the base in the width check.",
+        "pos": [
+          78,
+          48
+        ],
+        "core": false
+      },
+      {
+        "key": "Desktop headset stand",
+        "name": "Desktop headset stand",
+        "role": "Headset storage",
+        "note": "Cut out a base-sized circle first. If it overlaps the controller, use a drawer instead.",
+        "pos": [
+          24,
+          37
+        ],
+        "core": false,
+        "query": "black desktop headphone stand small base"
+      },
+      {
+        "key": "DualSense charging station",
+        "name": "DualSense charging station",
+        "role": "Controller dock",
+        "note": "Useful if you rotate between two controllers. Check the route to a power outlet before giving up the front edge.",
+        "core": false
+      }
+    ]
+  },
+  {
+    "slug": "dorm-storage",
+    "cat": "Home",
+    "name": "Under the Twin XL",
+    "topic": "Dorm under-bed storage",
+    "searchTitle": "Dorm Under-Bed Storage Calculator for Twin XL Beds",
+    "caption": "Clear under-bed boxes and a soft fabric case beneath a low oak dorm bed.",
+    "n": "A Twin XL mattress size won’t tell you how many bins fit. Measure between the bed legs, below the lowest rail and from the open side to the first obstruction. Include the lid, wheels and handles in the box measurements.",
+    "plan": "Measure each open bay separately if the frame has a center post. Tape a rectangle the size of one bin on a flattened moving box and slide it all the way into the aisle. Confirm that the wardrobe door and your roommate’s drawers still open.",
+    "tip": "Pack one sample box before ordering a multipack. Give frequently worn clothes the easiest position. Soft bedding can often stay in the zippered bag it came in.",
+    "question": "What if the bin is exactly as tall as the opening?",
+    "answer": "A six-inch box under a six-inch rail leaves no margin for a bowed lid, uneven floor or rug. Test with the box packed or choose a lower profile. Check housing rules before changing the bed height.",
+    "keywords": "dorm room college freshman Twin XL under bed bin calculator storage no drill height inches Sterilite",
+    "related": [
+      18,
+      5,
+      20
+    ],
+    "reference": [
+      "Sterilite 4260 exterior dimensions",
+      "https://www.sterilite.com/product/41-qt-storage-box/"
+    ],
+    "img": "/images/dorm-storage.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "url": "/setups/dorm-storage/",
+    "items": [
+      {
+        "key": "Sterilite 4260 storage box",
+        "name": "Sterilite 4260 storage box",
+        "role": "41-quart example",
+        "note": "This model measures 29⅜ × 18 × 6 inches outside. Confirm model 4260 and the pack count. Other 41-quart boxes have different lids and dimensions.",
+        "pos": [
+          43,
+          66
+        ],
+        "core": true,
+        "query": "Sterilite 4260 41 quart underbed storage box"
+      },
+      {
+        "key": "Zippered fabric case",
+        "name": "Zippered fabric case",
+        "role": "Soft storage",
+        "note": "Use a shallow case for blankets. Measure the packed height at the center where fabric can bulge.",
+        "pos": [
+          74,
+          65
+        ],
+        "core": false,
+        "query": "low profile under bed zippered fabric storage bag"
+      },
+      {
+        "key": "Narrow laundry hamper",
+        "name": "Narrow laundry hamper",
+        "role": "Laundry",
+        "note": "Measure the space left at the foot of the bed after allowing for the drawer or bin pullout.",
+        "pos": [
+          94,
+          54
+        ],
+        "core": false,
+        "query": "narrow woven laundry hamper dorm room"
+      },
+      {
+        "key": "Removable bin labels",
+        "name": "Removable bin labels",
+        "role": "Organization",
+        "note": "Label the end you can see from the aisle. Use a paper insert inside a clear box before ordering labels.",
+        "core": false,
+        "query": "removable storage bin labels"
+      }
+    ]
+  },
+  {
+    "slug": "backpack-station",
+    "cat": "Family",
+    "name": "The School Drop Zone",
+    "topic": "Backpack storage without hooks",
+    "searchTitle": "Backpack Storage for a Small Entryway Without Wall Hooks",
+    "caption": "Two school backpacks in individual low open baskets with a separate shoe tray beside a closed entry door.",
+    "n": "Start with the school bags packed, including water bottles in the side pockets. Stand them where they normally land. Swing the door fully open and mark the part of the wall that stays clear of the door and the walking route.",
+    "plan": "For an adult organizing a school-age household, try two low, open baskets with no lids or long handles. Keep wet shoes in a separate tray. Leave the exit clear and choose a different location if bags spread into the path. Follow the product instructions and check the exact model for recalls.",
+    "tip": "Test the routine with two open boxes you own. If everyone drops bags beside them, try moving the boxes to the natural stopping point before upgrading the containers.",
+    "question": "What if there’s no space for shoes beside the bags?",
+    "answer": "Move the shoe tray to another clear stretch of wall. Put a paper tray on the adult mail counter for forms. That leaves only the two bags at the door and avoids stacking a second row into the walkway.",
+    "keywords": "kids family routines school backpacks entryway no drill mudroom small space bag station two kids",
+    "related": [
+      19,
+      5,
+      17
+    ],
+    "reference": [
+      "CPSC recall lookup",
+      "https://www.cpsc.gov/Recalls"
+    ],
+    "img": "/images/backpack-station.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "url": "/setups/backpack-station/",
+    "items": [
+      {
+        "key": "Low open baskets",
+        "name": "Low open baskets",
+        "role": "Bag storage",
+        "note": "Measure inside the rim against the full backpack. Use the outside width for the wall plan. Choose a smooth finish without exposed wire or loose trim.",
+        "pos": [
+          38,
+          68
+        ],
+        "core": true,
+        "query": "low open woven storage basket rectangular no lid no handles"
+      },
+      {
+        "key": "Low-edge shoe tray",
+        "name": "Low-edge shoe tray",
+        "role": "Wet shoes",
+        "note": "Check the outside lip against your remaining width. Keep it completely outside the route through the door.",
+        "pos": [
+          82,
+          71
+        ],
+        "core": false,
+        "query": "small shallow boot tray entryway"
+      },
+      {
+        "key": "Letter-size paper tray",
+        "name": "Letter-size paper tray",
+        "role": "Adult sorting spot",
+        "note": "Keep permission slips at the adult mail station. An existing folder does the same job if you have little counter space.",
+        "core": false,
+        "query": "letter size desktop paper tray shallow"
+      }
     ]
   }
 ]

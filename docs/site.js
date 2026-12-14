@@ -196,6 +196,12 @@ window.findSetups = (q) => {
       ([url, name, note, i]) =>
         `<a class="result" href="${url}" onclick="modal.close()"><img alt="" src="${data[i].img}"><span>${name}<small>Planning tool</small></span></a>`,
     );
+  if (q.trim())
+    for (const [href, heading, collection, i] of ideaLinks)
+      if (matches(collection + " " + heading))
+        rows.push(
+          `<a class="result" href="${href}" onclick="modal.close()"><img src="${data[i].img}" alt=""><span>${heading}<small>${collection} · Idea</small></span></a>`,
+        );
   rows.unshift(...toolResults);
   results.innerHTML =
     rows.join("") || "<p>No matches. Try coffee, tripod or dumbbells.</p>";
@@ -445,4 +451,38 @@ if (estimator) {
   estimator.oninput = calculate;
   calculate();
 }
-document.querySelectorAll(".brew a").forEach((el) => (el.onclick = revealGear));
+document
+  .querySelectorAll(".brew a[href^='#gear-']")
+  .forEach((el) => (el.onclick = revealGear));
+
+const ideaFilter = document.getElementById("ideaFilter");
+if (ideaFilter) {
+  const links = [...document.querySelectorAll("#ideaIndex .tool-list a")];
+  const simplify = (s) =>
+    s.toLowerCase().replace(/[’']/g, "").replaceAll("-", " ");
+  ideaFilter.oninput = () => {
+    const terms = simplify(ideaFilter.value.trim()).split(/\s+/);
+    let count = 0;
+    links.forEach((a, i) => {
+      a.hidden = !terms.every((t) =>
+        simplify(ideaLinks[i][1] + " " + ideaLinks[i][2]).includes(t),
+      );
+      if (!a.hidden) count++;
+    });
+    document
+      .querySelectorAll("#ideaIndex section")
+      .forEach(
+        (section) =>
+          (section.hidden = !section.querySelector(
+            ".tool-list a:not([hidden])",
+          )),
+      );
+    document.getElementById("ideaGroups").hidden = !!ideaFilter.value.trim();
+    document.getElementById("ideaCount").textContent = ideaFilter.value.trim()
+      ? count
+        ? count + " matching idea" + (count === 1 ? "" : "s")
+        : "No matches. Try desk, car or dorm."
+      : "";
+  };
+  ideaFilter.oninput();
+}

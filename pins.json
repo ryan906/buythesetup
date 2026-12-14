@@ -100,5 +100,47 @@
     "title": "PHONO or LINE?",
     "description": "Match an AT-LP60X to powered speakers or a receiver. Check the switch setting, find the right input and see when a phono preamp is needed.",
     "destination": "https://buythesetup.com/turntable-speaker-setup/"
+  },
+  {
+    "slug": "apartment-piano",
+    "title": "88 keys in a small room",
+    "description": "Measure a Yamaha P-45, stand and bench in a shared room. Compare a 48-inch wall with a 60-inch one and plan quiet practice with headphones.",
+    "destination": "https://buythesetup.com/setups/apartment-piano/"
+  },
+  {
+    "slug": "garage-ping-pong",
+    "title": "Will ping-pong fit in the garage?",
+    "description": "Calculate space around a 9 × 5 ft table with a sofa along one wall. Compare two vacation rental layouts and plan where to store the table.",
+    "destination": "https://buythesetup.com/setups/garage-ping-pong/"
+  },
+  {
+    "slug": "backyard-baseball",
+    "title": "A baseball kit that packs away",
+    "description": "Compare a portable net and tee with a permanent practice area. Check the footprint, choose a tee height range and organize a grab-and-go equipment bag.",
+    "destination": "https://buythesetup.com/setups/backyard-baseball/"
+  },
+  {
+    "slug": "model-y-groceries",
+    "title": "A tidier Model Y trunk",
+    "description": "Plan grocery storage in a five-seat 2026 Model Y Premium AWD. Measure two totes and a cooler, check sub-trunk access and verify side-bin compatibility.",
+    "destination": "https://buythesetup.com/setups/model-y-groceries/"
+  },
+  {
+    "slug": "ps5-desk",
+    "title": "A PS5 on a 40-inch desk",
+    "description": "Compare horizontal and upright PS5 Slim layouts alongside a 27-inch monitor. Check desk width, stand space, ventilation and the controller landing spot.",
+    "destination": "https://buythesetup.com/setups/ps5-desk/"
+  },
+  {
+    "slug": "dorm-storage",
+    "title": "How many bins fit under a dorm bed?",
+    "description": "Enter the clear space under a dorm bed and compare bin orientations. Check height, aisle depth and how many 41-quart boxes fit in a single row.",
+    "destination": "https://buythesetup.com/setups/dorm-storage/"
+  },
+  {
+    "slug": "backpack-station",
+    "title": "A place for every backpack",
+    "description": "Plan a no-drill drop zone for two school bags and shoes. Use actual packed widths to size baskets and keep the entry door clear.",
+    "destination": "https://buythesetup.com/setups/backpack-station/"
   }
 ]

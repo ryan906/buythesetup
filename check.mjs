@@ -12,6 +12,8 @@ import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { connections, throwValues } from "./docs/tool-math.mjs";
+import { fits } from "./docs/fit.mjs";
+import { pathOf, topicID } from "./ideas.mjs";
 import { tools } from "./tools.mjs";
 for (const aspect of ["16:9", "16:10", "4:3"])
   for (const ratio of [0.25, 1, 1.2, 1.5, 2, 3.5])
@@ -58,12 +60,37 @@ for (const output of ["switch", "phono", "line"])
         output === "line" || (output === "switch" && (!amp || amp === "aux")),
       );
     }
+assert.equal(
+  fits["garage-ping-pong"].calculate([20, 14, 3]),
+  "5.5 ft at each end · 3 ft on each side",
+);
+assert.match(fits["garage-ping-pong"].calculate([8, 10, 1]), /exceeds/);
+assert.match(
+  fits["dorm-storage"].calculate([76, 36, 8, 29.375, 18, 6]),
+  /^4 with short ends facing out · 2 /,
+);
+assert.match(
+  fits["dorm-storage"].calculate([80, 35, 6, 29, 18, 6]),
+  /No height/,
+);
+assert.match(
+  fits["dorm-storage"].calculate([80, 25, 8, 29, 18, 6]),
+  /^0 with short/,
+);
+assert.equal(
+  fits["ps5-desk"].calculate([40, 24.08, 0]),
+  "Flat · 1.83″ left / Upright · 9.82″ left",
+);
+assert.equal(fits["model-y-groceries"].calculate([36, 14, 9]), "1″ short");
+assert.equal(fits["backpack-station"].calculate([48, 15, 16]), "2″ left");
+assert.equal(fits["apartment-piano"].calculate([48, 52.2]), "4.2″ short");
 const folder = mkdtempSync(join(tmpdir(), "setup-"));
 const json = (name) => JSON.parse(readFileSync(name, "utf8"));
 const guides = json("setups.json"),
   conf = json("amazon.json");
 try {
   mkdirSync(join(folder, "docs"));
+  copyFileSync("docs/fit.mjs", join(folder, "docs", "fit.mjs"));
   for (const f of [
     "setups.json",
     "header.html",
@@ -72,6 +99,8 @@ try {
     "pins.json",
     "build.mjs",
     "tools.mjs",
+    "ideas.mjs",
+    "ideas.json",
   ])
     copyFileSync(f, join(folder, f));
   for (const { trackingId, setupTags, production } of [
@@ -105,6 +134,34 @@ try {
       "desk-size-calculator/index.html",
     ])
       compareFile(file);
+    const books = json("ideas.json");
+    const directory = read("ideas/index.html");
+    compareFile("ideas/index.html");
+    assert(read("sitemap.xml").includes("https://buythesetup.com/ideas/<"));
+    assert.equal(books.length, 6);
+    const topics = books.flatMap((b) => b.topics);
+    assert.equal(new Set(topics.map((t) => t.collection)).size, 53);
+    const covers = new Set();
+    for (const b of books) {
+      const url = pathOf(b),
+        file = url.slice(1) + "index.html";
+      compareFile(file);
+      assert(
+        read("sitemap.xml").includes("https://buythesetup.com" + url + "<"),
+      );
+      const html = read(file);
+      for (const t of b.topics) {
+        const id = topicID(t.collection);
+        assert(directory.includes('href="' + url + "#" + id + '"'));
+        assert(html.includes('id="' + id + '"') && html.includes(t.copy));
+        if (t.guide !== null) assert(guides[t.guide]);
+      }
+      for (const i of b.picks) {
+        covers.add(i);
+        assert(html.includes('href="' + guides[i].url + '"'));
+      }
+    }
+    assert.equal(covers.size, guides.length);
     const hub = read("tools/index.html");
     compareFile("tools/index.html");
     assert(read("sitemap.xml").includes("https://buythesetup.com/tools/<"));

@@ -35,6 +35,42 @@ export const tools = [
     "Use a ruler and your phone to frame a sketchbook or craft table.",
     12,
   ],
+  [
+    "/setups/garage-ping-pong/#fit",
+    "Ping-pong room size calculator",
+    "Check the space beside and behind a regulation table after allowing for seating.",
+    15,
+  ],
+  [
+    "/setups/dorm-storage/#fit",
+    "Under-bed storage calculator",
+    "Compare how many bins fit in one row when you turn them sideways.",
+    19,
+  ],
+  [
+    "/setups/apartment-piano/#fit",
+    "Piano wall width calculator",
+    "Measure the wall space left beside an 88-key digital piano.",
+    14,
+  ],
+  [
+    "/setups/ps5-desk/#fit",
+    "PS5 desk width calculator",
+    "Compare an upright console with a horizontal layout beside your monitor.",
+    18,
+  ],
+  [
+    "/setups/model-y-groceries/#fit",
+    "Grocery tote width calculator",
+    "Check two shopping bags and a cooler against your own cargo measurements.",
+    17,
+  ],
+  [
+    "/setups/backpack-station/#fit",
+    "Backpack station width calculator",
+    "Fit two baskets and a shoe tray along a clear entry wall.",
+    20,
+  ],
 ];
 
 export function toolPages({
@@ -59,7 +95,7 @@ export function toolPages({
     page(
       "/tools/",
       "Free Setup Calculators and Gear Guides",
-      "Plan screen sizes, speakers, coffee recipes, flooring and overhead filming with six interactive tools. See the measurements and products behind each layout.",
+      "Plan screen sizes, speakers, coffee recipes, flooring and overhead filming with interactive tools. See the measurements and products behind each layout.",
       data[0].img,
       `<main class="tool-page"><div class="tool-head"><h1>Setup calculators and guides</h1><p>Start with what you own. Check measurements and connections before you shop.</p></div><div class="grid">${listings}</div>
   <section class="methods"><h2>How we choose gear</h2><p>We start with a room constraint or a connection question, then check manufacturer dimensions, manuals and what comes in the box. We distinguish essential pieces from optional upgrades. The guides are based on published specifications and worked examples. We don’t claim hands-on testing.</p>

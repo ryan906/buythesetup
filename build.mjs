@@ -1,10 +1,27 @@
+import { pathOf, topicID, ideaPages } from "./ideas.mjs";
+import { fits } from "./docs/fit.mjs";
 import { tools, toolPages } from "./tools.mjs";
 import fs from "node:fs";
 const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "11";
+const version = "12";
+const books = JSON.parse(read("ideas.json"));
+const routes = ["/ideas/", ...books.map(pathOf)];
+const ideasIndex = books.flatMap((b) =>
+  b.topics.map((t) => [
+    pathOf(b) + "#" + topicID(t.collection),
+    t.heading,
+    t.collection,
+    b.picks[0],
+  ]),
+);
+function fitBlock(d) {
+  const fit = fits[d.slug];
+  if (!fit) return "";
+  return `<section class="brew fit" id="fit" data-fit="${d.slug}"><h2>${fit.title}</h2><p>${fit.intro}</p><div class="recipe">${fit.fields.map(([label, v, min]) => `<label>${label}<input type="number" min="${min ?? 0.01}" max="10000" step="any" required inputmode="decimal" value="${v}"></label>`).join("")}</div><output aria-live="polite">${fit.calculate(fit.fields.map((f) => f[1]))}</output><p>${fit.note}</p><button type="button">Reset example</button></section><script type="module" src="/fit.mjs?v=${version}"></script>`;
+}
 const pins = JSON.parse(read("pins.json"));
 function savePin(slug) {
   const pin = pins.find((p) => p.slug === slug);
@@ -77,6 +94,40 @@ function page(path, name, description, img, body) {
         name,
       })),
     };
+  if (routes.includes(path)) {
+    schema["@type"] = "CollectionPage";
+    const b = books.find((b) => pathOf(b) === path);
+    const list = b
+      ? b.topics.map((t) => [path + "#" + topicID(t.collection), t.heading])
+      : books.map((b) => [pathOf(b), b.name]);
+    schema.mainEntity = {
+      "@type": "ItemList",
+      itemListElement: list.map(([url, name], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        url: origin + url,
+      })),
+    };
+    if (b)
+      schema.breadcrumb = {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Setup ideas",
+            item: origin + "/ideas/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: b.name,
+            item: origin + path,
+          },
+        ],
+      };
+  }
   if (guide || path === "/") {
     const list = guide ? guide.items : data;
     schema.mainEntity = {
@@ -158,10 +209,17 @@ write(
 <div class="copy"><div class="kicker">Featured setup</div><h1 id="headline">The Forest<br>Office</h1>
 <p id="featureLine">${data[0].topic} · ${data[0].items.length} pieces</p><div class="actions"><a class="pill" id="explore" href="/setups/forest-office/">Shop the setup</a><button class="circle" id="featureSave" onclick="toggle(slide)" aria-label="Save featured setup"></button></div></div>
 <div class="foot"><div id="steps"></div><div class="actions"><button class="circle" id="prev" aria-label="Previous setup" onclick="feature(-1)"></button><button class="circle" id="next" aria-label="Next setup" onclick="feature(1)"></button></div></div></section>
-<main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><nav id="filters" aria-label="Filter setups"></nav></div><p class="gallery-summary" id="summaryLine">${data.length} setups · ${data.reduce((n, d) => n + d.items.length, 0)} gear picks</p><div class="grid" id="cards">${[
-      10,
+<main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><a class="all-ideas" href="/ideas/">Browse ${ideasIndex.length} setup ideas</a><nav id="filters" aria-label="Filter setups"></nav></div><p class="gallery-summary" id="summaryLine">${data.length} setups · ${data.reduce((n, d) => n + d.items.length, 0)} gear picks</p><div class="grid" id="cards">${[
+      15,
+      14,
       1,
+      18,
+      17,
+      19,
       12,
+      16,
+      20,
+      10,
       2,
       13,
       11,
@@ -173,7 +231,7 @@ write(
       7,
       8,
       0,
-      ...data.slice(14).map((_, i) => i + 14),
+      ...data.slice(21).map((_, i) => i + 21),
     ]
       .map(card)
       .join(
@@ -246,13 +304,14 @@ data.forEach((d, i) => {
    <a class="buy" href="#gear-0">Check the overhead stand</a>
   </section>`
         : "";
+  const book = books.find((b) => b.picks.includes(i));
   const companion = { 3: tools[2], 4: tools[1] }[i];
   const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
  <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" ${d.imageSize ? `width="${d.imageSize[0]}" height="${d.imageSize[1]}"` : ""} alt="${esc(d.caption)}" fetchpriority="high"><div id="pins"></div></div>
  <div class="caption"><span>Concept · Select a marker to see similar gear</span>${savePin(d.slug)}</div>
  <div class="intro"><div class="role"><a href="/#${d.cat}">${d.cat}</a> / ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
- ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${deskLink}${extra}${measure}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]} ↗</a></p></details>
- <details><summary>Where to save</summary><p>${d.tip}</p></details></section>
+ ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${deskLink}${extra}${measure}${fitBlock(d)}${d.question ? `<section class="answer"><h2>${d.question}</h2><p>${d.answer}</p></section>` : ""}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]}</a></p>${(d.sources || []).map(([name, url]) => `<p><a class="buy" href="${esc(url)}">${name}</a></p>`).join("")}</details>
+ <details><summary>Where to save</summary><p>${d.tip}</p></details>${book ? `<a class="cross book-link" href="${pathOf(book)}">More ideas for ${book.name.toLowerCase()}</a>` : ""}</section>
  <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
  <div class="remaining"><label><input id="hideOwned" type="checkbox"> Hide items I own</label><span id="leftCount" aria-live="polite"></span></div>
  <small>Product picks may differ from the image. ${disclosure}</small><p id="complete" hidden>You own everything in this list. Uncheck the filter to review your gear.</p>${rows}
@@ -299,6 +358,8 @@ write(
       .replace("RELATED", [0, 5, 2].map(card).join("")),
   ),
 );
+for (const route of routes) fs.mkdirSync("docs" + route, { recursive: true });
+ideaPages({ books, data, page, card, write });
 for (const route of ["/tools/", tools[1][0], tools[2][0]])
   fs.mkdirSync("docs" + route, { recursive: true });
 toolPages({ data, page, card, write, savePin, disclosure, pins, version });
@@ -306,10 +367,26 @@ write(
   "catalog.js",
   "const disclosure=" +
     JSON.stringify(disclosure) +
+    ",ideaLinks=" +
+    JSON.stringify(ideasIndex) +
     ",toolLinks=" +
     JSON.stringify(tools) +
     ",data=" +
-    JSON.stringify(data.map(({ plan, tip, n, ...rest }) => rest)) +
+    JSON.stringify(
+      data.map(
+        ({
+          plan,
+          tip,
+          n,
+          question,
+          answer,
+          reference,
+          sources,
+          imageSize,
+          ...rest
+        }) => rest,
+      ),
+    ) +
     ";",
 );
 write(
@@ -328,6 +405,7 @@ write(
     [
       "/",
       "/tools/",
+      ...routes,
       ...tools.slice(0, 3).map((t) => t[0]),
       ...data.map((d) => d.url),
     ]
