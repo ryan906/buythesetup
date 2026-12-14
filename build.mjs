@@ -7,7 +7,7 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "14";
+const version = "15";
 const books = JSON.parse(read("ideas.json"));
 const routes = ["/ideas/", ...books.map(pathOf)];
 function garagePlans() {
@@ -70,17 +70,27 @@ for (const tag of [trackingId, ...Object.values(setupTags)])
     throw Error("Invalid US tracking ID");
 
 // All shopping surfaces share the destination, disclosure and tracking rules.
-function shoppingItem({ name, asin, query }, tag = trackingId) {
-  if (!name?.trim() || (asin ? !/^[A-Z0-9]{10}$/.test(asin) : !query?.trim()))
+function shoppingItem({ name, asin, query, publisher }, tag = trackingId) {
+  if (publisher) {
+    if (publisher !== "https://fieldandstream.com/1871-club" || asin || query)
+      throw Error("Invalid publisher link: " + name);
+    tag = "";
+  }
+  if (
+    !name?.trim() ||
+    (!publisher && (asin ? !/^[A-Z0-9]{10}$/.test(asin) : !query?.trim()))
+  )
     throw Error("Invalid shopping pick: " + name);
   const url = new URL(
-    asin ? "https://www.amazon.com/dp/" + asin : "https://www.amazon.com/s",
+    publisher ||
+      (asin ? "https://www.amazon.com/dp/" + asin : "https://www.amazon.com/s"),
   );
-  if (!asin) url.searchParams.set("k", query);
+  if (!asin && !publisher) url.searchParams.set("k", query);
   if (tag) url.searchParams.set("tag", tag);
   const attrs = `target="_blank" rel="noopener nofollow${tag ? " sponsored" : ""}" href="${esc(url.href)}"`;
-  const action =
-    (asin ? "View on Amazon" : "Search Amazon") + (tag ? " (paid link)" : "");
+  const action = publisher
+    ? "Subscribe at Field &amp; Stream"
+    : (asin ? "View on Amazon" : "Search Amazon") + (tag ? " (paid link)" : "");
   return {
     name,
     href: url.href,
@@ -282,6 +292,7 @@ write(
 <div class="foot"><div id="steps"></div><div class="actions"><button class="circle" id="prev" aria-label="Previous setup" onclick="feature(-1)"></button><button class="circle" id="next" aria-label="Next setup" onclick="feature(1)"></button></div></div></section>
 <main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><a class="all-ideas" href="/ideas/">Browse ${ideasIndex.length} setup ideas</a><nav id="filters" aria-label="Filter setups"></nav></div><p class="gallery-summary" id="summaryLine">${data.length} setups · ${data.reduce((n, d) => n + d.items.length, 0)} gear picks</p><div class="grid" id="cards">${[
       21,
+      22,
       15,
       14,
       1,
@@ -303,7 +314,7 @@ write(
       7,
       8,
       0,
-      ...data.slice(22).map((_, i) => i + 22),
+      ...data.slice(23).map((_, i) => i + 23),
     ]
       .map(card)
       .join(

@@ -85,6 +85,11 @@ assert.equal(fits["model-y-groceries"].calculate([36, 14, 9]), "1″ short");
 assert.equal(fits["backpack-station"].calculate([48, 15, 16]), "2″ left");
 assert.equal(fits["apartment-piano"].calculate([48, 52.2]), "4.2″ short");
 assert.match(fits["closet-office"].calculate([24, 20, 2]), /^2″ left/);
+const seatCheck = fits["porcelain-throne-room"].calculate;
+assert.match(seatCheck([18.5, 2, 5.5]), /match the chart/);
+assert.match(seatCheck([18.5, 1.75, 5.5]), /0.25″ short/);
+assert.match(seatCheck([16.5, 2, 5.5]), /round bowl/);
+assert.match(seatCheck([18.5, 2, 6]), /Check your model/);
 assert.match(fits["closet-office"].calculate([20, 20, 2]), /^2″ short/);
 assert.match(fits["espresso-bar"].calculate([30, 6, 8, 6]), /^10″ left/);
 assert.match(
@@ -179,6 +184,10 @@ try {
       );
     function checkDestination(href, key, spec) {
       const url = new URL(href.replaceAll("&amp;", "&"));
+      if (spec.publisher) {
+        assert.equal(url.href, "https://fieldandstream.com/1871-club");
+        return;
+      }
       const tag = (key && setupTags[key.split("/")[0]]) || trackingId || null;
       const asin = key ? conf.products[key] : spec.asin;
       assert.equal(url.origin, "https://www.amazon.com");
@@ -233,10 +242,17 @@ try {
         );
       }
       for (const item of html.split('<div class="item"').slice(1))
-        assert(
-          item.split("</div></div>")[0].includes("www.amazon.com/"),
+        assert.match(
+          item.split("</div></div>")[0],
+          /href="https:\/\/(?:www\.amazon\.com\/|fieldandstream\.com\/1871-club")/,
           page[1],
         );
+      for (const [link] of html.matchAll(
+        /<a [^>]*href="https:\/\/fieldandstream\.com\/1871-club"[^>]*>.*?<\/a>/g,
+      )) {
+        assert.doesNotMatch(link, /paid link|sponsored|tag=/);
+        assert.match(link, /Subscribe at Field/);
+      }
     }
     const primary = picksIn(directory);
     let topicCount = 0,
@@ -247,7 +263,7 @@ try {
     assert(read("sitemap.xml").includes("https://buythesetup.com/ideas/<"));
     assert.equal(books.length, 6);
     const topics = books.flatMap((b) => b.topics);
-    assert.equal(new Set(topics.map((t) => t.collection)).size, 53);
+    assert.equal(new Set(topics.map((t) => t.collection)).size, 54);
     const covers = new Set();
     for (const b of books) {
       const url = pathOf(b),
@@ -426,7 +442,7 @@ try {
       );
       const links = [
         ...page.matchAll(
-          /<a class="buy"[^>]*href="(https:\/\/www.amazon.com[^"]+)">([^<]+)<\/a>/g,
+          /<a class="buy"[^>]*href="(https:\/\/(?:www\.amazon\.com\/[^"]+|fieldandstream\.com\/1871-club))">([^<]+)<\/a>/g,
         ),
       ];
       assert.equal(links.length, d.items.length);
@@ -438,6 +454,11 @@ try {
         );
         const item = d.items[j],
           asin = conf.products[d.slug + "/" + item.key];
+        if (item.publisher) {
+          checkDestination(href, null, item);
+          assert.doesNotMatch(full, /paid link|sponsored/);
+          return;
+        }
         assert.equal(url.pathname, asin ? "/dp/" + asin : "/s");
         assert.equal(
           url.searchParams.get("tag"),

@@ -6,6 +6,26 @@ function margin(value) {
   return round(Math.abs(value)) + (value < 0 ? "″ short" : "″ left");
 }
 export const fits = {
+  "porcelain-throne-room": {
+    title: "TOTO S7A bidet seat fit check",
+    intro:
+      "Lift the seat. Measure from the line through the bolt centers to the front edge of the bowl, then back to the tank face. Measure between the bolt centers too.",
+    fields: [
+      ["Bolts to rim (in)", 18.5],
+      ["Bolts to tank (in)", 2.25, 0],
+      ["Bolt spacing (in)", 5.5],
+    ],
+    calculate: ([length, gap, spacing]) => {
+      if (gap < 2)
+        return "Tank clearance is " + margin(gap - 2) + " of the 2″ minimum.";
+      if (length === 16.5)
+        return "Likely a round bowl. Check round seats instead.";
+      if (length !== 18.5 || spacing !== 5.5)
+        return "Check your model against TOTO’s chart. Typical elongated measurements are 18½″ to the rim and 5½″ between bolts.";
+      return "Measurements match the chart. Check the tank shape and toilet model before ordering.";
+    },
+    note: "The elongated S7A needs at least 2″ behind the bolts. Bowl length and bolt spacing are approximate. See Plan the space for TOTO’s diagrams.",
+  },
   "closet-office": {
     title: "Closet desk depth calculator",
     intro:

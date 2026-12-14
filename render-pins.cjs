@@ -58,6 +58,7 @@ const designs = [
   ["Under the", "Twin XL", "Calculate how many bins fit in your dorm", 42],
   ["A place for", "every bag", "Measure a no-drill school drop zone", 47],
   ["A desk behind", "closed doors", "Check the depth of a closet office", 50],
+  ["The Porcelain", "Throne Room", "Will a TOTO S7A fit your toilet?", 88],
 ];
 (async () => {
   for (const [i, pin] of pins.entries()) {

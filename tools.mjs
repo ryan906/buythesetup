@@ -89,6 +89,12 @@ export const tools = [
     "Compare the driving footprint with the space for a folded rig.",
     2,
   ],
+  [
+    "/setups/porcelain-throne-room/#fit",
+    "TOTO S7A bidet seat fit check",
+    "Compare three measurements on your toilet with TOTO’s elongated seat chart.",
+    22,
+  ],
 ];
 
 export function toolPages({

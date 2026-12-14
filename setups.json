@@ -1829,5 +1829,90 @@
         "note": "Open your current notebook beside the laptop. If your writing hand hits the wall, move the lamp to the other side before buying a smaller book."
       }
     ]
+  },
+  {
+    "slug": "porcelain-throne-room",
+    "url": "/setups/porcelain-throne-room/",
+    "name": "The Porcelain Throne Room",
+    "cat": "Home",
+    "topic": "Small bathroom with a bidet seat",
+    "searchTitle": "The Porcelain Throne Room | TOTO S7A Bidet Fit Check",
+    "img": "/images/porcelain-throne-room.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "caption": "A white bidet seat against green tile, a roll of paper on a brass holder and a walnut stand with a Bluetooth speaker and Field & Stream.",
+    "n": "Jon’s idea for the smallest room in the house comes with a heated seat, soft paper, a soundtrack and a trout on the cover. Start with the seat. Three measurements can save you an expensive return.",
+    "question": "What if my toilet bowl measures 16½ inches?",
+    "answer": "That’s a typical round bowl. Skip the elongated S7A shown in the shopping list and look for a round seat. Measure the porcelain with the lid up, starting at the line through the two seat bolts. An elongated bowl usually measures about 18½ inches to the front rim.",
+    "plan": "Before ordering, check the toilet model against TOTO’s fit chart. A curved tank can crowd the seat even when the bolt spacing looks right. Check access to the water supply and a suitable 120 V outlet within reach of the 3.9 ft cord. If you need an outlet, include an electrician’s quote in the budget.",
+    "tip": "Try your current speaker and a magazine from the library first. Close the door, play a podcast and listen from the hallway. If you can follow the story from outside, turn it down a notch.",
+    "reference": [
+      "TOTO WASHLET fit chart · see page 6",
+      "https://www.totousa.com/filemanager_uploads/product_assets/OwnersManual/Washlet-Fit-Chart.pdf#page=6"
+    ],
+    "sources": [
+      [
+        "TOTO S7A dimensions and power requirements",
+        "https://www.totousa.com/filemanager_uploads/product_assets/SpecSheet/SS-02228_SW4736%28AT40%29_SW4734%28AT40%29.pdf"
+      ]
+    ],
+    "related": [
+      9,
+      21,
+      19
+    ],
+    "keywords": "Jon toilet paper bathroom powder room washlet bidet seat round elongated toilet bowl fit Charmin magazine subscription bathroom speaker",
+    "items": [
+      {
+        "key": "Bidet seat",
+        "name": "TOTO WASHLET S7A elongated bidet seat",
+        "role": "Heated seat and warm wash",
+        "core": true,
+        "pos": [
+          45,
+          56
+        ],
+        "query": "TOTO WASHLET S7A SW4736#01 elongated cotton white bidet seat",
+        "note": "Look for SW4736#01 in cotton white. The seat warms the water and opens the lid automatically. Check the bowl and tank measurements before choosing a model."
+      },
+      {
+        "key": "Toilet paper",
+        "name": "Charmin Ultra Soft, 12 Mega Rolls",
+        "role": "Paper within reach",
+        "core": true,
+        "pos": [
+          19,
+          46
+        ],
+        "query": "Charmin Ultra Soft toilet paper 12 Mega Rolls",
+        "note": "Test a fresh roll on your holder before stocking up. It should turn freely without rubbing the wall. Keep one spare where a guest can spot it."
+      },
+      {
+        "key": "Bluetooth speaker",
+        "name": "JBL Go 4 Bluetooth speaker",
+        "role": "Bathroom audio",
+        "core": false,
+        "pos": [
+          81,
+          32
+        ],
+        "query": "JBL Go 4 portable Bluetooth speaker black",
+        "note": "The Go 4 is just 3.7 inches wide. Set it on a dry shelf with the buttons facing up so you can pause a podcast without reaching for your phone."
+      },
+      {
+        "key": "Print subscription",
+        "name": "Field & Stream print subscription",
+        "role": "The reading rack",
+        "core": false,
+        "pos": [
+          83,
+          62
+        ],
+        "publisher": "https://fieldandstream.com/1871-club",
+        "note": "Choose the 1871 Club Print plan for four journals a year. Check the first shipping date and enter the annual cost in your budget. The free plan doesn’t include the magazine."
+      }
+    ]
   }
 ]

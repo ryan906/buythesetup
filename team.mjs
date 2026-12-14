@@ -41,7 +41,7 @@ export const people = [
     action:
       "Open a setup, choose Essentials and check “I own this” for anything you can reuse. Under “Plan my budget,” enter the most you’d spend on each remaining item. Compare that total with the cost of trying the hobby once using borrowed gear.",
     relatedTitle: "Start with what you own",
-    picks: [9, 21, 19],
+    picks: [9, 22, 21],
   },
 ];
 const img = (id) => "/images/team/" + id + ".webp";
