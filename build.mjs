@@ -261,7 +261,7 @@ function page(path, name, description, img, body) {
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=${version}"></head><body id="top">${header}${body}
 ${disclosure ? '<p class="notice">' + disclosure + "</p>" : ""}${footer}
-<script src="/catalog.js?v=${version}"></script><script src="/site.js?v=${version}"></script></body></html>`;
+<script src="/catalog.js?v=${version}"></script><script src="/site.js?v=${version}"></script><script defer src="/visits.js?v=1"></script></body></html>`;
 }
 function card(i) {
   let d = data[i];

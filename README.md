@@ -6,7 +6,7 @@ Edit setups.json and run `node build.mjs && node check.mjs` with Node 20+. Commi
 
 After adding the domain in Associates, put your issued public US tag into trackingId in amazon.json. Never add credentials. The generator adds link and site disclosures together with tracking. Empty trackingId leaves all links untagged. Run the build and checks above and review both a photo marker and an in-page link before pushing.
 
-For guide-level reporting, create distinct tracking IDs in Associates and optionally map setupTags from guide slug to issued tag. Unmapped guides use trackingId. Compare clicks, ordered items and commissions by tag using the same dates. Compare earnings per click alongside total earnings before prioritizing a new guide. No visitor identifiers or analytics beacons are used.
+For guide-level reporting, create distinct tracking IDs in Associates and optionally map setupTags from guide slug to issued tag. Unmapped guides use trackingId. Compare clicks, ordered items and commissions by tag using the same dates. Compare earnings per click alongside total earnings before prioritizing a new guide.
 
 Products maps each slug/item.key to a ten-character US ASIN. If a listing changes, check its model, variant and pack size. Remove the mapping for a search fallback and update item.name, item.note and item.query to match. No prices or availability are inferred.
 
@@ -33,3 +33,9 @@ Start with a task readers can try using what they own. Expand a topic into a sho
 Each topic in ideas.json has a shop array with two or more distinct picks. Use a ref matching an existing setup slug/item.key to share the exact listing and tracking ID. For an independent pick, supply a name and either a confirmed US asin or a specific query. The first pick appears in the ideas directory. The collection shows all picks. The build renders the same paid-link labels on shopping lists, calculator cards and related setup cards. Profile photos stay separate from product recommendations.
 
 Run `node build.mjs && node check.mjs` before publishing. The tests check every sitemap page, item link, topic, gallery list and tool with and without affiliate tracking. They check link construction and coverage. Amazon controls stock, eligibility and attribution.
+
+## Referral shares
+
+Share https://buythesetup.com/?via=travis and https://buythesetup.com/?via=jon. The same tags work on any guide. Untagged arrivals belong to the site. The source follows navigation within a tab until a new referral or 30 minutes of inactivity. The script in `docs/visits.js` leaves affiliate links unchanged.
+
+Ask Codex to read the private `monthly` table on the BuyTheSetup Counts Site for the desired Pacific calendar month. Missing rows count as zero. For traffic share, divide each source’s visits by all visits. For estimated commission share, divide its paid link clicks by **all** paid link clicks and multiply by that month’s total commission. Keep the site portion unassigned. With zero clicks leave everything unassigned. These estimates cannot identify sales and browser restrictions, repeated clicks or fabricated events can affect them. The public endpoint only accepts events and never returns totals.
