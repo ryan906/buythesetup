@@ -94,7 +94,7 @@ function photos(p) {
   <figure><img width="1536" height="1024" src="${img(p.scene)}${p.sceneVersion ? "?v=" + p.sceneVersion : ""}" alt="${p.sceneAlt}"><figcaption>${p.sceneCredit}</figcaption></figure>
   </div>`;
 }
-export function teamPages({ page, write, card, data, disclosure }) {
+export function teamPages({ page, write, card, data, disclosure, quickShop }) {
   const put = (route, title, desc, cover, body) =>
     write(
       route.slice(1) + "index.html",
@@ -113,7 +113,7 @@ export function teamPages({ page, write, card, data, disclosure }) {
     <a class="team-link" href="/influencers/">Meet Travis and Jon <span>→</span></a></div>
     <a class="about-photo" href="/influencers/">${people.map((p) => `<figure><img src="${img(p.portrait)}" alt="${p.portraitAlt}"><figcaption>${p.name}</figcaption></figure>`).join("")}</a></div>
     <div class="about-details">
-    <section><h2>How to use a guide</h2><p>Pick <a href="/ideas/">an idea</a> and try the first step before buying anything. Use <a href="/tools/">a planning tool</a> to check your measurements. In a shopping list, select Essentials, mark what you own and set a spending limit for what’s left.</p></section>
+    <section><h2>How to use a guide</h2><p>Pick <a href="/ideas/">an idea</a> and try the first step before buying anything. Use <a href="/tools/">a planning tool</a> to check your measurements. In a shopping list, select Essentials, mark what you own and set a spending limit for what’s left.</p><div class="guide-example">Already have a kettle and scale? Open the <a href="${data[9].url}">pour-over guide</a> and cross them off your list.${quickShop(data[9])}</div></section>
     ${disclosure ? `<section><h2>How we earn money</h2><p>We earn commissions from qualifying purchases through our Amazon links. We label paid shopping links. When you follow one, Amazon receives our affiliate tag and may use cookies to attribute a purchase.</p></section>` : ""}
     <section id="privacy"><h2>Privacy</h2><p>Saved setups, budget entries and checklists stay in your browser. Clear this site’s browser data to remove them. We don’t run analytics scripts. Our host, GitHub Pages, processes requests for the pages you visit.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a> &nbsp; <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon privacy notice ↗</a></p></section>
     </div>`,
@@ -125,7 +125,8 @@ export function teamPages({ page, write, card, data, disclosure }) {
     img("travis-lake"),
     `
     <div class="team-heading"><div class="team-label"><a href="/about/">About us</a></div><h1>Our influencers</h1></div>
-    <div class="team-pair">${people.map((p) => `<section class="team-entry"><a href="${p.path}">${photos(p)}<div class="name-line"><h2>${p.name}</h2><span aria-hidden="true">↗</span></div></a><div class="specialty">${p.focus}</div><p>${p.intro}</p><a class="team-link" href="${p.path}">Meet ${p.name} <span>→</span></a></section>`).join("")}</div>`,
+    <div class="team-pair">${people.map((p) => `<section class="team-entry"><a href="${p.path}">${photos(p)}<div class="name-line"><h2>${p.name}</h2><span aria-hidden="true">↗</span></div></a><div class="specialty">${p.focus}</div><p>${p.intro}</p><a class="team-link" href="${p.path}">Meet ${p.name} <span>→</span></a></section>`).join("")}</div>
+    <section class="team-guides"><h2>Explore related setups</h2><div class="grid more">${[10, 9, 21].map(card).join("")}</div></section>`,
   );
   for (const p of people) {
     const next = people.find((x) => x !== p);

@@ -100,12 +100,14 @@ export function toolPages({
   disclosure,
   pins,
   version,
+  toolPick,
+  shoppingItem,
 }) {
   const [, projector, vinyl] = tools;
   const listings = tools
     .map(
       ([href, name, note, i]) =>
-        `<a class="tool-link" href="${href}"><div class="photo"><img src="${data[i].img}" alt=""></div><h2>${name}</h2><p>${note}</p></a>`,
+        `<div class="tool-entry"><a class="tool-link" href="${href}"><div class="photo"><img src="${data[i].img}" alt=""></div><h2>${name}</h2><p>${note}</p></a>${toolPick(href)}</div>`,
     )
     .join("");
   write(
@@ -115,7 +117,7 @@ export function toolPages({
       "Free Setup Calculators and Gear Guides",
       "Plan screen sizes, speakers, coffee recipes, flooring and overhead filming with interactive tools. See the measurements and products behind each layout.",
       data[0].img,
-      `<main class="tool-page"><div class="tool-head"><h1>Setup calculators and guides</h1><p>Start with what you own. Check measurements and connections before you shop.</p></div><div class="grid">${listings}</div>
+      `<main class="tool-page"><div class="tool-head"><h1>Setup calculators and guides</h1><p>Start with what you own. Check measurements and connections before you shop.</p><small class="shop-note">${disclosure}</small></div><div class="grid">${listings}</div>
   <section class="methods"><h2>How we choose gear</h2><p>We start with a room constraint or a connection question, then check manufacturer dimensions, manuals and what comes in the box. We distinguish essential pieces from optional upgrades. The guides are based on published specifications and worked examples. We don’t claim hands-on testing.</p>
   <p>Images illustrate a concept. Check the exact model, variant and pack size on the listing. Prices and stock can change. ${disclosure}</p></section></main>`,
     ),
@@ -229,9 +231,10 @@ ${content}
     <section><h2>Gear for this connection</h2><small>${disclosure}</small>
     ${gear(3, 0, "A switchable turntable for either a phono input or a line input.", 'data-part="switch"')}
     ${gear(0, 4, "A powered pair with RCA inputs. The amplifier is built into one cabinet.", 'data-part="powered"')}
-    <div class="item" data-part="preamp" hidden><h3>External phono preamp</h3><p>Match the preamp to the cartridge type. Check whether the cartridge is moving magnet or moving coil before ordering.</p></div>
+    <div class="item" data-part="preamp" hidden><h3>External phono preamp</h3><p>Match the preamp to the cartridge type. Check whether the cartridge is moving magnet or moving coil before ordering.</p><div class="lineup">${shoppingItem({ name: "External phono preamp", query: "turntable phono preamp MM MC switchable" }).link}</div></div>
     ${gear(3, 1, "A receiver with both line and phono inputs. Check cartridge compatibility before choosing the phono input.", 'data-part="receiver" hidden')}
     ${gear(3, 2, "Passive speakers need a compatible amplifier and speaker wire.", 'data-part="passive" hidden')}
+    ${gear(3, 5, "Measure both runs from the amplifier to the speakers, allowing for the cable route along the walls.", 'data-part="passive" hidden')}
     <a class="cross" href="${data[3].url}">Plan the full vinyl listening corner</a></section>
     </div>`,
     [3, 0, 6],

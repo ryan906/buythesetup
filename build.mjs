@@ -7,17 +7,9 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "13";
+const version = "14";
 const books = JSON.parse(read("ideas.json"));
 const routes = ["/ideas/", ...books.map(pathOf)];
-const ideasIndex = books.flatMap((b) =>
-  b.topics.map((t) => [
-    pathOf(b) + "#" + topicID(t.collection),
-    t.heading,
-    t.collection,
-    b.picks[0],
-  ]),
-);
 function garagePlans() {
   return `<div class="garage-plans" aria-label="Two example layouts for a 20 by 14 foot garage">${[
     true,
@@ -38,7 +30,7 @@ function garagePlans() {
 function fitBlock(d) {
   const fit = fits[d.slug];
   if (!fit) return "";
-  return `<section class="brew fit" id="fit" data-fit="${d.slug}"><h2>${fit.title}</h2><p>${fit.intro}</p><div class="recipe">${fit.fields.map(([label, v, min]) => `<label>${label}<input type="number" min="${min ?? 0.01}" max="10000" step="any" required inputmode="decimal" value="${v}"></label>`).join("")}</div><output aria-live="polite">${fit.calculate(fit.fields.map((f) => f[1]))}</output><p>${fit.note}</p><button type="button">Reset example</button></section><script type="module" src="/fit.mjs?v=${version}"></script>`;
+  return `<section class="brew fit" id="fit" data-fit="${d.slug}"><h2>${fit.title}</h2><p>${fit.intro}</p><div class="recipe">${fit.fields.map(([label, v, min]) => `<label>${label}<input type="number" min="${min ?? 0.01}" max="10000" step="any" required inputmode="decimal" value="${v}"></label>`).join("")}</div><output aria-live="polite">${fit.calculate(fit.fields.map((f) => f[1]))}</output><p>${fit.note}</p><button type="button">Reset example</button>${toolPick(d.url + "#fit")}</section><script type="module" src="/fit.mjs?v=${version}"></script>`;
 }
 const pins = JSON.parse(read("pins.json"));
 function savePin(slug) {
@@ -66,7 +58,7 @@ const esc = (s) =>
 const disclosure = trackingId
   ? "As an Amazon Associate I earn from qualifying purchases."
   : "";
-const ids = new Set();
+const inventory = new Map();
 if (
   Object.keys(setupTags).some(
     (s) => !trackingId || !data.some((d) => d.slug === s),
@@ -76,21 +68,81 @@ if (
 for (const tag of [trackingId, ...Object.values(setupTags)])
   if (tag && !/^[a-zA-Z0-9_-]+-20$/.test(tag))
     throw Error("Invalid US tracking ID");
+
+// All shopping surfaces share the destination, disclosure and tracking rules.
+function shoppingItem({ name, asin, query }, tag = trackingId) {
+  if (!name?.trim() || (asin ? !/^[A-Z0-9]{10}$/.test(asin) : !query?.trim()))
+    throw Error("Invalid shopping pick: " + name);
+  const url = new URL(
+    asin ? "https://www.amazon.com/dp/" + asin : "https://www.amazon.com/s",
+  );
+  if (!asin) url.searchParams.set("k", query);
+  if (tag) url.searchParams.set("tag", tag);
+  const attrs = `target="_blank" rel="noopener nofollow${tag ? " sponsored" : ""}" href="${esc(url.href)}"`;
+  const action =
+    (asin ? "View on Amazon" : "Search Amazon") + (tag ? " (paid link)" : "");
+  return {
+    name,
+    href: url.href,
+    link: `<a class="buy" ${attrs}>${action}</a>`,
+    compact: `<a class="shop-pick" ${attrs}><span>${esc(name)}</span><small>${action} ↗</small></a>`,
+  };
+}
 for (const d of data)
   for (const item of d.items) {
-    const key = d.slug + "/" + item.key,
-      asin = products[key],
-      tag = setupTags[d.slug] || trackingId;
-    ids.add(key);
-    if (asin && !/^[A-Z0-9]{10}$/.test(asin)) throw Error(key);
-    const url = new URL(
-      asin ? "https://www.amazon.com/dp/" + asin : "https://www.amazon.com/s",
+    const key = d.slug + "/" + item.key;
+    if (inventory.has(key)) throw Error("Duplicate item: " + key);
+    const pick = shoppingItem(
+      { ...item, asin: products[key] },
+      setupTags[d.slug] || trackingId,
     );
-    if (!asin) url.searchParams.set("k", item.query || item.key);
-    if (tag) url.searchParams.set("tag", tag);
-    item.link = `<a class="buy" target="_blank" rel="noopener nofollow${tag ? " sponsored" : ""}" href="${esc(url.href)}">${asin ? "View on Amazon" : "Search Amazon"}${tag ? " (paid link)" : ""}</a>`;
+    inventory.set(key, pick);
+    item.link = pick.link;
   }
-for (const key of Object.keys(products)) if (!ids.has(key)) throw Error(key);
+for (const key of Object.keys(products))
+  if (!inventory.has(key)) throw Error(key);
+const guidePicks = (d) =>
+  d.items.map((t) => inventory.get(d.slug + "/" + t.key));
+for (const b of books)
+  for (const t of b.topics) {
+    t.shop = t.shop.map((item) => {
+      if (item.ref) {
+        const pick = inventory.get(item.ref);
+        if (!pick) throw Error("Unknown gear reference: " + item.ref);
+        return pick;
+      }
+      return shoppingItem(item);
+    });
+    if (
+      t.shop.length < 2 ||
+      new Set(t.shop.map((p) => p.href)).size !== t.shop.length
+    )
+      throw Error("Missing or duplicate picks: " + t.collection);
+  }
+const ideasIndex = books.flatMap((b) =>
+  b.topics.map((t) => [
+    pathOf(b) + "#" + topicID(t.collection),
+    t.heading,
+    t.collection,
+    b.picks[0],
+    t.shop.map((item) => item.name).join(" "),
+  ]),
+);
+
+function quickShop(d) {
+  return `<details class="quick-shop"><summary>Shop ${d.items.length} items<span class="shop-context"> for ${esc(d.topic)}</span></summary><div class="shop-list"><small>Similar gear for this setup. ${disclosure}</small>${guidePicks(
+    d,
+  )
+    .map((p) => p.compact)
+    .join("")}</div></details>`;
+}
+// Match each calculator to the item it actually measures.
+function toolPick(href) {
+  const tool = tools.find((t) => t[0] === href);
+  const d = data[tool[3]];
+  const index = { "pour-over": 2, "small-apartment-home-gym": 2 }[d.slug] ?? 0;
+  return guidePicks(d)[index].compact;
+}
 function page(path, name, description, img, body) {
   const guide = data.find((d) => d.url === path);
   const schema = {
@@ -213,7 +265,7 @@ ${disclosure ? '<p class="notice">' + disclosure + "</p>" : ""}${footer}
 }
 function card(i) {
   let d = data[i];
-  return `<article data-idx="${i}"><a class="card" href="${d.url}"><div class="photo"><img loading="lazy" src="${d.img}" alt="${esc(d.caption)}"></div><div class="legend"><div><h3>${d.name}</h3><span>${d.topic}</span></div><span class="qty">${d.items.length} items</span></div></a><button class="circle save" aria-label="Save ${d.name}" onclick="toggle(${i})"></button></article>`;
+  return `<article data-idx="${i}"><a class="card" href="${d.url}"><div class="photo"><img loading="lazy" src="${d.img}" alt="${esc(d.caption)}"></div><div class="legend"><div><h3>${d.name}</h3><span>${d.topic}</span></div></div></a>${quickShop(d)}<button class="circle save" aria-label="Save ${d.name}" onclick="toggle(${i})"></button></article>`;
 }
 write(
   "index.html",
@@ -289,6 +341,7 @@ data.forEach((d, i) => {
     <p id="directions">Zero the scale with the grounds in place. Wet the grounds with the first pour, wait 45 seconds, then pour slowly up to the total. The first pour counts toward it.</p>
    </div>
    <a class="buy" href="#gear-2">Compare your scale with the Hario</a>
+   ${toolPick(d.url + "#coffee-ratio")}
    <table><caption>Grams of coffee by water weight</caption>
    <thead><tr><th>Water</th><th>1:15</th><th>1:16</th><th>1:17</th></tr></thead>
    <tbody>${[200, 250, 300, 350, 400, 500].map((n) => `<tr><th scope="row">${n} g</th>${[15, 16, 17].map((r) => `<td>${(n / r).toFixed(1)} g</td>`).join("")}</tr>`).join("")}</tbody></table>
@@ -311,6 +364,7 @@ data.forEach((d, i) => {
    <output aria-live="polite">12 tiles · 3 across by 4 long</output>
    <p>Check the installed tile size. This count assumes no reuse of cut pieces and excludes spares.</p>
    <a class="buy" href="#gear-2">Compare rubber floor tiles</a>
+   ${toolPick(d.url + "#tiles")}
   </section>`
       : d.slug === "overhead-phone-filming"
         ? `
@@ -322,13 +376,14 @@ data.forEach((d, i) => {
    <output aria-live="polite">About 18 inches above the desk</output>
    <p>Allow room for your hands in the desired width. Test the framing at this height before choosing a stand.</p>
    <a class="buy" href="#gear-0">Check the overhead stand</a>
+   ${toolPick(d.url + "#heightTool")}
   </section>`
         : "";
   const book = books.find((b) => b.picks.includes(i));
   const companion = { 3: tools[2], 4: tools[1] }[i];
   const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
  <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" ${d.imageSize ? `width="${d.imageSize[0]}" height="${d.imageSize[1]}"` : ""} alt="${esc(d.caption)}" fetchpriority="high"><div id="pins"></div></div>
- <div class="caption"><span>Concept · Select a marker to see similar gear</span>${savePin(d.slug)}</div>
+ <div class="caption"><span>Concept · Select a marker or <a href="#shop" onclick="revealGear()">see all ${d.items.length} items</a></span>${savePin(d.slug)}</div>
  <div class="intro"><div class="role"><a href="/#${d.cat}">${d.cat}</a> / ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
  ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${deskLink}${extra}${measure}${fitBlock(d)}${d.question ? `<section class="answer"><h2>${d.question}</h2><p>${d.answer}</p>${d.slug === "garage-ping-pong" ? garagePlans() : ""}</section>` : ""}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]}</a></p>${(d.sources || []).map(([name, url]) => `<p><a class="buy" href="${esc(url)}">${name}</a></p>`).join("")}</details>
  <details><summary>Where to save</summary><p>${d.tip}</p></details>${book ? `<a class="cross book-link" href="${pathOf(book)}">More ideas for ${book.name.toLowerCase()}</a>` : ""}</section>
@@ -375,17 +430,34 @@ write(
       .replace("DISCLOSURE", disclosure)
       .replace("SAVE_PIN", savePin("desk-size-calculator"))
       .replace("PICKS", picks)
+      .replace(
+        "ACCESSORIES",
+        [guidePicks(data[0])[3], guidePicks(data[5])[2]]
+          .map((p) => p.compact)
+          .join(""),
+      )
       .replace("RELATED", [0, 5, 2].map(card).join("")),
   ),
 );
 for (const route of teamPaths)
   fs.mkdirSync("docs" + route, { recursive: true });
-teamPages({ page, write, card, data, disclosure });
+teamPages({ page, write, card, data, disclosure, quickShop });
 for (const route of routes) fs.mkdirSync("docs" + route, { recursive: true });
-ideaPages({ books, data, page, card, write });
+ideaPages({ books, data, page, card, write, disclosure });
 for (const route of ["/tools/", tools[1][0], tools[2][0]])
   fs.mkdirSync("docs" + route, { recursive: true });
-toolPages({ data, page, card, write, savePin, disclosure, pins, version });
+toolPages({
+  data,
+  page,
+  card,
+  write,
+  savePin,
+  disclosure,
+  pins,
+  version,
+  toolPick,
+  shoppingItem,
+});
 write(
   "catalog.js",
   "const disclosure=" +

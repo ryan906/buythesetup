@@ -1074,15 +1074,14 @@
       },
       {
         "key": "Cold-press watercolor pad",
-        "name": "Cold-press watercolor pad",
+        "name": "Canson XL Watercolor 9 × 12 pad",
         "role": "Painting surface",
-        "note": "A glued edge helps keep the paper in one place as you turn pages. Measure the open pad including its binding before framing the shot.",
+        "note": "Check the 9 × 12 inch size. Measure the open pad including the binding so the camera can frame the whole page.",
         "core": false,
         "pos": [
           52,
           72
-        ],
-        "query": "cold press watercolor paper pad 9x12 140lb"
+        ]
       }
     ],
     "searchTitle": "Overhead Phone Setup for Art Videos and Height Calculator",
@@ -1513,11 +1512,10 @@
       },
       {
         "key": "Folding shopping crate",
-        "name": "Folding shopping crate",
+        "name": "CleverMade 45 L collapsible crates",
         "role": "Alternative to totes",
-        "note": "Choose this instead of the two soft bags if you need rigid sides. Measure it open and folded, including hinges.",
-        "core": false,
-        "query": "foldable grocery crate rigid collapsible handles"
+        "note": "This is a three-pack. If you only need one crate, try a box you own first. Measure the open and folded footprints against your trunk.",
+        "core": false
       }
     ]
   },
@@ -1584,8 +1582,7 @@
           78,
           34
         ],
-        "core": true,
-        "query": "PlayStation 5 slim disc edition console CFI 2000"
+        "core": true
       },
       {
         "key": "Sony CFI-ZVS1",
@@ -1662,15 +1659,14 @@
       },
       {
         "key": "Zippered fabric case",
-        "name": "Zippered fabric case",
+        "name": "Amazon Basics under-bed bags",
         "role": "Soft storage",
-        "note": "Use a shallow case for blankets. Measure the packed height at the center where fabric can bulge.",
+        "note": "These zippered bags come in a two-pack. Check the length along the bed and leave space for the center to bulge when packed.",
         "pos": [
           74,
           65
         ],
-        "core": false,
-        "query": "low profile under bed zippered fabric storage bag"
+        "core": false
       },
       {
         "key": "Narrow laundry hamper",
@@ -1749,11 +1745,10 @@
       },
       {
         "key": "Letter-size paper tray",
-        "name": "Letter-size paper tray",
+        "name": "Mind Reader stackable paper trays",
         "role": "Adult sorting spot",
-        "note": "Keep permission slips at the adult mail station. An existing folder does the same job if you have little counter space.",
-        "core": false,
-        "query": "letter size desktop paper tray shallow"
+        "note": "Use the two trays at an adult mail station for incoming and signed forms. A folder works if counter space is tight.",
+        "core": false
       }
     ]
   },
@@ -1824,14 +1819,13 @@
       },
       {
         "key": "Notebook",
-        "name": "A5 notebook",
+        "name": "LEUCHTTURM1917 A5 dotted notebook",
         "role": "Paper workspace",
         "core": false,
         "pos": [
           67,
           54
         ],
-        "query": "A5 terracotta notebook",
         "note": "Open your current notebook beside the laptop. If your writing hand hits the wall, move the lamp to the other side before buying a smaller book."
       }
     ]

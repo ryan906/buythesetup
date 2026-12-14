@@ -172,6 +172,77 @@ try {
     }
     const books = json("ideas.json");
     const directory = read("ideas/index.html");
+    const homepage = read("index.html");
+    const picksIn = (html) =>
+      [...html.matchAll(/<a class="shop-pick" [^>]*href="([^"]+)"/g)].map(
+        (m) => m[1],
+      );
+    function checkDestination(href, key, spec) {
+      const url = new URL(href.replaceAll("&amp;", "&"));
+      const tag = (key && setupTags[key.split("/")[0]]) || trackingId || null;
+      const asin = key ? conf.products[key] : spec.asin;
+      assert.equal(url.origin, "https://www.amazon.com");
+      assert.equal(url.searchParams.get("tag"), tag);
+      assert.equal(url.pathname, asin ? "/dp/" + asin : "/s");
+      if (!asin)
+        assert.equal(url.searchParams.get("k"), spec.query || spec.key);
+    }
+    const expected = new Map();
+    const cards = [
+      ...homepage.matchAll(/<article data-idx="(\d+)">([\s\S]*?)<\/article>/g),
+    ];
+    assert.equal(new Set(cards.map((m) => m[1])).size, guides.length);
+    for (const [, index, body] of cards) {
+      const d = guides[index],
+        links = picksIn(body);
+      assert.equal(links.length, d.items.length, d.slug);
+      d.items.forEach((t, j) => {
+        const key = d.slug + "/" + t.key;
+        checkDestination(links[j], key, t);
+        expected.set(key, links[j]);
+      });
+    }
+    for (const page of [
+      ...read("sitemap.xml").matchAll(
+        /<loc>https:\/\/buythesetup\.com(.*?)<\/loc>/g,
+      ),
+    ]) {
+      const html = read(page[1].slice(1) + "index.html");
+      assert.match(
+        html,
+        /href="https:\/\/www\.amazon\.com\/(?:dp\/|s\?)/,
+        page[1],
+      );
+      for (const [a, href] of html.matchAll(
+        /<a [^>]*href="(https:\/\/www\.amazon\.com\/(?:dp\/|s\?)[^"]*)"[^>]*>.*?<\/a>/gs,
+      )) {
+        const u = new URL(href.replaceAll("&amp;", "&"));
+        assert.equal(a.includes("paid link"), !!trackingId);
+        assert.equal(a.includes("sponsored"), !!trackingId);
+        assert(a.includes("nofollow") && a.includes("noopener"));
+        assert.equal(!!u.searchParams.get("tag"), !!trackingId);
+        if (trackingId)
+          assert(
+            [trackingId, ...Object.values(setupTags)].includes(
+              u.searchParams.get("tag"),
+            ),
+          );
+        assert(
+          /^\/dp\/[A-Z0-9]{10}$/.test(u.pathname) ||
+            (u.pathname === "/s" && u.searchParams.get("k")?.trim()),
+        );
+      }
+      for (const item of html.split('<div class="item"').slice(1))
+        assert(
+          item.split("</div></div>")[0].includes("www.amazon.com/"),
+          page[1],
+        );
+    }
+    const primary = picksIn(directory);
+    let topicCount = 0,
+      direct = 0,
+      totalPicks = 0;
+
     compareFile("ideas/index.html");
     assert(read("sitemap.xml").includes("https://buythesetup.com/ideas/<"));
     assert.equal(books.length, 6);
@@ -191,6 +262,20 @@ try {
         assert(directory.includes('href="' + url + "#" + id + '"'));
         assert(html.includes('id="' + id + '"') && html.includes(t.copy));
         if (t.guide !== null) assert(guides[t.guide]);
+        const section = html
+          .split('<section id="' + id + '">')[1]
+          .split("</section>")[0];
+        const picks = picksIn(section);
+        assert.equal(picks.length, t.shop.length);
+        assert.equal(primary[topicCount++], picks[0]);
+        assert(picks.length >= 2);
+        picks.forEach((href, i) => {
+          const pick = t.shop[i];
+          if (pick.ref) assert.equal(href, expected.get(pick.ref));
+          else checkDestination(href, null, pick);
+          if (href.includes("/dp/")) direct++;
+          totalPicks++;
+        });
       }
       for (const i of b.picks) {
         covers.add(i);
@@ -199,6 +284,19 @@ try {
     }
     assert.equal(covers.size, guides.length);
     const hub = read("tools/index.html");
+    assert.equal(topicCount, primary.length);
+    assert.equal(picksIn(hub).length, tools.length);
+    if (production)
+      console.log(
+        topicCount,
+        "ideas,",
+        totalPicks,
+        "picks,",
+        direct,
+        "direct;",
+        tools.length,
+        "planner cards",
+      );
     compareFile("tools/index.html");
     assert(read("sitemap.xml").includes("https://buythesetup.com/tools/<"));
     for (const [link] of tools) {
@@ -213,7 +311,14 @@ try {
       assert(
         read("sitemap.xml").includes("https://buythesetup.com" + page + "<"),
       );
-      if (hash) assert(html.includes('id="' + hash + '"'));
+      if (hash) {
+        assert(html.includes('id="' + hash + '"'));
+        assert.equal(
+          picksIn(html.split('id="' + hash + '"')[1].split("</section>")[0])
+            .length,
+          1,
+        );
+      }
       assert(html.includes('href="/tools/"'));
     }
     for (const pin of json("pins.json")) {

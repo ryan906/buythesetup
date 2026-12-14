@@ -197,8 +197,8 @@ window.findSetups = (q) => {
         `<a class="result" href="${url}" onclick="modal.close()"><img alt="" src="${data[i].img}"><span>${name}<small>Planning tool</small></span></a>`,
     );
   if (q.trim())
-    for (const [href, heading, collection, i] of ideaLinks)
-      if (matches(collection + " " + heading))
+    for (const [href, heading, collection, i, gear] of ideaLinks)
+      if (matches(collection + " " + heading + " " + gear))
         rows.push(
           `<a class="result" href="${href}" onclick="modal.close()"><img src="${data[i].img}" alt=""><span>${heading}<small>${collection} · Idea</small></span></a>`,
         );
@@ -459,7 +459,7 @@ document
 
 const ideaFilter = document.getElementById("ideaFilter");
 if (ideaFilter) {
-  const links = [...document.querySelectorAll("#ideaIndex .tool-list a")];
+  const links = [...document.querySelectorAll("#ideaIndex .idea-entry")];
   const simplify = (s) =>
     s.toLowerCase().replace(/[’']/g, "").replaceAll("-", " ");
   ideaFilter.oninput = () => {
@@ -467,7 +467,9 @@ if (ideaFilter) {
     let count = 0;
     links.forEach((a, i) => {
       a.hidden = !terms.every((t) =>
-        simplify(ideaLinks[i][1] + " " + ideaLinks[i][2]).includes(t),
+        simplify(
+          ideaLinks[i][1] + " " + ideaLinks[i][2] + " " + ideaLinks[i][4],
+        ).includes(t),
       );
       if (!a.hidden) count++;
     });
@@ -476,7 +478,7 @@ if (ideaFilter) {
       .forEach(
         (section) =>
           (section.hidden = !section.querySelector(
-            ".tool-list a:not([hidden])",
+            ".idea-entry:not([hidden])",
           )),
       );
     document.getElementById("ideaGroups").hidden = !!ideaFilter.value.trim();

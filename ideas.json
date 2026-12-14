@@ -18,55 +18,133 @@
         "collection": "Home offices",
         "heading": "A closet office that closes after work",
         "copy": "Tape the inside face of the closed doors on the desk. Measure from the back wall to that line, including the monitor plug and its cable bend. If the keyboard sticks out, try a vertical slot beside the screen. Close the doors with the equipment off and the chair tucked away.",
-        "guide": 21
+        "guide": 21,
+        "shop": [
+          {
+            "ref": "closet-office/Shallow desk"
+          },
+          {
+            "ref": "closet-office/Task light"
+          }
+        ]
       },
       {
         "collection": "Offices for real jobs",
         "heading": "A two-camera desk for remote teaching",
         "copy": "Mark a paper-sized rectangle for demonstrations beside the keyboard. Switch between a face camera and the overhead view while writing a sample problem. If the image shakes, move the camera support off the writing surface before replacing the camera.",
-        "guide": 12
+        "guide": 12,
+        "shop": [
+          {
+            "name": "Logitech C920x webcam",
+            "asin": "B085TFF7M1"
+          },
+          {
+            "ref": "overhead-phone-filming/Arkon Remarkable Creator Pro HD8RV29"
+          }
+        ]
       },
       {
         "collection": "Gaming desks",
         "heading": "One monitor for a laptop and a console",
         "copy": "Draw a port map first. Assign HDMI to the console and a second compatible input to the laptop. Switch sources twice and check where the sound comes out. A monitor with both inputs may let you skip an external switch.",
-        "guide": 18
+        "guide": 18,
+        "shop": [
+          {
+            "ref": "ps5-desk/Dell S2722QC"
+          },
+          {
+            "name": "USB-C video cable",
+            "query": "USB C to USB C video cable displayport alt mode monitor"
+          }
+        ]
       },
       {
         "collection": "Sim racing",
         "heading": "The folded rig needs a parking spot",
         "copy": "Make a rectangle the size of the folded cockpit with the wheel still attached. Carry it from the driving position to storage. Check the narrowest turn and mark where the pedal cable can stay connected without crossing a walkway.",
-        "guide": 2
+        "guide": 2,
+        "shop": [
+          {
+            "ref": "sim-racing/Racing cockpit with seat"
+          },
+          {
+            "ref": "sim-racing/Wheel and pedals set"
+          }
+        ]
       },
       {
         "collection": "Flight simulators",
         "heading": "A flight simulator on a work desk",
         "copy": "Cut a paper template for the yoke clamp. Open the desk drawer beneath it and check the clearance under the front lip. If the crossbar blocks the clamp, compare a freestanding frame with a joystick that rests on the desktop.",
-        "guide": 5
+        "guide": 5,
+        "shop": [
+          {
+            "name": "Logitech Extreme 3D Pro joystick",
+            "asin": "B00009OY9U"
+          },
+          {
+            "name": "Flight yoke with desk clamp",
+            "query": "flight simulator yoke system desk clamp PC"
+          }
+        ]
       },
       {
         "collection": "Podcast stations",
         "heading": "A podcast table with two quiet corners",
         "copy": "Record a short conversation. Have each person speak alone, then listen to the other microphone’s track. Turn the backs of directional microphones toward the other speaker and repeat the same lines before adding acoustic panels.",
-        "guide": 6
+        "guide": 6,
+        "shop": [
+          {
+            "ref": "podcast-studio/Pair of dynamic XLR microphones"
+          },
+          {
+            "ref": "podcast-studio/Two input audio interface"
+          }
+        ]
       },
       {
         "collection": "YouTube studios",
         "heading": "Overhead tutorials without a cropped page",
         "copy": "Set the phone to the video mode you will publish in. Put a ruler across the sketchbook and record yourself reaching into all four corners. Leave room for your hands as well as the paper when choosing the arm height.",
-        "guide": 12
+        "guide": 12,
+        "shop": [
+          {
+            "ref": "overhead-phone-filming/Arkon Remarkable Creator Pro HD8RV29"
+          },
+          {
+            "ref": "overhead-phone-filming/ULANZI VL49"
+          }
+        ]
       },
       {
         "collection": "Other creators",
         "heading": "A stop-motion set that survives dinner",
         "copy": "Build the scene on a tray. Mark the tripod feet and tray corners on a removable mat. Shoot a frame, clear the table, then put everything back and compare the two frames. Fix the camera position first if the background jumps.",
-        "guide": 13
+        "guide": 13,
+        "shop": [
+          {
+            "ref": "jewelry-photography-light-box/JOBY GripTight ONE GP Stand"
+          },
+          {
+            "name": "Low-sided project tray",
+            "query": "large low edge rectangular craft work tray"
+          }
+        ]
       },
       {
         "collection": "Analog workspaces",
         "heading": "A writing desk with a drying area",
         "copy": "Open your largest notebook and put a second sheet beside it for wet ink. Measure that combined width with your forearm on the desk. A shallow tray on the opposite side of your writing hand keeps pens out of the page turn.",
-        "guide": 5
+        "guide": 5,
+        "shop": [
+          {
+            "ref": "closet-office/Notebook"
+          },
+          {
+            "name": "Shallow pen tray",
+            "query": "narrow desk pen tray wood"
+          }
+        ]
       }
     ]
   },
@@ -87,67 +165,167 @@
         "collection": "Coffee bars",
         "heading": "Espresso on 30 inches of counter",
         "copy": "Trace the machine and grinder bases onto paper. Slide them along a 30-inch strip, leaving a landing spot for the portafilter. Lift the grinder lid and pull the water tank out under the wall cabinet. A fit on paper can still fail at refill time.",
-        "guide": 1
+        "guide": 1,
+        "shop": [
+          {
+            "ref": "espresso-bar/Espresso machine"
+          },
+          {
+            "ref": "espresso-bar/Burr grinder"
+          }
+        ]
       },
       {
         "collection": "Other rituals",
         "heading": "A matcha tray for one cup",
         "copy": "Start with the bowl, whisk, tea and a small sieve on a tray. Place the tray beside a sink for the first week. If the whisk touches the cabinet when you lift it, store it outside the tray and measure the shelf again.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Matcha whisk and bowl",
+            "query": "matcha bowl bamboo whisk set chasen"
+          },
+          {
+            "name": "Fine tea sieve",
+            "query": "small stainless steel matcha mesh sifter"
+          }
+        ]
       },
       {
         "collection": "Living rooms",
         "heading": "A living room that switches to movie night",
         "copy": "Mark the screen corners with removable tape. Sit in the lowest chair and check whether the coffee table cuts into the picture. Measure to the projector lens from the screen surface, especially if you plan to place it on a deep shelf.",
-        "guide": 4
+        "guide": 4,
+        "shop": [
+          {
+            "ref": "backyard-cinema/Portable projector"
+          },
+          {
+            "name": "Indoor projector screen",
+            "query": "pull down indoor wall projector screen 16 9"
+          }
+        ]
       },
       {
         "collection": "Primary bedrooms",
         "heading": "A shared bedroom for different bedtimes",
         "copy": "Put an open book where each reader holds it. At night, turn on one lamp and check the other pillow for direct glare. Try lowering the shade or moving the lamp inward before buying matching bedside tables.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Dimmable book light",
+            "query": "warm dimmable rechargeable clip on book light"
+          },
+          {
+            "name": "Directional bedside lamp",
+            "query": "adjustable gooseneck bedside reading lamp shaded"
+          }
+        ]
       },
       {
         "collection": "Dorm rooms",
         "heading": "Dorm storage you can open from the aisle",
         "copy": "Measure the gap below the lowest bed rail and the distance from the bed to the next piece of furniture. A bin can fit underneath and still be impossible to pull out. Turn it sideways or split it into two shorter boxes.",
-        "guide": 19
+        "guide": 19,
+        "shop": [
+          {
+            "ref": "dorm-storage/Sterilite 4260 storage box"
+          },
+          {
+            "ref": "dorm-storage/Zippered fabric case"
+          }
+        ]
       },
       {
         "collection": "First apartment",
         "heading": "The first evening in a new apartment",
         "copy": "Pack one tote with bedding, a towel, soap, toilet paper, a phone charger and a mug. Unpack it before you open the kitchen boxes. Write down what you actually went looking for by breakfast. That is your first shopping list.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Moving tote",
+            "query": "zippered moving bag with carrying handles"
+          },
+          {
+            "name": "Bath towel set",
+            "query": "cotton bath towel hand towel washcloth set"
+          }
+        ]
       },
       {
         "collection": "Small spaces",
         "heading": "A narrow reading nook beside a window",
         "copy": "Cut a paper footprint for the chair and a second one for your feet. Open the window and walk past with a laundry basket. Where a side table blocks the turn, try an armrest tray and keep the floor clear.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Sofa arm tray",
+            "query": "narrow wooden sofa armrest tray adjustable"
+          },
+          {
+            "name": "Compact reading chair",
+            "query": "small space reading armchair narrow upholstered"
+          }
+        ]
       },
       {
         "collection": "Guest rooms",
         "heading": "An office that becomes a guest room",
         "copy": "Open the sleeper fully before positioning the desk. Walk a suitcase from the door to the foot of the bed. Give the monitor cables a permanent route so the guest can charge a phone without unplugging the workstation.",
-        "guide": 5
+        "guide": 5,
+        "shop": [
+          {
+            "name": "Winsome Remy luggage rack",
+            "asin": "B07GQFKTCC"
+          },
+          {
+            "ref": "quiet-desk/Under desk cable tray"
+          }
+        ]
       },
       {
         "collection": "Rental garages",
         "heading": "A garage with one game at a time",
         "copy": "Mark the lounge seating first. Subtract its full depth from the room width, then center the table in the remaining strip. If players have to sidestep the sofa, test a shorter table or move seating to the end of the room.",
-        "guide": 15
+        "guide": 15,
+        "shop": [
+          {
+            "ref": "garage-ping-pong/STIGA Advantage"
+          },
+          {
+            "ref": "garage-ping-pong/STIGA Performance set"
+          }
+        ]
       },
       {
         "collection": "Vacation rentals",
         "heading": "A coffee station guests can reset",
         "copy": "Ask someone unfamiliar with the kitchen to make one cup. Count the cupboards they open. Move filters, mugs and a small instruction card together. Put a second set of supplies in a separate refill box for turnovers.",
-        "guide": 9
+        "guide": 9,
+        "shop": [
+          {
+            "ref": "pour-over/Hario V60 Ceramic"
+          },
+          {
+            "ref": "pour-over/Hario V60 paper filters"
+          }
+        ]
       },
       {
         "collection": "Everyday friction",
         "heading": "A laundry counter that stays clear",
         "copy": "Sort one normal load on the counter. Measure the biggest folded stack and compare it with the narrowest drawer. Change the fold to fit the drawer, then choose baskets that can carry a full stack without refolding it.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Stackable laundry baskets",
+            "query": "stackable rectangular laundry basket with handles"
+          },
+          {
+            "name": "Drawer dividers",
+            "query": "adjustable drawer dividers dresser clothing"
+          }
+        ]
       }
     ]
   },
@@ -164,37 +342,94 @@
         "collection": "Baby room",
         "heading": "A small nursery with a caregiver station",
         "copy": "Set aside a separate adult supply area for wipes, fresh clothes and laundry. Test the route with the room lights low. Keep the infant sleep space bare except for a fitted sheet, with supplies and cords out of reach.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Caregiver supply caddy",
+            "query": "nursery supply organizer caddy for parents handle"
+          },
+          {
+            "name": "Washable hamper liner",
+            "query": "washable drawstring free laundry hamper liner elastic"
+          }
+        ]
       },
       {
         "collection": "Baby playroom",
         "heading": "A washable corner for supervised floor play",
         "copy": "Start with one clean, clear floor area and a few intact toys labeled for the baby’s age. Check the view from floor level for cords and small pieces. Keep older siblings’ sets in a separate area and put everything away after play.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Washable play mat",
+            "query": "one piece washable baby floor play mat supervised play"
+          },
+          {
+            "name": "Toy storage for adults",
+            "query": "parent storage zippered fabric toy organizer storage bag"
+          }
+        ]
       },
       {
         "collection": "Kids’ playrooms",
         "heading": "An art corner with a quick cleanup",
         "copy": "Run one project from start to cleanup using only washable supplies labeled for the child’s age. Keep a tray for unfinished work and put adult tools away separately. Size the tray to the shelf where wet artwork will dry.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Washable art trays",
+            "query": "kids washable art activity tray raised edges"
+          },
+          {
+            "name": "Drying rack for artwork",
+            "query": "horizontal art drying rack desktop for paper"
+          }
+        ]
       },
       {
         "collection": "Kids’ bedrooms",
         "heading": "A shared bedroom with two reading spots",
         "copy": "Give each reader a different color for a book basket. Place the baskets outside the walking route and check whether both can be reached without climbing. Secure storage furniture according to its instructions before using it.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Soft book baskets",
+            "query": "low fabric book bins solid color no lid"
+          },
+          {
+            "name": "Picture book organizers",
+            "query": "soft sided floor book organizer bins"
+          }
+        ]
       },
       {
         "collection": "Older kids and teens",
         "heading": "A high-school desk that changes subjects",
         "copy": "Open a laptop and the largest textbook side by side. Mark the remaining space for a notebook. If the book covers the trackpad, try a book stand at the back and a single project tray that can move off the desk.",
-        "guide": 5
+        "guide": 5,
+        "shop": [
+          {
+            "name": "Textbook stand",
+            "query": "adjustable desktop textbook holder stand"
+          },
+          {
+            "ref": "backpack-station/Letter-size paper tray"
+          }
+        ]
       },
       {
         "collection": "Family routines",
         "heading": "A backpack station for the after-school rush",
         "copy": "Watch where the bags land for three days. Try two open baskets on the floor there, outside the door swing. Put a separate paper tray where an adult checks mail so permission slips never disappear under the bags.",
-        "guide": 20
+        "guide": 20,
+        "shop": [
+          {
+            "ref": "backpack-station/Low open baskets"
+          },
+          {
+            "ref": "backpack-station/Letter-size paper tray"
+          }
+        ]
       }
     ]
   },
@@ -215,55 +450,135 @@
         "collection": "Astronomy",
         "heading": "A telescope kit for a dark-sky trip",
         "copy": "Rehearse packing and unpacking in daylight. Lay out the tripod, optical tube, eyepiece case and observing chair in the order you need them. Pack the first item where you can reach it without unloading everything else.",
-        "guide": 7
+        "guide": 7,
+        "shop": [
+          {
+            "ref": "backyard-astronomy/Refractor telescope with tripod"
+          },
+          {
+            "ref": "backyard-astronomy/Red flashlight"
+          }
+        ]
       },
       {
         "collection": "Backyard baseball",
         "heading": "A backyard practice kit that packs down",
         "copy": "Check the complete net footprint including feet and anchors, then identify a separate storage spot for the bag. Leave the practice area clear of people and property. Use a dedicated facility if the site cannot contain missed balls.",
-        "guide": 16
+        "guide": 16,
+        "shop": [
+          {
+            "ref": "backyard-baseball/PowerNet 7×7 practice net"
+          },
+          {
+            "ref": "backyard-baseball/Tanner Tee Original"
+          }
+        ]
       },
       {
         "collection": "Other backyard sports",
         "heading": "A portable putting lane",
         "copy": "Use a strip of paper to mark a start, a target and a return path. Try the lane from each end to learn whether the floor slopes. If you need to clear the room daily, compare the rolled length with the closet opening before ordering a mat.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Putt-A-Bout putting green",
+            "asin": "B001B6CH0S"
+          },
+          {
+            "name": "Portable putting cup",
+            "query": "practice golf putting cup target indoor"
+          }
+        ]
       },
       {
         "collection": "Golf simulators",
         "heading": "A garage golf simulator with a shared bay",
         "copy": "Measure the usable room with the door mechanism and lighting in place. Draw the enclosure, projector and access routes separately. Check the manufacturer’s clearance requirements for each component before committing to a screen or testing a swing.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Simulator enclosure",
+            "query": "indoor golf simulator enclosure kit with impact screen"
+          },
+          {
+            "name": "Launch monitor",
+            "query": "indoor golf simulator launch monitor"
+          }
+        ]
       },
       {
         "collection": "Home fitness",
         "heading": "A workout corner in an upstairs apartment",
         "copy": "Map the bench open and folded. Then mark the path from the weights to the bench. A smaller mat may cover the bench feet while leaving the weights on bare flooring. Count the tiles for the full area you intend to use.",
-        "guide": 10
+        "guide": 10,
+        "shop": [
+          {
+            "ref": "small-apartment-home-gym/FLYBIRD folding flat bench"
+          },
+          {
+            "ref": "small-apartment-home-gym/24-inch rubber gym tiles"
+          }
+        ]
       },
       {
         "collection": "Backyard gatherings",
         "heading": "A movie setup that leaves a path to the house",
         "copy": "Seat one person in the lowest chair. Have another walk the route from the kitchen. If their shadow crosses the screen, shift the aisle before moving the projector. Recheck the lens distance after every move.",
-        "guide": 4
+        "guide": 4,
+        "shop": [
+          {
+            "ref": "backyard-cinema/Outdoor movie screen"
+          },
+          {
+            "ref": "backyard-cinema/Portable projector"
+          }
+        ]
       },
       {
         "collection": "Nature watching",
         "heading": "A window birding desk",
         "copy": "Spend ten minutes at the window in the morning and afternoon. Note which pane gives a clear view from a seated position. Keep binoculars and a notebook together on that side so you can identify a visitor without standing up.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "8×42 binoculars",
+            "query": "8x42 binoculars bird watching"
+          },
+          {
+            "ref": "closet-office/Notebook"
+          }
+        ]
       },
       {
         "collection": "Weekend escapes",
         "heading": "A car-camping kitchen in one tote",
         "copy": "Pack for one breakfast. Put mugs, bowls and utensils together at the top. Give used dishes a separate washable container. If you have to empty the whole tote for a spoon, divide it by meal instead of by utensil type.",
-        "guide": 17
+        "guide": 17,
+        "shop": [
+          {
+            "ref": "model-y-groceries/Folding shopping crate"
+          },
+          {
+            "name": "Collapsible wash tub",
+            "query": "collapsible wash basin camping dishes"
+          }
+        ]
       },
       {
         "collection": "Garden spaces",
         "heading": "A small herb garden you can rotate",
         "copy": "Track direct sun at the window for a full day. Group herbs with similar light needs and test a tray with empty pots. Leave space to turn each pot and remove the tray for cleaning without moving the others.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Herb pots with drainage",
+            "query": "small indoor herb planters drainage holes saucers"
+          },
+          {
+            "name": "Window ledge tray",
+            "query": "narrow waterproof windowsill plant tray"
+          }
+        ]
       }
     ]
   },
@@ -280,43 +595,105 @@
         "collection": "New Tesla",
         "heading": "Groceries in a five-seat Model Y",
         "copy": "With the car parked, set two open totes behind the rear seats and check the liftgate opening and lower storage access. Compare the vehicle build date with any molded organizer’s fit list. A removable bag is easier to share between cars.",
-        "guide": 17
+        "guide": 17,
+        "shop": [
+          {
+            "ref": "model-y-groceries/Structured grocery totes"
+          },
+          {
+            "ref": "model-y-groceries/Soft insulated tote"
+          }
+        ]
       },
       {
         "collection": "New SUV",
         "heading": "A grocery layout for a compact SUV",
         "copy": "Carry an empty box through the hatch at its narrowest point. Try opening the floor panel with the box in place. Keep one side available for long items if you regularly combine errands with sports practice.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "ref": "model-y-groceries/Folding shopping crate"
+          },
+          {
+            "ref": "model-y-groceries/Structured grocery totes"
+          }
+        ]
       },
       {
         "collection": "New truck",
         "heading": "A project kit for a pickup",
         "copy": "Sort supplies into a clean cab bag and a weather-appropriate bed container. With the tailgate down, check which handles you can actually reach. Choose tie-downs and load limits from the exact truck and container manuals.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Zipped tool tote",
+            "query": "small soft sided tool tote bag zipper"
+          },
+          {
+            "name": "Lidded storage box",
+            "query": "weather resistant latching storage tote tie down slots"
+          }
+        ]
       },
       {
         "collection": "New minivan",
         "heading": "A minivan with room for a stroller",
         "copy": "Start with all the seats you will use occupied in your plan. Fold the stroller, record its tallest point and check the lift-over height. Try loading it last so the first stop does not require taking the groceries out.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Stroller travel bag",
+            "query": "folding stroller travel storage bag with handles"
+          },
+          {
+            "ref": "model-y-groceries/Soft insulated tote"
+          }
+        ]
       },
       {
         "collection": "First car",
         "heading": "College move-in with a small car",
         "copy": "Make a floor template of the trunk opening. Pack one box with the things you need before the first elevator trip. Use soft bags for bedding, and measure the largest rigid bin against the opening before buying multiples.",
-        "guide": 19
+        "guide": 19,
+        "shop": [
+          {
+            "name": "Soft moving bags",
+            "query": "large zippered moving bags for college dorm bedding"
+          },
+          {
+            "ref": "dorm-storage/Zippered fabric case"
+          }
+        ]
       },
       {
         "collection": "Hobby-specific trunks",
         "heading": "A trunk packed for stargazing",
         "copy": "Sketch the optical tube case, tripod and chair as separate rectangles. Plan where each can be secured without other cargo resting on the optics. Keep the first light you need accessible before you open a case.",
-        "guide": 7
+        "guide": 7,
+        "shop": [
+          {
+            "ref": "backyard-astronomy/Telescope carrying case"
+          },
+          {
+            "ref": "backyard-astronomy/Red flashlight"
+          }
+        ]
       },
       {
         "collection": "Small vehicles",
         "heading": "A hatchback photo kit",
         "copy": "Start with the longest rigid piece, often the folded tripod. Compare its length with the opening and check that the hatch clears the bag. Put the small items you need for every shoot in one removable pouch.",
-        "guide": 13
+        "guide": 13,
+        "shop": [
+          {
+            "name": "Tripod case",
+            "query": "padded tripod carry case with handles"
+          },
+          {
+            "name": "Camera accessory pouch",
+            "query": "compact camera accessories organizer padded pouch"
+          }
+        ]
       }
     ]
   },
@@ -336,67 +713,167 @@
         "collection": "First guitar",
         "heading": "An electric guitar corner for late practice",
         "copy": "Check the headphone socket on the amp against the plug you already own. Put the amp where you can reach its volume control from the chair. Trace the cable route before picking a length.",
-        "guide": 8
+        "guide": 8,
+        "shop": [
+          {
+            "ref": "electric-guitar/Practice amp with headphone jack"
+          },
+          {
+            "ref": "electric-guitar/Sony MDR-7506"
+          }
+        ]
       },
       {
         "collection": "First piano",
         "heading": "An 88-key piano in a shared room",
         "copy": "Measure the wall at keyboard height, then at floor level between the baseboards. Mark where the player sits and how far the bench moves when they stand. A second person should be able to walk through with the bench in use.",
-        "guide": 14
+        "guide": 14,
+        "shop": [
+          {
+            "ref": "apartment-piano/Yamaha P-45"
+          },
+          {
+            "ref": "apartment-piano/Yamaha PKBB1"
+          }
+        ]
       },
       {
         "collection": "Other musicians",
         "heading": "An electronic drum kit in an apartment",
         "copy": "Draw the pedal and stool positions before considering rack width. Ask someone in the next room to listen while you try a pedal. Headphones change what you hear, but impact through the floor is a separate issue.",
-        "guide": 14
+        "guide": 14,
+        "shop": [
+          {
+            "name": "Compact electronic drum kit",
+            "query": "compact electronic drum kit apartment headphones output"
+          },
+          {
+            "ref": "apartment-piano/Sony MDR-7506"
+          }
+        ]
       },
       {
         "collection": "Listening",
         "heading": "A first record player with powered speakers",
         "copy": "Look at the input labels on the speakers and the output selector on the turntable. If both support line-level audio, check the cable ends before adding a receiver. Keep speakers on a separate surface if vibration reaches the stylus.",
-        "guide": 3
+        "guide": 3,
+        "shop": [
+          {
+            "ref": "vinyl-listening/Turntable with preamp"
+          },
+          {
+            "ref": "forest-office/Bookshelf speakers"
+          }
+        ]
       },
       {
         "collection": "Photography",
         "heading": "A phone studio for shiny products",
         "copy": "Photograph one item on white paper, then add a narrow black card just outside the frame. Compare the outline of the metal at the same exposure. Keep the camera position fixed to make the difference easy to see.",
-        "guide": 13
+        "guide": 13,
+        "shop": [
+          {
+            "ref": "jewelry-photography-light-box/PULUZ 12-inch light box"
+          },
+          {
+            "ref": "jewelry-photography-light-box/Black and white cards"
+          }
+        ]
       },
       {
         "collection": "Makers",
         "heading": "A sewing closet with space for fabric",
         "copy": "Feed a folded sheet across your table while the machine is off. Mark where the fabric catches on a wall or handle. A slim folding extension behind the table can solve a problem that a wider tabletop would leave unchanged.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Brother CS7000X sewing machine",
+            "asin": "B08BH5GTNC"
+          },
+          {
+            "name": "Folding sewing table",
+            "query": "folding sewing table drop leaf extension"
+          }
+        ]
       },
       {
         "collection": "Collections",
         "heading": "A trading card sorting desk",
         "copy": "Lay out one unsorted stack, one tray for duplicates and an open binder. Time a single page. Put sleeves on your dominant-hand side and check sleeve thickness against the binder pockets before buying a bulk pack.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Card sorting tray",
+            "query": "trading card sorting tray multiple compartments"
+          },
+          {
+            "name": "Pocket binder",
+            "query": "side loading trading card binder sleeved cards"
+          }
+        ]
       },
       {
         "collection": "Tabletop",
         "heading": "A puzzle table you can clear for dinner",
         "copy": "Read the finished puzzle dimensions on the box. Cut a paper rectangle that size and add space for loose pieces in separate trays. Carry the empty board through the doorway to its flat storage spot before you order it.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Puzzle board",
+            "query": "portable jigsaw puzzle board with cover flat storage"
+          },
+          {
+            "name": "Sorting trays",
+            "query": "stackable nesting puzzle piece sorting trays"
+          }
+        ]
       },
       {
         "collection": "Small sellers",
         "heading": "A shipping shelf for a small shop",
         "copy": "Pack a real order from start to finish. Mark where the open mailer, scale and label printer overlap. Weigh the sealed parcel, then save the packaging dimensions with the product photo so repeat orders are quicker.",
-        "guide": 13
+        "guide": 13,
+        "shop": [
+          {
+            "name": "Accuteck 8250 shipping scale",
+            "asin": "B00SMHWZ42"
+          },
+          {
+            "name": "Shipping label printer",
+            "query": "4x6 direct thermal shipping label printer"
+          }
+        ]
       },
       {
         "collection": "Food hobbies",
         "heading": "A pasta bench in a small kitchen",
         "copy": "Measure the counter lip and the space underneath it before buying a clamp-on roller. Lay a strip of paper where the pasta sheet will come out. If it immediately reaches the sink, turn the work area ninety degrees.",
-        "guide": null
+        "guide": null,
+        "shop": [
+          {
+            "name": "Marcato Atlas 150 pasta maker",
+            "asin": "B0009U5OSO"
+          },
+          {
+            "name": "OXO 5 lb kitchen scale",
+            "asin": "B08F93MQ1X"
+          }
+        ]
       },
       {
         "collection": "Pets",
         "heading": "A dog-walking station by the door",
         "copy": "Set aside a washable towel and a tray for wet gear outside the door swing. Try the route with a leash in one hand. Keep clean supplies in a separate closed spot out of reach of pets and young children.",
-        "guide": 20
+        "guide": 20,
+        "shop": [
+          {
+            "name": "Washable dog towel",
+            "query": "absorbent microfiber dog towel washable"
+          },
+          {
+            "ref": "backpack-station/Low-edge shoe tray"
+          }
+        ]
       }
     ]
   }
