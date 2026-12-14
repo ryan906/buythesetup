@@ -114,7 +114,7 @@ export function teamPages({ page, write, card, data, disclosure }) {
     <a class="about-photo" href="/influencers/">${people.map((p) => `<figure><img src="${img(p.portrait)}" alt="${p.portraitAlt}"><figcaption>${p.name}</figcaption></figure>`).join("")}</a></div>
     <div class="about-details">
     <section><h2>How to use a guide</h2><p>Pick <a href="/ideas/">an idea</a> and try the first step before buying anything. Use <a href="/tools/">a planning tool</a> to check your measurements. In a shopping list, select Essentials, mark what you own and set a spending limit for what’s left.</p></section>
-    ${disclosure ? `<section><h2>How we earn money</h2><p>${disclosure} We label paid shopping links. When you follow one, Amazon receives our affiliate tag and may use cookies to attribute a purchase.</p></section>` : ""}
+    ${disclosure ? `<section><h2>How we earn money</h2><p>We earn commissions from qualifying purchases through our Amazon links. We label paid shopping links. When you follow one, Amazon receives our affiliate tag and may use cookies to attribute a purchase.</p></section>` : ""}
     <section id="privacy"><h2>Privacy</h2><p>Saved setups, budget entries and checklists stay in your browser. Clear this site’s browser data to remove them. We don’t run analytics scripts. Our host, GitHub Pages, processes requests for the pages you visit.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a> &nbsp; <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon privacy notice ↗</a></p></section>
     </div>`,
   );
