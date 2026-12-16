@@ -1,3 +1,4 @@
+import { stories, editorialSchema, writeStories, highlights, scene, comparison, holiday } from "./editorial.mjs";
 import { teamPages, teamPaths, teamSearch, teamSchema } from "./team.mjs";
 import { pathOf, topicID, ideaPages } from "./ideas.mjs";
 import { fits } from "./docs/fit.mjs";
@@ -7,7 +8,7 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "15";
+const version = "16";
 const books = JSON.parse(read("ideas.json"));
 const routes = ["/ideas/", ...books.map(pathOf)];
 function garagePlans() {
@@ -164,7 +165,7 @@ function page(path, name, description, img, body) {
     image: origin + img,
     isPartOf: { "@type": "WebSite", name: "BuyTheSetup", url: origin + "/" },
   };
-  Object.assign(schema, teamSchema(path, origin));
+  Object.assign(schema, teamSchema(path, origin), editorialSchema(path, origin));
   if (path === "/tools/")
     schema.mainEntity = {
       "@type": "ItemList",
@@ -266,7 +267,7 @@ function page(path, name, description, img, body) {
     };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} | BuyTheSetup</title><meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${origin + path}"><meta property="og:url" content="${origin + path}"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin + img}"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="BuyTheSetup"><meta property="og:type" content="${path.startsWith("/setups/") ? "article" : "website"}">
+<link rel="canonical" href="${origin + path}"><meta property="og:url" content="${origin + path}"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin + img}"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="BuyTheSetup"><meta property="og:type" content="${path.startsWith("/setups/") || schema["@type"] === "Article" ? "article" : "website"}">
 <meta name="robots" content="max-image-preview:large">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site.css?v=${version}"></head><body id="top">${header}${body}
@@ -290,7 +291,8 @@ write(
 <div class="copy"><div class="kicker">Featured setup</div><h1 id="headline">The Forest<br>Office</h1>
 <p id="featureLine">${data[0].topic} · ${data[0].items.length} pieces</p><div class="actions"><a class="pill" id="explore" href="/setups/forest-office/">Shop the setup</a><button class="circle" id="featureSave" onclick="toggle(slide)" aria-label="Save featured setup"></button></div></div>
 <div class="foot"><div id="steps"></div><div class="actions"><button class="circle" id="prev" aria-label="Previous setup" onclick="feature(-1)"></button><button class="circle" id="next" aria-label="Next setup" onclick="feature(1)"></button></div></div></section>
-<main id="gallery"><div class="heading"><h2 id="title">Explore setups</h2><a class="all-ideas" href="/ideas/">Browse ${ideasIndex.length} setup ideas</a><nav id="filters" aria-label="Filter setups"></nav></div><p class="gallery-summary" id="summaryLine">${data.length} setups · ${data.reduce((n, d) => n + d.items.length, 0)} gear picks</p><div class="grid" id="cards">${[
+<main id="gallery">${highlights}<div class="heading"><h2 id="title">Explore setups</h2><a class="all-ideas" href="/ideas/">Browse ${ideasIndex.length} setup ideas</a><nav id="filters" aria-label="Filter setups"></nav></div><p class="gallery-summary" id="summaryLine">${data.length} setups · ${data.reduce((n, d) => n + d.items.length, 0)} gear picks</p><div class="grid" id="cards">${[
+      23,
       21,
       22,
       15,
@@ -314,7 +316,7 @@ write(
       7,
       8,
       0,
-      ...data.slice(23).map((_, i) => i + 23),
+      ...data.slice(24).map((_, i) => i + 24),
     ]
       .map(card)
       .join(
@@ -391,12 +393,14 @@ data.forEach((d, i) => {
   </section>`
         : "";
   const book = books.find((b) => b.picks.includes(i));
-  const companion = { 3: tools[2], 4: tools[1] }[i];
+  const companion = d.url === scene
+    ? [comparison, "SpinDuo 2 vs. SpinPlay", "Read Travis’s comparison and see why he recommends this bundle →"]
+    : { 3: tools[2], 4: tools[1] }[i];
   const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
  <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" ${d.imageSize ? `width="${d.imageSize[0]}" height="${d.imageSize[1]}"` : ""} alt="${esc(d.caption)}" fetchpriority="high"><div id="pins"></div></div>
  <div class="caption"><span>Concept · Select a marker or <a href="#shop" onclick="revealGear()">see all ${d.items.length} items</a></span>${savePin(d.slug)}</div>
  <div class="intro"><div class="role"><a href="/#${d.cat}">${d.cat}</a> / ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
- ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${deskLink}${extra}${measure}${fitBlock(d)}${d.question ? `<section class="answer"><h2>${d.question}</h2><p>${d.answer}</p>${d.slug === "garage-ping-pong" ? garagePlans() : ""}</section>` : ""}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]}</a></p>${(d.sources || []).map(([name, url]) => `<p><a class="buy" href="${esc(url)}">${name}</a></p>`).join("")}</details>
+ ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${d.url === scene ? `<a class="cross" href="${holiday}">Our 2026 holiday gift guide →</a>` : ""}${deskLink}${extra}${measure}${fitBlock(d)}${d.question ? `<section class="answer"><h2>${d.question}</h2><p>${d.answer}</p>${d.slug === "garage-ping-pong" ? garagePlans() : ""}</section>` : ""}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]}</a></p>${(d.sources || []).map(([name, url]) => `<p><a class="buy" href="${esc(url)}">${name}</a></p>`).join("")}</details>
  <details><summary>Where to save</summary><p>${d.tip}</p></details>${book ? `<a class="cross book-link" href="${pathOf(book)}">More ideas for ${book.name.toLowerCase()}</a>` : ""}</section>
  <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
  <div class="remaining"><label><input id="hideOwned" type="checkbox"> Hide items I own</label><span id="leftCount" aria-live="polite"></span></div>
@@ -450,9 +454,11 @@ write(
       .replace("RELATED", [0, 5, 2].map(card).join("")),
   ),
 );
+for (const story of stories) fs.mkdirSync("docs" + story.url, { recursive: true });
+writeStories({ page, write, inventory, shoppingItem, disclosure, esc });
 for (const route of teamPaths)
   fs.mkdirSync("docs" + route, { recursive: true });
-teamPages({ page, write, card, data, disclosure, quickShop });
+teamPages({ page, write, card, data, disclosure, quickShop, comparison });
 for (const route of routes) fs.mkdirSync("docs" + route, { recursive: true });
 ideaPages({ books, data, page, card, write, disclosure });
 for (const route of ["/tools/", tools[1][0], tools[2][0]])
@@ -473,6 +479,8 @@ write(
   "catalog.js",
   "const disclosure=" +
     JSON.stringify(disclosure) +
+    ",storyLinks=" +
+    JSON.stringify(stories.map(s => [s.url,s.heading,s.keywords,s.img])) +
     ",teamLinks=" +
     JSON.stringify(teamSearch) +
     ",ideaLinks=" +
@@ -515,15 +523,18 @@ write(
       "/tools/",
       ...routes,
       ...teamPaths,
+      ...stories.map(s => s.url),
       ...tools.slice(0, 3).map((t) => t[0]),
       ...data.map((d) => d.url),
     ]
       .map((p) => {
-        const guide = data.find((d) => d.url === p);
+        const guide = data.find((d) => d.url === p) || stories.find(s => s.url === p);
         const image = guide
           ? `<image:image><image:loc>${origin + guide.img}</image:loc></image:image>`
           : "";
-        return `<url><loc>${origin + p}</loc>${image}</url>`;
+        const modified = [scene, comparison, holiday, "/", "/ideas/", "/ideas/music-and-hobbies/", "/influencers/travis/", "/turntable-speaker-setup/", "/setups/vinyl-listening/"].includes(p)
+          ? "<lastmod>2026-12-16</lastmod>" : "";
+        return `<url><loc>${origin + p}</loc>${modified}${image}</url>`;
       })
       .join("") +
     "</urlset>",

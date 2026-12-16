@@ -27,7 +27,7 @@ const cats = [
     ...data.map((d) => d.cat),
   ]),
 ];
-const planner = document.querySelector("#deskTool, .tool-page, .team-page");
+const planner = document.querySelector("#deskTool, .tool-page, .team-page, .story-page");
 const story = document.querySelector("#story");
 const plus = icon("M5 12H19M12 5V19");
 function pin(i, j, x, y) {
@@ -209,6 +209,12 @@ window.findSetups = (q) => {
           `<a class="result" href="${path}"><img src="${image}" alt=""><span>${name}<small>${focus}</small></span></a>`,
         );
     }
+  if (q.trim())
+    for (const [path, name, keywords, image] of storyLinks)
+      if (matches(name + " " + keywords))
+        rows.unshift(
+          `<a class="result" href="${path}"><img src="${image}" alt=""><span>${name}<small>Buying guide</small></span></a>`,
+        );
   rows.unshift(...toolResults);
   results.innerHTML =
     rows.join("") || "<p>No matches. Try coffee, tripod or dumbbells.</p>";
@@ -229,7 +235,7 @@ function filterBy(x) {
     )
     .join("");
   let visible = 0;
-  document.querySelectorAll("article").forEach((el) => {
+  document.querySelectorAll("article[data-idx]").forEach((el) => {
     let i = +el.dataset.idx;
     el.hidden = !(
       x === "All" ||
@@ -239,7 +245,7 @@ function filterBy(x) {
     if (!el.hidden) visible++;
   });
   document.querySelector("#empty").hidden = !!visible;
-  const total = [...document.querySelectorAll("article:not([hidden])")].reduce(
+  const total = [...document.querySelectorAll("article[data-idx]:not([hidden])")].reduce(
     (sum, el) => sum + data[+el.dataset.idx].items.length,
     0,
   );
@@ -264,7 +270,7 @@ function sync() {
     "<span>Saved" +
     (favorites.length ? " (" + favorites.length + ")" : "") +
     "</span>";
-  document.querySelectorAll("article").forEach((el) => {
+  document.querySelectorAll("article[data-idx]").forEach((el) => {
     let i = +el.dataset.idx,
       b = el.querySelector(".save"),
       on = favorites.includes(i);

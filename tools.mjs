@@ -241,6 +241,7 @@ ${content}
     ${gear(3, 1, "A receiver with both line and phono inputs. Check cartridge compatibility before choosing the phono input.", 'data-part="receiver" hidden')}
     ${gear(3, 2, "Passive speakers need a compatible amplifier and speaker wire.", 'data-part="passive" hidden')}
     ${gear(3, 5, "Measure both runs from the amplifier to the speakers, allowing for the cable route along the walls.", 'data-part="passive" hidden')}
+    <a class="cross" href="/setups/andover-spinduo-2/">See the complete SpinDuo 2 bundle</a>
     <a class="cross" href="${data[3].url}">Plan the full vinyl listening corner</a></section>
     </div>`,
     [3, 0, 6],

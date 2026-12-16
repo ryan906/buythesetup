@@ -328,9 +328,9 @@
     "caption": "A first record player, with room to grow.",
     "keywords": "record player stereo speakers music",
     "related": [
+      23,
       8,
-      9,
-      0
+      9
     ],
     "reference": [
       "Turntable connections (PDF)",
@@ -1912,6 +1912,71 @@
         ],
         "publisher": "https://fieldandstream.com/1871-club",
         "note": "Choose the 1871 Club Print plan for four journals a year. Check the first shipping date and enter the annual cost in your budget. The free plan doesn’t include the magazine."
+      }
+    ]
+  },
+  {
+    "slug": "andover-spinduo-2",
+    "url": "/setups/andover-spinduo-2/",
+    "name": "The SpinDuo 2",
+    "cat": "Audio",
+    "topic": "Compact record player setup",
+    "searchTitle": "Andover SpinDuo 2 setup and shelf dimensions",
+    "img": "/images/andover-spinduo-2.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "caption": "Black SpinDuo 2 with a clear lid above a fabric-covered speaker, an LP jacket to the left and a record brush to the right on walnut.",
+    "n": "One bundle, one spot on the sideboard. Andover pairs the SpinDeck 2 turntable with the SpinBase 2 powered speaker underneath. Add a favorite record and leave the rest of the surface clear for the jacket.",
+    "question": "Will the SpinDuo 2 fit on a 14-inch-deep shelf?",
+    "answer": "The base is 13½ inches deep and 18 inches wide. That leaves just half an inch behind it on a 14-inch shelf. Try an open-backed table or a deeper cabinet so the plugs have room. The stack is about 8 inches tall with the lid down. Check that the lid can swing open, too.",
+    "plan": "Mark an 18 × 13½ inch rectangle on a level surface. Leave both sides of the speaker clear and plan for two power connections. Follow the SpinDeck 2 instructions to set up the tonearm. For one simple signal path, set the deck to PHONO, connect its RCA leads to the base’s PHONO input and select that input. The base handles phono amplification.",
+    "tip": "Skip the receiver, speaker stands and extra preamp. The bundle includes signal cables and a remote. If you already own a good turntable, compare the cost of a powered speaker alone before buying the whole system.",
+    "reference": [
+      "Andover’s SpinDuo dimensions and included gear",
+      "https://www.andoveraudio.com/products/spinduo-record-player-system"
+    ],
+    "sources": [
+      [
+        "Andover’s connection guide",
+        "https://www.andoveraudio.com/pages/andover-audio-customer-support"
+      ],
+      [
+        "Check your PHONO or LINE setting",
+        "/turntable-speaker-setup/"
+      ]
+    ],
+    "related": [
+      3,
+      9,
+      14
+    ],
+    "keywords": "Andover Spin Duo 2 SpinDuo 2 SpinPlay SpinBase 2 SpinDeck 2 Travis turntable vinyl compact all in one stereo record player with speakers holiday gift",
+    "items": [
+      {
+        "key": "SpinDuo 2 bundle",
+        "name": "Andover SpinDuo 2 record player system (black)",
+        "role": "Complete system · one bundle",
+        "core": true,
+        "pos": [
+          55,
+          60
+        ],
+        "query": "Andover SpinDuo 2 Record Player Music System Black SpinBase 2 SpinDeck 2",
+        "note": "This single listing includes both the SpinDeck 2 and SpinBase 2. It plays 33⅓ and 45 rpm records and returns the arm when the side ends. No separate speakers needed."
+      },
+      {
+        "key": "Record brush",
+        "name": "Audio-Technica AT6011a record brush",
+        "role": "Optional · record care",
+        "core": false,
+        "pos": [
+          84,
+          82
+        ],
+        "query": "Audio-Technica AT6011a record brush",
+        "note": "Keep a dry brush by the sleeves for loose dust. If you already have one, put the money toward your next LP."
       }
     ]
   }

@@ -59,9 +59,11 @@ const designs = [
   ["A place for", "every bag", "Measure a no-drill school drop zone", 47],
   ["A desk behind", "closed doors", "Check the depth of a closet office", 50],
   ["The Porcelain", "Throne Room", "Will a TOTO S7A fit your toilet?", 88],
+  ["Andover", "SpinDuo 2", "A complete vinyl setup in one bundle", 49],
 ];
 (async () => {
   for (const [i, pin] of pins.entries()) {
+    if (process.argv[2] && pin.slug !== process.argv[2]) continue;
     let d = guides.find((d) => d.slug === pin.slug),
       [a, b, sub, pos, source = 0] = designs[i];
     const font = Math.min(122, Math.floor(1420 / Math.max(a.length, b.length)));

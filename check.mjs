@@ -113,6 +113,7 @@ try {
     "tools.mjs",
     "ideas.mjs",
     "team.mjs",
+    "editorial.mjs",
     "ideas.json",
   ])
     copyFileSync(f, join(folder, f));
@@ -210,6 +211,35 @@ try {
         checkDestination(links[j], key, t);
         expected.set(key, links[j]);
       });
+    }
+    const comparison = "/reviews/andover-spinduo-2-vs-spinplay/";
+    const holiday = "/holiday-gift-guide-2026/";
+    const scene = "/setups/andover-spinduo-2/";
+    for (const [path, count] of [[holiday, 11], [comparison, 2]]) {
+      const file = path.slice(1) + "index.html";
+      compareFile(file);
+      const html = read(file);
+      const meta = JSON.parse(html.split('application/ld+json">')[1].split("</script>")[0]);
+      assert.equal(meta["@type"], "Article");
+      assert.equal(meta.url, "https://buythesetup.com" + path);
+      assert.equal(meta.author.name, path === comparison ? "Travis" : "BuyTheSetup");
+      assert(read("sitemap.xml").includes("<loc>" + meta.url + "</loc>"));
+      assert(read("sitemap.xml").includes("<image:loc>" + meta.image + "</image:loc>"));
+      assert(readFileSync("docs" + new URL(meta.image).pathname).length > 5000);
+      assert(homepage.includes('href="' + path + '"'));
+      assert(html.includes('href="' + scene + '"'));
+      assert(html.includes('href="' + (path === holiday ? comparison : holiday) + '"'));
+      const links = picksIn(html);
+      assert.equal(new Set(links).size, count);
+      assert(links.every(href => href.includes("/dp/")));
+      assert.equal(links[0], expected.get("andover-spinduo-2/SpinDuo 2 bundle"));
+      assert.equal(html.includes("As an Amazon Associate"), !!trackingId);
+      if (path === holiday) {
+        assert.equal(links.length, 11);
+        assert.equal(meta.mainEntity.itemListElement.length, 11);
+        for (const gift of meta.mainEntity.itemListElement)
+          assert(html.includes('id="' + gift.url.split("#")[1] + '"'));
+      }
     }
     for (const page of [
       ...read("sitemap.xml").matchAll(

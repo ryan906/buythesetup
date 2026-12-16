@@ -722,6 +722,7 @@
     "intro": "Choose equipment that lets you start a session quickly. Try these layouts for music practice, small projects and selling what you make.",
     "picks": [
       14,
+      23,
       8,
       3,
       13
@@ -776,6 +777,9 @@
         "copy": "Look at the input labels on the speakers and the output selector on the turntable. If both support line-level audio, check the cable ends before adding a receiver. Keep speakers on a separate surface if vibration reaches the stylus.",
         "guide": 3,
         "shop": [
+          {
+            "ref": "andover-spinduo-2/SpinDuo 2 bundle"
+          },
           {
             "ref": "vinyl-listening/Turntable with preamp"
           },
