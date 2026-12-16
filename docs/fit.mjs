@@ -89,6 +89,14 @@ export const fits = {
             : ""),
     note: "Check the stand, plug depth and bench separately.",
   },
+  "compact-piano-studio": {
+    title: "Will the Arius fit against your wall?",
+    intro: "Measure the usable width and depth for the cabinet. The YDP-S55 needs 53¼ inches across and just over 15 inches of depth with brackets.",
+    fields: [["Clear width (in)", 60], ["Cabinet space (in)", 17]],
+    calculate: ([width, depth]) =>
+      "Width · " + margin(width - 53.25) + " / Depth · " + margin(depth - 15.04),
+    note: "Leave additional space for plugs, the bench and the person playing.",
+  },
   "garage-ping-pong": {
     title: "Ping-pong room size calculator",
     intro:

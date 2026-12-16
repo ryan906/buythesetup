@@ -1187,20 +1187,20 @@
   {
     "slug": "apartment-piano",
     "cat": "Music",
-    "name": "The Quiet Piano",
-    "topic": "88-key apartment piano setup",
-    "searchTitle": "How Much Space Does an 88-Key Piano Need? Yamaha P-45",
+    "name": "The Starter Piano Corner",
+    "topic": "A first piano for a small space",
+    "searchTitle": "A First Piano for Small Spaces | Yamaha P-45 Setup",
     "caption": "Black digital piano, padded bench, headphones and a sustain pedal in a sunny apartment.",
-    "n": "A Yamaha P-45 is about 52.2 inches wide and 11.6 inches deep. A 48-inch alcove is too narrow. A 60-inch wall leaves about 3.9 inches on either side if you center the keyboard.",
+    "n": "For a first piano in a shared room, we’d choose the Yamaha P-45. Its 88 weighted keys let you work on touch from the first lesson. The keyboard lifts off the stand when you need the space back. A 60-inch wall leaves about 3.9 inches on each side.",
     "plan": "Tape the keyboard outline at playing height. Measure again at the baseboards for the stand. Set a chair where you expect to sit and ask someone to pass behind it. Mark the back of the chair while you stand up. That mark gives you a better depth estimate than the keyboard alone.",
     "tip": "Start with the supplied footswitch if your bundle includes it. A different pedal makes sense once you know what your teacher wants you to practice. Try your existing wired headphones first.",
-    "question": "Will headphones make practice silent?",
-    "answer": "They let you listen without using the piano speakers. The keys and pedal still make mechanical noise. Ask someone in the next room to listen to a short scale with the headphones connected before choosing a permanent wall.",
-    "keywords": "keyboard beginner digital piano P45 Yamaha foot pedal weighted keys stand headphones",
+    "question": "When would I move up to a console?",
+    "answer": "Stay with the P-45 if you carry the keyboard between rooms or mostly practice with headphones. Its two 6-watt amplifiers are a sensible starting point at home. If repeated notes, half-pedaling and playing out loud matter more, try the Arius YDP-S55. Its three fixed pedals and heavier cabinet suit a permanent spot.",
+    "keywords": "keyboard beginner digital piano P45 Yamaha foot pedal weighted keys stand headphones first piano starter lessons small space upgrade Arius YDP-S55",
     "related": [
+      24,
       8,
-      3,
-      5
+      23
     ],
     "reference": [
       "Yamaha P-45 specifications",
@@ -1918,17 +1918,17 @@
   {
     "slug": "andover-spinduo-2",
     "url": "/setups/andover-spinduo-2/",
-    "name": "The SpinDuo 2",
+    "name": "The Compact Vinyl Room",
     "cat": "Audio",
-    "topic": "Compact record player setup",
-    "searchTitle": "Andover SpinDuo 2 setup and shelf dimensions",
+    "topic": "One-shelf record player setup",
+    "searchTitle": "Compact Vinyl Room | A Record Player Setup for Small Spaces",
     "img": "/images/andover-spinduo-2.webp",
     "imageSize": [
       1536,
       1024
     ],
     "caption": "Black SpinDuo 2 with a clear lid above a fabric-covered speaker, an LP jacket to the left and a record brush to the right on walnut.",
-    "n": "One bundle, one spot on the sideboard. Andover pairs the SpinDeck 2 turntable with the SpinBase 2 powered speaker underneath. Add a favorite record and leave the rest of the surface clear for the jacket.",
+    "n": "Leave room on the sideboard for a record jacket and keep the LPs within arm’s reach below. Our pick is the Andover SpinDuo 2. The turntable sits on the powered speaker, so the whole system fits in one spot. The only extra we’d keep nearby is a record brush.",
     "question": "Will the SpinDuo 2 fit on a 14-inch-deep shelf?",
     "answer": "The base is 13½ inches deep and 18 inches wide. That leaves just half an inch behind it on a 14-inch shelf. Try an open-backed table or a deeper cabinet so the plugs have room. The stack is about 8 inches tall with the lid down. Check that the lid can swing open, too.",
     "plan": "Mark an 18 × 13½ inch rectangle on a level surface. Leave both sides of the speaker clear and plan for two power connections. Follow the SpinDeck 2 instructions to set up the tonearm. For one simple signal path, set the deck to PHONO, connect its RCA leads to the base’s PHONO input and select that input. The base handles phono amplification.",
@@ -1977,6 +1977,83 @@
         ],
         "query": "Audio-Technica AT6011a record brush",
         "note": "Keep a dry brush by the sleeves for loose dust. If you already have one, put the money toward your next LP."
+      }
+    ]
+  },
+  {
+    "slug": "compact-piano-studio",
+    "url": "/setups/compact-piano-studio/",
+    "name": "The Compact Piano Studio",
+    "cat": "Music",
+    "topic": "An upgrade for experienced players",
+    "searchTitle": "Compact Piano Upgrade | Yamaha Arius YDP-S55 vs. P-45",
+    "caption": "Slim black digital console with three pedals and open sheet music, an adjustable bench and wired headphones by a window.",
+    "img": "/images/compact-piano-studio.webp",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "n": "For a pianist ready to leave the instrument set up between practices, we’d choose the Yamaha Arius YDP-S55. You get 88 weighted keys, three fixed pedals and a lid that folds down when the room goes back to being a living room.",
+    "question": "Will the upgrade feel different through headphones?",
+    "answer": "Yes. The extra amplifier power matters when you use the speakers. With headphones on, listen to the CFX piano sound and try a fast passage with repeated notes. The GH3 action uses three sensors to catch a restrike before the key comes all the way back up. Try easing off the damper pedal slowly, too. The built-in pedal supports half-pedaling.",
+    "plan": "Mark 53¼ inches across the wall and just over 15 inches out from it for the cabinet with the anti-fall brackets installed. Allow room for the power lead, baseboard and bench. With the cover open, the piano is about 38½ inches high. Check the clearance below any shelf, including the height of your music.",
+    "tip": "Keep a bench that already gives you a comfortable playing height. If your main goal is half-pedaling on a P-45, try a compatible FC3A pedal first. If you mainly play with headphones, audition the action before paying for more speaker power.",
+    "reference": [
+      "Yamaha Arius YDP-S55 specifications",
+      "https://usa.yamaha.com/musical-instruments/pianos/products/arius/ydp-s55/specs.html"
+    ],
+    "sources": [
+      [
+        "Yamaha P-45 specifications",
+        "https://usa.yamaha.com/musical-instruments/pianos/products/p-series/p-45/specs.html"
+      ],
+      [
+        "Yamaha’s Arius owner’s manual",
+        "https://usa.yamaha.com/files/download/other_assets/6/1538796/ydp165_en_om_single_b0.pdf"
+      ]
+    ],
+    "related": [
+      14,
+      23,
+      8
+    ],
+    "keywords": "Yamaha Arius Aria YDP S55 YDP-S55 YDPS55B 88 keys console digital piano upgrade advanced pianist apartment small space GH3 20 watts three pedals",
+    "items": [
+      {
+        "key": "Yamaha YDP-S55B",
+        "name": "Yamaha Arius YDP-S55 in black",
+        "role": "Slim console with three pedals",
+        "core": true,
+        "pos": [
+          52,
+          34
+        ],
+        "note": "Look for YDP-S55B. Its cabinet and pedal assembly take the place of a separate stand and footswitch. Keep the anti-fall brackets in your floor plan.",
+        "query": "Yamaha YDPS55B Arius slim digital piano black"
+      },
+      {
+        "key": "SONGMICS ULPB57H",
+        "name": "SONGMICS adjustable piano bench",
+        "role": "Adjustable seat",
+        "core": true,
+        "pos": [
+          15,
+          73
+        ],
+        "note": "Check whether your piano package already includes a bench. This one adjusts in height and has space under the seat for sheet music.",
+        "query": "SONGMICS ULPB57H black adjustable piano bench"
+      },
+      {
+        "key": "Sony MDR-7506",
+        "name": "Sony MDR-7506 wired headphones",
+        "role": "Optional · evening practice",
+        "core": false,
+        "pos": [
+          29,
+          63
+        ],
+        "note": "Use the ¼-inch adapter. The Arius has two headphone sockets so a teacher or duet partner can listen along.",
+        "query": "Sony MDR-7506 headphones"
       }
     ]
   }

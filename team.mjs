@@ -94,7 +94,7 @@ function photos(p) {
   <figure><img width="1536" height="1024" src="${img(p.scene)}${p.sceneVersion ? "?v=" + p.sceneVersion : ""}" alt="${p.sceneAlt}"><figcaption>${p.sceneCredit}</figcaption></figure>
   </div>`;
 }
-export function teamPages({ page, write, card, data, disclosure, quickShop, comparison }) {
+export function teamPages({ page, write, card, data, disclosure, quickShop, comparison, brushReview }) {
   const put = (route, title, desc, cover, body) =>
     write(
       route.slice(1) + "index.html",
@@ -141,7 +141,7 @@ export function teamPages({ page, write, card, data, disclosure, quickShop, comp
     ${photos(p)}
     <div class="bio-row"><div class="bio"><h2>About ${p.name}</h2><p>${p.bio}</p><p>${p.angle}</p></div>
     <aside><h2>${p.exercise}</h2><p>${p.action}</p><a class="team-link" href="${data[p.picks[0]].url}${p.name === "Jon" ? "#shop" : ""}">${data[p.picks[0]].topic} <span>→</span></a></aside></div>
-${p.name === "Travis" ? `<a class="companion" href="${comparison}"><strong>Travis’s record player pick</strong><span>Andover SpinDuo 2 vs. SpinPlay →</span></a>` : ""}
+${p.name === "Travis" ? `<a class="companion" href="${comparison}"><strong>Travis’s record player pick</strong><span>Andover SpinDuo 2 vs. SpinPlay →</span></a>` : `<a class="companion" href="${brushReview}"><strong>Jon’s holiday gift pick</strong><span>Read his Wet Brush Original Detangler review →</span></a>`}
     <h2>${p.relatedTitle}</h2><div class="grid more">${p.picks.map(card).join("")}</div>`,
     );
   }

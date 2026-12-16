@@ -1,4 +1,4 @@
-import { stories, editorialSchema, writeStories, highlights, scene, comparison, holiday } from "./editorial.mjs";
+import { stories, editorialSchema, writeStories, highlights, scene, comparison, holiday, brushReview } from "./editorial.mjs";
 import { teamPages, teamPaths, teamSearch, teamSchema } from "./team.mjs";
 import { pathOf, topicID, ideaPages } from "./ideas.mjs";
 import { fits } from "./docs/fit.mjs";
@@ -8,7 +8,7 @@ const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, s) => fs.writeFileSync("docs/" + p, s);
 const data = JSON.parse(read("setups.json")),
   { trackingId, setupTags = {}, products } = JSON.parse(read("amazon.json"));
-const version = "16";
+const version = "17";
 const books = JSON.parse(read("ideas.json"));
 const routes = ["/ideas/", ...books.map(pathOf)];
 function garagePlans() {
@@ -95,6 +95,7 @@ function shoppingItem({ name, asin, query, publisher }, tag = trackingId) {
   return {
     name,
     href: url.href,
+    photoLink: image => `<a class="photo-link" ${attrs}>${image}<span>${action} ↗</span></a>`,
     link: `<a class="buy" ${attrs}>${action}</a>`,
     compact: `<a class="shop-pick" ${attrs}><span>${esc(name)}</span><small>${action} ↗</small></a>`,
   };
@@ -293,10 +294,11 @@ write(
 <div class="foot"><div id="steps"></div><div class="actions"><button class="circle" id="prev" aria-label="Previous setup" onclick="feature(-1)"></button><button class="circle" id="next" aria-label="Next setup" onclick="feature(1)"></button></div></div></section>
 <main id="gallery">${highlights}<div class="heading"><h2 id="title">Explore setups</h2><a class="all-ideas" href="/ideas/">Browse ${ideasIndex.length} setup ideas</a><nav id="filters" aria-label="Filter setups"></nav></div><p class="gallery-summary" id="summaryLine">${data.length} setups · ${data.reduce((n, d) => n + d.items.length, 0)} gear picks</p><div class="grid" id="cards">${[
       23,
+      24,
+      14,
       21,
       22,
       15,
-      14,
       1,
       18,
       17,
@@ -316,7 +318,7 @@ write(
       7,
       8,
       0,
-      ...data.slice(24).map((_, i) => i + 24),
+      ...data.slice(25).map((_, i) => i + 25),
     ]
       .map(card)
       .join(
@@ -396,11 +398,32 @@ data.forEach((d, i) => {
   const companion = d.url === scene
     ? [comparison, "SpinDuo 2 vs. SpinPlay", "Read Travis’s comparison and see why he recommends this bundle →"]
     : { 3: tools[2], 4: tools[1] }[i];
+  const pianoGuide = [14, 24].includes(i)
+    ? `<section class="piano-compare">
+        <h2>Yamaha P-45 vs. Arius YDP-S55</h2>
+        <table><caption>Two ways to fit 88 keys into a small room</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">P-45</th><th scope="col">YDP-S55</th></tr></thead>
+        <tbody>${[
+          ["Best fit", "First lessons, shared space", "Regular practice, permanent spot"],
+          ["Width", "52.2 in", "53¼ in"],
+          ["Depth", "11.6 in keyboard only", "15.04 in including anti-fall brackets"],
+          ["Amplifiers", "2 × 6 W (12 W total)", "2 × 20 W (40 W total)"],
+          ["Speakers", "Two 12 cm", "Two 12 cm"],
+          ["Weighted action", "GHS", "GH3"],
+          ["Max. polyphony", "64 notes", "192 notes"],
+          ["Pedals", "One footswitch", "Three fixed pedals"],
+          ["Headphone jacks", "One", "Two"],
+        ].map(([k,a,b]) => `<tr><th scope="row">${k}</th><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table>
+        <p>Both use a pair of 12 cm speakers. The Arius has more amplifier power in reserve for loud passages. Wattage alone can’t tell you how loud a piano will sound. With headphones on, try the same quiet, repeated notes on both keyboards and listen to how smoothly you can play them.</p>
+        <small>Yamaha specifications · <a href="${data[14].reference[1]}">P-45</a> · <a href="${data[24].reference[1]}">YDP-S55</a></small>
+        <a class="companion" href="${data[i===14?24:14].url}">${i===14 ? "Explore the upgrade in the Compact Piano Studio" : "See the P-45 in the Starter Piano Corner"} →</a>
+      </section>`
+    : "";
   const body = `<main id="story" data-i="${i}"><div class="bar"><a href="/#gallery">← All setups</a><button onclick="shareGuide(this)">Share ↗</button><button id="saveBtn" onclick="toggle(${i})">Save setup</button></div>
  <div class="spread"><section class="editorial"><div class="visual"><img src="${d.img}" ${d.imageSize ? `width="${d.imageSize[0]}" height="${d.imageSize[1]}"` : ""} alt="${esc(d.caption)}" fetchpriority="high"><div id="pins"></div></div>
  <div class="caption"><span>Concept · Select a marker or <a href="#shop" onclick="revealGear()">see all ${d.items.length} items</a></span>${savePin(d.slug)}</div>
  <div class="intro"><div class="role"><a href="/#${d.cat}">${d.cat}</a> / ${d.topic}</div><h1>${d.name}</h1><p>${d.n}</p><a class="jump" href="#shop">Shop the setup ↓</a></div>
- ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${d.url === scene ? `<a class="cross" href="${holiday}">Our 2026 holiday gift guide →</a>` : ""}${deskLink}${extra}${measure}${fitBlock(d)}${d.question ? `<section class="answer"><h2>${d.question}</h2><p>${d.answer}</p>${d.slug === "garage-ping-pong" ? garagePlans() : ""}</section>` : ""}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]}</a></p>${(d.sources || []).map(([name, url]) => `<p><a class="buy" href="${esc(url)}">${name}</a></p>`).join("")}</details>
+ ${companion ? `<a class="companion" href="${companion[0]}"><strong>${companion[1]}</strong><span>${companion[2]}</span></a>` : ""}${d.url === scene ? `<a class="cross" href="${holiday}">Our 2026 holiday gift guide →</a>` : ""}${deskLink}${extra}${measure}${fitBlock(d)}${pianoGuide}${d.question ? `<section class="answer"><h2>${d.question}</h2><p>${d.answer}</p>${d.slug === "garage-ping-pong" ? garagePlans() : ""}</section>` : ""}<details><summary>Plan the space</summary><p>${d.plan}</p><p><a class="buy" href="${d.reference[1]}" target="_blank" rel="noopener">${d.reference[0]}</a></p>${(d.sources || []).map(([name, url]) => `<p><a class="buy" href="${esc(url)}">${name}</a></p>`).join("")}</details>
  <details><summary>Where to save</summary><p>${d.tip}</p></details>${book ? `<a class="cross book-link" href="${pathOf(book)}">More ideas for ${book.name.toLowerCase()}</a>` : ""}</section>
  <section class="check" id="shop"><h2>Shop the setup</h2><div class="tabset"><button id="everything" aria-pressed="true" onclick="scopeList(false)">All items (${d.items.length})</button><button id="essential" aria-pressed="false" onclick="scopeList(true)">Essentials (${d.items.filter((x) => x.core).length})</button></div>
  <div class="remaining"><label><input id="hideOwned" type="checkbox"> Hide items I own</label><span id="leftCount" aria-live="polite"></span></div>
@@ -458,7 +481,7 @@ for (const story of stories) fs.mkdirSync("docs" + story.url, { recursive: true 
 writeStories({ page, write, inventory, shoppingItem, disclosure, esc });
 for (const route of teamPaths)
   fs.mkdirSync("docs" + route, { recursive: true });
-teamPages({ page, write, card, data, disclosure, quickShop, comparison });
+teamPages({ page, write, card, data, disclosure, quickShop, comparison, brushReview });
 for (const route of routes) fs.mkdirSync("docs" + route, { recursive: true });
 ideaPages({ books, data, page, card, write, disclosure });
 for (const route of ["/tools/", tools[1][0], tools[2][0]])
@@ -530,9 +553,9 @@ write(
       .map((p) => {
         const guide = data.find((d) => d.url === p) || stories.find(s => s.url === p);
         const image = guide
-          ? `<image:image><image:loc>${origin + guide.img}</image:loc></image:image>`
+          ? (guide.images || [guide.img]).map(img => `<image:image><image:loc>${origin + img}</image:loc></image:image>`).join("")
           : "";
-        const modified = [scene, comparison, holiday, "/", "/ideas/", "/ideas/music-and-hobbies/", "/influencers/travis/", "/turntable-speaker-setup/", "/setups/vinyl-listening/"].includes(p)
+        const modified = [scene, comparison, holiday, brushReview, data[14].url, data[24].url, "/tools/", "/influencers/jon/", "/", "/ideas/", "/ideas/music-and-hobbies/", "/influencers/travis/", "/turntable-speaker-setup/", "/setups/vinyl-listening/"].includes(p)
           ? "<lastmod>2026-12-16</lastmod>" : "";
         return `<url><loc>${origin + p}</loc>${modified}${image}</url>`;
       })

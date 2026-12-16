@@ -50,7 +50,7 @@ const designs = [
     4,
   ],
   ["PHONO", "or LINE?", "Connect a turntable to your speakers", 43, 3],
-  ["88 keys in", "a small room", "Measure an apartment piano setup", 48],
+  ["The starter", "piano corner", "A first piano for a small room", 48],
   ["Ping-pong", "in the garage", "Check the space for play and seating", 48],
   ["Backyard", "baseball", "A portable net and tee checklist", 40],
   ["A tidier", "Model Y trunk", "Measure two grocery totes and a cooler", 50],
@@ -59,7 +59,8 @@ const designs = [
   ["A place for", "every bag", "Measure a no-drill school drop zone", 47],
   ["A desk behind", "closed doors", "Check the depth of a closet office", 50],
   ["The Porcelain", "Throne Room", "Will a TOTO S7A fit your toilet?", 88],
-  ["Andover", "SpinDuo 2", "A complete vinyl setup in one bundle", 49],
+  ["The compact", "vinyl room", "A turntable and speaker on one shelf", 49],
+  ["The compact", "piano studio", "An upgrade for experienced players", 44],
 ];
 (async () => {
   for (const [i, pin] of pins.entries()) {

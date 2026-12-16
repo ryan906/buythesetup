@@ -90,6 +90,7 @@ assert.match(seatCheck([18.5, 2, 5.5]), /match the chart/);
 assert.match(seatCheck([18.5, 1.75, 5.5]), /0.25″ short/);
 assert.match(seatCheck([16.5, 2, 5.5]), /round bowl/);
 assert.match(seatCheck([18.5, 2, 6]), /Check your model/);
+assert.match(fits["compact-piano-studio"].calculate([53, 15]), /0.25″ short .*0.04″ short/);
 assert.match(fits["closet-office"].calculate([20, 20, 2]), /^2″ short/);
 assert.match(fits["espresso-bar"].calculate([30, 6, 8, 6]), /^10″ left/);
 assert.match(
@@ -212,6 +213,15 @@ try {
         expected.set(key, links[j]);
       });
     }
+    const jonPath = "/reviews/wet-brush-original-detangler/";
+    const jonFile = jonPath.slice(1) + "index.html";
+    compareFile(jonFile);
+    const jon = read(jonFile);
+    assert(jon.includes('href="/influencers/jon/"'));
+    assert(read("influencers/jon/index.html").includes('href="' + jonPath + '"'));
+    assert.equal(picksIn(jon).length, 1);
+    assert(jon.includes("/dp/B0DMZXFBR3") && !jon.includes("B0797BD6PC"));
+    assert(read("sitemap.xml").includes("https://buythesetup.com" + jonPath));
     const comparison = "/reviews/andover-spinduo-2-vs-spinplay/";
     const holiday = "/holiday-gift-guide-2026/";
     const scene = "/setups/andover-spinduo-2/";
@@ -224,8 +234,10 @@ try {
       assert.equal(meta.url, "https://buythesetup.com" + path);
       assert.equal(meta.author.name, path === comparison ? "Travis" : "BuyTheSetup");
       assert(read("sitemap.xml").includes("<loc>" + meta.url + "</loc>"));
-      assert(read("sitemap.xml").includes("<image:loc>" + meta.image + "</image:loc>"));
-      assert(readFileSync("docs" + new URL(meta.image).pathname).length > 5000);
+      for (const img of meta.image) {
+        assert(read("sitemap.xml").includes("<image:loc>" + img + "</image:loc>"));
+        assert(readFileSync("docs" + new URL(img).pathname).length > 5000);
+      }
       assert(homepage.includes('href="' + path + '"'));
       assert(html.includes('href="' + scene + '"'));
       assert(html.includes('href="' + (path === holiday ? comparison : holiday) + '"'));
@@ -236,6 +248,17 @@ try {
       assert.equal(html.includes("As an Amazon Associate"), !!trackingId);
       if (path === holiday) {
         assert.equal(links.length, 11);
+        assert.equal(links[1],picksIn(jon)[0]);
+        assert(html.includes('href="' + jonPath + '"'));
+        assert.equal(new Set(meta.image).size,11);
+        const sections = html.split('<section class="gift"').slice(1);
+        assert.equal(sections.length,11);
+        sections.forEach((part,i) => {
+          const section = part.split("</section>")[0];
+          assert(section.includes('src="' + new URL(meta.image[i]).pathname + '"'));
+          assert.equal(picksIn(section).length,1);
+          assert.equal(section.match(/class="photo-link"[^>]*href="([^"]+)"/)[1], links[i]);
+        });
         assert.equal(meta.mainEntity.itemListElement.length, 11);
         for (const gift of meta.mainEntity.itemListElement)
           assert(html.includes('id="' + gift.url.split("#")[1] + '"'));

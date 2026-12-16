@@ -103,8 +103,8 @@
   },
   {
     "slug": "apartment-piano",
-    "title": "88 keys in a small room",
-    "description": "Measure a Yamaha P-45, stand and bench in a shared room. Compare a 48-inch wall with a 60-inch one and plan quiet practice with headphones.",
+    "title": "The Starter Piano Corner",
+    "description": "Fit a Yamaha P-45 in a small room, choose a bench and compare the starter piano’s 6 W per side with the Yamaha Arius YDP-S55.",
     "destination": "https://buythesetup.com/setups/apartment-piano/"
   },
   {
@@ -157,8 +157,14 @@
   },
   {
     "slug": "andover-spinduo-2",
-    "title": "Andover SpinDuo 2 record player setup",
-    "description": "Shop the Andover SpinDuo 2 as one bundle. Check the shelf depth, lid clearance and PHONO connection for a compact record player with a powered speaker.",
+    "title": "The Compact Vinyl Room",
+    "description": "Set up a compact vinyl room on one sideboard with the Andover SpinDuo 2 bundle and an optional record brush. Check shelf space, lid clearance and connections.",
     "destination": "https://buythesetup.com/setups/andover-spinduo-2/"
+  },
+  {
+    "slug": "compact-piano-studio",
+    "title": "The Compact Piano Studio",
+    "description": "Compare the Yamaha Arius YDP-S55 with the P-45 for keys, pedals, speaker power and space. Measure the installed depth before upgrading your piano.",
+    "destination": "https://buythesetup.com/setups/compact-piano-studio/"
   }
 ]

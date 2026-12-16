@@ -722,6 +722,7 @@
     "intro": "Choose equipment that lets you start a session quickly. Try these layouts for music practice, small projects and selling what you make.",
     "picks": [
       14,
+      24,
       23,
       8,
       3,
@@ -744,12 +745,15 @@
       },
       {
         "collection": "First piano",
-        "heading": "An 88-key piano in a shared room",
-        "copy": "Measure the wall at keyboard height, then at floor level between the baseboards. Mark where the player sits and how far the bench moves when they stand. A second person should be able to walk through with the bench in use.",
+        "heading": "A starter piano or a compact console?",
+        "copy": "Mark out a 52.2-inch keyboard and a 53¼-inch console on the same wall. The width changes very little. A P-45 can move after practice, while the Arius YDP-S55 needs a permanent place for its cabinet and three pedals.",
         "guide": 14,
         "shop": [
           {
             "ref": "apartment-piano/Yamaha P-45"
+          },
+          {
+            "ref": "compact-piano-studio/Yamaha YDP-S55B"
           },
           {
             "ref": "apartment-piano/Yamaha PKBB1"
